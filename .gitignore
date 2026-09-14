@@ -1,0 +1,10 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude local
+.claude/settings.local.json
+
+# Node
+node_modules/
