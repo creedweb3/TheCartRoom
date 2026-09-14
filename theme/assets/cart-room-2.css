@@ -178,7 +178,7 @@
 .cr-review:nth-child(3n+2) { transform: rotate(1deg) translateY(1.2rem); }
 .cr-review:nth-child(3n) { transform: rotate(-0.5deg); }
 .cr-review__stars { font-family: var(--cr-display); color: var(--cr-red); letter-spacing: 0.1em; font-size: 1.6rem; }
-.cr-review__text { margin: 0.8rem 0 1.2rem; font-size: 1.5rem; line-height: 1.5; color: var(--cr-ink); }
+.cr-review__text { margin: 0.8rem 0 1.2rem; font-style: normal; font-size: 1.5rem; line-height: 1.5; color: var(--cr-ink); }
 .cr-review__who { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cr-muted); }
 .cr-review__who b { color: var(--cr-ink); font-weight: 700; }
 
