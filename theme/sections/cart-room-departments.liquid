@@ -1,0 +1,114 @@
+<section class="cr-section">
+  <div class="page-width">
+    <div class="cr-section__head">
+      <h2 class="cr-display cr-section__title">
+        {{ section.settings.title | escape }}
+        {%- liquid
+          assign tile_count = section.blocks.size
+          if section.settings.use_all_collections
+            assign tile_count = 0
+            for c in collections
+              unless c.handle == "frontpage" or c.handle == section.settings.exclude_handle
+                assign tile_count = tile_count | plus: 1
+              endunless
+            endfor
+          endif
+        -%}
+        {%- if section.settings.show_count and tile_count > 0 -%}
+          <span class="cr-count">{{ tile_count }}</span>
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link_url | default: routes.collections_url }}" class="cr-section__link">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.intro != blank -%}
+      <div class="cr-page-intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <div class="cr-depts-grid" style="--cols: {{ section.settings.columns }};">
+      {%- if section.settings.use_all_collections -%}
+        {%- for col in collections -%}
+          {%- if col.handle == "frontpage" or col.handle == section.settings.exclude_handle -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign img = col.image
+            if img == blank and col.products.first.featured_media != blank
+              assign img = col.products.first.featured_media
+            endif
+          -%}
+          <a href="{{ col.url }}" class="cr-sticker cr-dept">
+            <span class="cr-dept__media">
+              {%- if img != blank -%}
+                {{ img | image_url: width: 500 | image_tag: loading: "lazy", widths: "200,300,500", sizes: "(min-width: 990px) 200px, 40vw", alt: col.title }}
+              {%- endif -%}
+            </span>
+            <span class="cr-dept__label">{{ col.title | escape }}</span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign img = block.settings.image
+          if img == blank
+            assign img = col.image
+          endif
+          if img == blank and col.products.first.featured_media != blank
+            assign img = col.products.first.featured_media
+          endif
+          assign label = block.settings.label
+          if label == blank
+            assign label = col.title
+          endif
+        -%}
+        <a href="{% if col != blank %}{{ col.url }}{% else %}#{% endif %}" class="cr-sticker cr-dept" {{ block.shopify_attributes }}>
+          <span class="cr-dept__media">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 500 | image_tag: loading: 'lazy', widths: '200,300,500', sizes: '(min-width: 990px) 200px, 40vw', alt: label }}
+            {%- endif -%}
+          </span>
+          <span class="cr-dept__label">{{ label | default: 'Department' | escape }}</span>
+        </a>
+      {%- endfor -%}
+      {%- if section.settings.show_all -%}
+        <a href="{{ section.settings.link_url | default: routes.collections_url }}" class="cr-sticker cr-dept cr-dept--all">
+          <span class="cr-dept__media">&rarr;</span>
+          <span class="cr-dept__label">{{ section.settings.all_label | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Room departments",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "default": "Departments", "label": "Heading" },
+    { "type": "richtext", "id": "intro", "label": "Intro text (used on the departments page)" },
+    { "type": "checkbox", "id": "use_all_collections", "default": false, "label": "Show every collection automatically (ignore the blocks below)" },
+    { "type": "text", "id": "exclude_handle", "default": "selling-now", "label": "Collection handle to leave out when showing all" },
+    { "type": "checkbox", "id": "show_count", "default": true, "label": "Show the count as a sticker" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "range", "id": "columns", "min": 4, "max": 7, "step": 1, "default": 5, "label": "Columns on desktop" },
+    { "type": "checkbox", "id": "show_all", "default": true, "label": "End with an 'all departments' tile" },
+    { "type": "text", "id": "all_label", "default": "Every department", "label": "'All' tile label" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Department",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label (defaults to the collection title)" },
+        { "type": "image_picker", "id": "image", "label": "Image (defaults to the collection image)" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [{ "name": "Cart Room departments" }],
+  "enabled_on": { "templates": ["index", "list-collections", "page"] }
+}
+{% endschema %}

@@ -1,0 +1,106 @@
+<footer class="cr-footer">
+  <div class="page-width">
+    <div class="cr-footer__grid">
+      <div>
+        <a href="{{ routes.root_url }}" class="cr-footer__brand" aria-label="{{ shop.name | escape }}">
+          {% render 'cart-room-logo', layout: 'stacked' %}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="cr-footer__tagline">{{ section.settings.tagline | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.help_menu != blank -%}
+        <div>
+          <h3 class="cr-display cr-footer__heading">{{ section.settings.help_heading | escape }}</h3>
+          <ul class="cr-footer__menu">
+            {%- for link in section.settings.help_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.depts_menu != blank -%}
+        <div>
+          <h3 class="cr-display cr-footer__heading">{{ section.settings.depts_heading | escape }}</h3>
+          <ul class="cr-footer__menu">
+            {%- for link in section.settings.depts_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.newsletter_enable -%}
+        <div class="cr-footer__news">
+          <h3 class="cr-display cr-footer__heading">{{ section.settings.newsletter_heading | escape }}</h3>
+          {%- if section.settings.newsletter_text != blank -%}
+            <p>{{ section.settings.newsletter_text | escape }}</p>
+          {%- endif -%}
+          {%- form 'customer', id: 'cr-newsletter', class: 'cr-footer__form-wrap' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="cr-footer__form">
+              <input
+                id="cr-newsletter-email"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                aria-required="true"
+                autocomplete="email"
+                placeholder="{{ 'newsletter.label' | t }}"
+                aria-label="{{ 'newsletter.label' | t }}"
+                required
+              >
+              <button type="submit" name="commit" aria-label="{{ 'newsletter.button_label' | t }}">{{ section.settings.newsletter_button | escape }}</button>
+            </div>
+            {%- if form.errors -%}
+              <p class="cr-footer__form-msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- endif -%}
+            {%- if form.posted_successfully? -%}
+              <p class="cr-footer__form-msg" role="status">{{ 'newsletter.success' | t }}</p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cr-footer__bottom">
+      <div class="cr-footer__legal">
+        {%- if section.settings.legal != blank -%}{{ section.settings.legal }}{%- endif -%}
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ powered_by_link }}</p>
+      </div>
+      {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="cr-footer__payment" role="list">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <span class="cr-footer__stamp">{{ section.settings.stamp | escape }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Cart Room footer",
+  "tag": "div",
+  "class": "section-footer",
+  "settings": [
+    { "type": "text", "id": "tagline", "default": "Small, well-made things for ordinary life. Chosen well, sent fast.", "label": "Tagline" },
+    { "type": "text", "id": "help_heading", "default": "Help", "label": "Help heading" },
+    { "type": "link_list", "id": "help_menu", "default": "footer", "label": "Help menu" },
+    { "type": "text", "id": "depts_heading", "default": "Departments", "label": "Departments heading" },
+    { "type": "link_list", "id": "depts_menu", "default": "main-menu", "label": "Departments menu" },
+    { "type": "checkbox", "id": "newsletter_enable", "default": true, "label": "Show newsletter signup" },
+    { "type": "text", "id": "newsletter_heading", "default": "10% off your first basket", "label": "Newsletter heading" },
+    { "type": "text", "id": "newsletter_text", "default": "One email a fortnight. New things, nothing else.", "label": "Newsletter text" },
+    { "type": "text", "id": "newsletter_button", "default": "Join", "label": "Newsletter button" },
+    { "type": "richtext", "id": "legal", "label": "Legal text" },
+    { "type": "checkbox", "id": "show_payment", "default": true, "label": "Show payment icons" },
+    { "type": "text", "id": "stamp", "default": "Thank you · come again", "label": "Stamp line" }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

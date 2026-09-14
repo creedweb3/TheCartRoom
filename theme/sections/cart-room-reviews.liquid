@@ -1,0 +1,62 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="cr-reviews">
+    <div class="page-width">
+      <div class="cr-section__head">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}<span class="cr-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+          <h2 class="cr-display cr-section__title">{{ section.settings.title | escape }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="cr-reviews__track">
+      {%- for i in (1..2) -%}
+        <div class="cr-reviews__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            <figure class="cr-review"{% if i == 1 %} {{ block.shopify_attributes }}{% endif %}>
+              <div class="cr-review__stars" aria-label="{{ block.settings.stars }} out of 5">
+                {%- for n in (1..block.settings.stars) -%}&#9733;{%- endfor -%}
+              </div>
+              <blockquote class="cr-review__text">{{ block.settings.text | escape }}</blockquote>
+              <figcaption class="cr-review__who"><b>{{ block.settings.name | escape }}</b><span>{{ block.settings.meta | escape }}</span></figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart Room reviews",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Word on the street", "label": "Eyebrow sticker" },
+    { "type": "text", "id": "title", "default": "Happy baskets", "label": "Heading" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "min": 1, "max": 5, "step": 1, "default": 5, "label": "Stars" },
+        { "type": "textarea", "id": "text", "default": "Ordered Tuesday afternoon, on my doormat Thursday. The harness actually stopped the pulling.", "label": "Review" },
+        { "type": "text", "id": "name", "default": "Priya M.", "label": "Name" },
+        { "type": "text", "id": "meta", "default": "Bristol · Pet Supplies", "label": "Where / what" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Cart Room reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review", "settings": { "text": "Bought a kettle, a dog lead and a phone case in one go and paid one delivery. That is the whole point, isn't it.", "name": "Tom R.", "meta": "Leeds · 3 departments" } },
+        { "type": "review", "settings": { "text": "Returned a jacket that didn't fit. Refund was back before the weekend. No forms, no fuss.", "name": "Aisha K.", "meta": "Manchester · Women's" } },
+        { "type": "review", "settings": { "stars": 4, "text": "Solid stuff at sensible prices. Would like more colours in the bags range.", "name": "Dan O.", "meta": "Glasgow · Bags & Shoes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

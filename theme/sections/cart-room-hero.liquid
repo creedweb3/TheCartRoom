@@ -1,0 +1,72 @@
+{%- liquid
+  assign words = section.settings.heading | strip | split: ' '
+  assign hit = section.settings.highlight_word | strip | downcase
+-%}
+<section class="cr-hero">
+  <div class="page-width cr-hero__grid">
+    <div class="cr-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="cr-hero__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="cr-display cr-hero__heading">
+          {%- for word in words -%}
+            {%- assign clean = word | downcase | remove: '.' | remove: ',' | remove: '!' -%}
+            <span class="cr-word{% if hit != blank and clean == hit %} cr-word--hit{% endif %}">{{ word | escape }}</span>{% unless forloop.last %} {% endunless %}
+          {%- endfor -%}
+        </h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="cr-hero__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
+        <div class="cr-hero__buttons">
+          {%- if section.settings.button_label_1 != blank -%}
+            <a href="{{ section.settings.button_link_1 | default: routes.all_products_collection_url }}" class="cr-btn">{{ section.settings.button_label_1 | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.button_label_2 != blank -%}
+            <a href="{{ section.settings.button_link_2 | default: routes.collections_url }}" class="cr-btn cr-btn--paper">{{ section.settings.button_label_2 | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cr-hero__art">
+      {%- if section.settings.image != blank -%}
+        <div class="cr-hero__image">
+          {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'eager', widths: '480,720,1000', sizes: '(min-width: 990px) 480px, 90vw', alt: section.settings.image.alt | default: shop.name }}
+        </div>
+      {%- else -%}
+        <div class="cr-hero__mascot" aria-hidden="true">
+          <span class="cr-hero__spark cr-hero__spark--1"></span>
+          <span class="cr-hero__spark cr-hero__spark--2"></span>
+          <span class="cr-hero__spark cr-hero__spark--3"></span>
+          {% render 'cart-room-mark' %}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.badge != blank -%}
+        <span class="cr-hero__badge">{{ section.settings.badge | escape }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Room hero",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "14 departments · one basket", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "default": "Everything you need. One cart.", "label": "Heading" },
+    { "type": "text", "id": "highlight_word", "default": "cart", "label": "Word to highlight (outlined sticker style)" },
+    { "type": "richtext", "id": "text", "default": "<p>Small, well-made things across fourteen departments, tested by us, posted from London within a working day and tracked to your door.</p>", "label": "Text" },
+    { "type": "text", "id": "button_label_1", "default": "Shop everything", "label": "First button label" },
+    { "type": "url", "id": "button_link_1", "label": "First button link" },
+    { "type": "text", "id": "button_label_2", "default": "Browse departments", "label": "Second button label" },
+    { "type": "url", "id": "button_link_2", "label": "Second button link" },
+    { "type": "image_picker", "id": "image", "label": "Image (leave empty to show the mascot)" },
+    { "type": "text", "id": "badge", "default": "Free UK delivery over £25", "label": "Round badge text (leave empty to hide)" }
+  ],
+  "presets": [{ "name": "Cart Room hero" }]
+}
+{% endschema %}

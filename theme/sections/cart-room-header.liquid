@@ -1,0 +1,142 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{ "cart-room.css" | asset_url | stylesheet_tag }}
+{{ "cart-room-2.css" | asset_url | stylesheet_tag }}
+{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
+{{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+{{ 'orvane-2.css' | asset_url | stylesheet_tag }}
+{{ 'orvane-3.css' | asset_url | stylesheet_tag }}
+{% style %}
+  .cr-header .menu-drawer__menu li { width: 100%; }
+  .cr-header .menu-drawer__menu-item { display: block; width: 100%; }
+{% endstyle %}
+
+<div class="header-wrapper">
+  <header class="cr-header">
+    <div class="cr-header__row page-width">
+      <div class="cr-header__drawer">
+        {% render 'header-drawer' %}
+      </div>
+
+      <a href="{{ routes.root_url }}" class="cr-header__brand" aria-label="{{ shop.name | escape }}">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, class: 'cr-header__logo', preload: true }}
+        {%- else -%}
+          {% render 'cart-room-logo' %}
+        {%- endif -%}
+      </a>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="cr-search">
+        <span class="svg-wrapper">{{ 'icon-search.svg' | inline_asset_content }}</span>
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ section.settings.search_placeholder | escape }}"
+          aria-label="{{ 'general.search.search' | t }}"
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="cr-search__go">{{ section.settings.search_button | escape }}</button>
+      </form>
+
+      <nav class="cr-header__utils" aria-label="Account and basket">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="cr-header__util">
+            <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+            <span>{{ section.settings.account_label | escape }}</span>
+          </a>
+        {%- endif -%}
+        <a href="{{ routes.cart_url }}" class="cr-header__util cr-header__basket" id="cart-icon-bubble">
+          <span class="cr-mark">{% render 'cart-room-mark' %}</span>
+          <span>{{ section.settings.basket_label | escape }}</span>
+          {%- if cart != empty -%}
+            <div class="cart-count-bubble">
+              {%- if cart.item_count < 100 -%}<span aria-hidden="true">{{ cart.item_count }}</span>{%- endif -%}
+              <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+      </nav>
+    </div>
+
+    {%- if section.settings.menu != blank -%}
+      <nav class="cr-depts" aria-label="Departments">
+        <ul class="cr-depts__list page-width list-unstyled" role="list">
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a
+                href="{{ link.url }}"
+                class="cr-depts__link{% if forloop.last %} cr-depts__link--all{% endif %}{% if link.current %} is-current{% endif %}"
+                {% if link.current %}aria-current="page"{% endif %}
+              >
+                {{- link.title | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </header>
+</div>
+
+{% comment %}
+  Free-delivery progress bar inside the basket drawer (carried over from the Orvane header).
+  Origin re-renders #CartDrawer from the server on every basket change, so the bar is rebuilt
+  from the rendered total each time. Threshold in pence; keep in step with Settings > Shipping.
+{% endcomment %}
+<script>
+  (function () {
+    var THRESHOLD = {{ section.settings.free_delivery_threshold | times: 100 }};
+    function money(p) { return '£' + (p / 100).toFixed(2); }
+    function inject(root) {
+      var header = root.querySelector('.drawer__header');
+      var totalEl = root.querySelector('.totals__total-value');
+      if (!header || !totalEl) return;
+      var total = parseInt(totalEl.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+      var existing = root.querySelector('.orvane-ship');
+      if (existing && existing.dataset.total === String(total)) return;
+      if (existing) existing.remove();
+      var remaining = THRESHOLD - total;
+      var pct = Math.min(100, Math.round(total * 100 / THRESHOLD));
+      var done = remaining <= 0;
+      var text = done
+        ? '<strong>Free UK delivery</strong> on this order'
+        : 'Add <strong>' + money(remaining) + '</strong> more for free UK delivery';
+      header.insertAdjacentHTML('afterend',
+        '<div class="orvane-ship' + (done ? ' orvane-ship--done' : '') + '" data-total="' + total + '" role="status" aria-live="polite">' +
+          '<p class="orvane-ship__text">' + text + '</p>' +
+          '<div class="orvane-ship__bar"><span class="orvane-ship__fill" style="width:' + pct + '%"></span></div>' +
+        '</div>');
+    }
+    function start() {
+      var root = document.getElementById('CartDrawer');
+      if (!root) return;
+      new MutationObserver(function () { inject(root); }).observe(root, { childList: true, subtree: true });
+      inject(root);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
+
+{%- if settings.cart_type == 'notification' -%}
+  {%- render 'cart-notification', color_scheme: 'scheme-2' -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart Room header",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image (leave empty to use the built-in wordmark)" },
+    { "type": "link_list", "id": "menu", "default": "main-menu", "label": "Department menu" },
+    { "type": "text", "id": "search_placeholder", "default": "Search 14 departments", "label": "Search placeholder" },
+    { "type": "text", "id": "search_button", "default": "Go", "label": "Search button label" },
+    { "type": "text", "id": "account_label", "default": "Account", "label": "Account label" },
+    { "type": "text", "id": "basket_label", "default": "Basket", "label": "Basket label" },
+    { "type": "number", "id": "free_delivery_threshold", "default": 25, "label": "Free delivery threshold (£)" }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

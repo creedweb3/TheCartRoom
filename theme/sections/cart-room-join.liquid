@@ -1,0 +1,38 @@
+<section class="cr-join">
+  <div class="page-width">
+    <div class="cr-join__inner">
+      {%- if section.settings.eyebrow != blank -%}<span class="cr-eyebrow" style="align-self: start;">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="cr-display cr-join__title">{{ section.settings.title | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="cr-join__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- form 'customer', id: 'cr-join-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="cr-join__form">
+          <input id="cr-join-email" type="email" name="contact[email]" value="{{ form.email }}" aria-required="true" autocomplete="email" placeholder="{{ 'newsletter.label' | t }}" aria-label="{{ 'newsletter.label' | t }}" required>
+          <button type="submit" name="commit">{{ section.settings.button | escape }}</button>
+        </div>
+        {%- if form.errors -%}
+          <p class="cr-join__msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        {%- if form.posted_successfully? -%}
+          <p class="cr-join__msg" role="status">{{ 'newsletter.success' | t }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+  <div class="cr-join__road" aria-hidden="true"></div>
+  <div class="cr-join__roller" aria-hidden="true">{% render 'cart-room-mark' %}</div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Room join band",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "10% off your first basket", "label": "Eyebrow sticker" },
+    { "type": "text", "id": "title", "default": "Get in the room", "label": "Heading" },
+    { "type": "text", "id": "text", "default": "One email a fortnight: what's new, what's trending, what's on offer. Nothing else.", "label": "Text" },
+    { "type": "text", "id": "button", "default": "Join", "label": "Button" }
+  ],
+  "presets": [{ "name": "Cart Room join band" }]
+}
+{% endschema %}

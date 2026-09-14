@@ -1,0 +1,42 @@
+{%- comment -%} Scrolling strip of department stickers. Duplicated once so the loop is seamless. {%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+-%}
+{%- if menu != blank -%}
+  <div class="cr-strip" aria-label="Departments">
+    <div class="cr-strip__track">
+      {%- for i in (1..2) -%}
+        <div class="cr-strip__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
+          {%- for link in menu.links -%}
+            {%- liquid
+              assign col = link.object
+              assign img = blank
+              if link.type == 'collection_link' and col != blank
+                assign img = col.image
+              endif
+            -%}
+            <a href="{{ link.url }}" class="cr-strip__item{% if forloop.last %} cr-strip__item--all{% endif %}"{% if i == 2 %} tabindex="-1"{% endif %}>
+              {%- if forloop.last -%}
+                <span class="cr-strip__thumb" style="background: var(--cr-ink);"></span>
+              {%- else -%}
+                <span class="cr-strip__thumb">{%- if img != blank -%}{{ img | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+              {%- endif -%}
+              <span>{{ link.title | escape }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart Room department strip",
+  "tag": "section",
+  "settings": [
+    { "type": "link_list", "id": "menu", "default": "main-menu", "label": "Menu (last link is styled as the 'all' sticker)" }
+  ],
+  "presets": [{ "name": "Cart Room department strip" }]
+}
+{% endschema %}

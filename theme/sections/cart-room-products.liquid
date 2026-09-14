@@ -1,0 +1,63 @@
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign col = section.settings.collection
+  assign limit = section.settings.products_to_show
+-%}
+<section class="cr-section">
+  <div class="page-width">
+    <div class="cr-section__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="cr-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="cr-display cr-section__title">{{ section.settings.title | escape }}</h2>
+      </div>
+      {%- if section.settings.link_label != blank and col != blank -%}
+        <a href="{{ col.url }}" class="cr-section__link">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="cr-cards" style="--cols: {{ section.settings.columns }};">
+      {%- if col != blank and col.products.size > 0 -%}
+        {%- for product in col.products limit: limit -%}
+          {% render 'cart-room-card', card_product: product, section_id: section.id %}
+        {%- endfor -%}
+        {%- if section.settings.pad_with_placeholders and col.products.size < limit -%}
+          {%- assign missing = limit | minus: col.products.size -%}
+          {%- for i in (1..missing) -%}
+            {% render 'cart-room-card-soon' %}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <div class="cr-sticker cr-card cr-card--placeholder">
+            <div class="cr-card__media"></div>
+            <div class="cr-card__info">
+              <div class="cr-card__dept">Department</div>
+              <h3 class="cr-card__title">Product title</h3>
+              <div class="cr-card__price">£19.99</div>
+              <div class="cr-card__form"><span class="cr-btn cr-btn--yellow cr-card__btn">Add to basket</span></div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Room products",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow sticker" },
+    { "type": "text", "id": "title", "default": "Selling now", "label": "Heading" },
+    { "type": "checkbox", "id": "pad_with_placeholders", "default": true, "label": "Pad with coming-soon cards while the collection is small" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 4, "max": 12, "step": 4, "default": 8, "label": "Products to show" },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "default": 4, "label": "Columns on desktop" },
+    { "type": "text", "id": "link_label", "default": "See all", "label": "Link label" }
+  ],
+  "presets": [{ "name": "Cart Room products" }]
+}
+{% endschema %}

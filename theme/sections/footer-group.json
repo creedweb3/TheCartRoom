@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "cart-room-footer",
+      "settings": {
+        "tagline": "Fourteen departments, one basket. Small, well-made things, chosen well and sent fast from London.",
+        "help_heading": "Help",
+        "help_menu": "footer",
+        "depts_heading": "Departments",
+        "depts_menu": "departments",
+        "newsletter_enable": true,
+        "newsletter_heading": "10% off your first basket",
+        "newsletter_text": "One email a fortnight. New things, nothing else.",
+        "newsletter_button": "Join",
+        "legal": "<p>The Cart Room · [REGISTERED ADDRESS] · Company no. [NUMBER] · VAT [NUMBER]</p>",
+        "show_payment": true,
+        "stamp": "Thank you · come again"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

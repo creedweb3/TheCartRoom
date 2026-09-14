@@ -1,0 +1,110 @@
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign product = section.settings.product
+  assign saving = 0
+  if product != blank and product.compare_at_price > product.price
+    assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+  endif
+-%}
+<section class="cr-section cr-deal-wrap" id="cr-deal-{{ section.id }}">
+  <div class="page-width">
+    <div class="cr-deal">
+      <div class="cr-deal__media">
+        {%- if product != blank and product.featured_media -%}
+          <a href="{{ product.url }}">{{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width: 990px) 420px, 90vw', alt: product.featured_media.alt }}</a>
+        {%- else -%}
+          <span class="cr-mark">{% render 'cart-room-mark' %}</span>
+        {%- endif -%}
+      </div>
+      <div>
+        <span class="cr-eyebrow cr-eyebrow--red">{{ section.settings.eyebrow | escape }}</span>
+        <h2 class="cr-display cr-deal__title">
+          {%- if product != blank -%}
+            <a href="{{ product.url }}">{{ product.title | escape }}</a>
+          {%- else -%}
+            {{ section.settings.placeholder_title | escape }}
+          {%- endif -%}
+        </h2>
+        {%- if product != blank -%}
+          <div class="cr-deal__prices">
+            <span class="cr-deal__now">{{ product.price | money }}</span>
+            {%- if saving > 0 -%}
+              <span class="cr-deal__was">{{ product.compare_at_price | money }}</span>
+              <span class="cr-deal__save">Save {{ saving }}%</span>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        <div class="cr-timer" data-cr-timer role="timer" aria-label="Time left on this deal">
+          <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-h>00</span><span class="cr-timer__lbl">hrs</span></div>
+          <span class="cr-timer__sep">:</span>
+          <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-m>00</span><span class="cr-timer__lbl">min</span></div>
+          <span class="cr-timer__sep">:</span>
+          <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-s>00</span><span class="cr-timer__lbl">sec</span></div>
+        </div>
+
+        <div class="cr-deal__actions">
+          {%- if product != blank -%}
+            {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+              <product-form>
+                {%- form 'product', product, id: 'cr-deal-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button type="submit" name="add" class="cr-btn product-form__submit" {% unless product.available %}disabled{% endunless %}>
+                    <span>{% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                  <input type="hidden" name="product-id" value="{{ product.id }}">
+                  <input type="hidden" name="section-id" value="{{ section.id }}">
+                {%- endform -%}
+              </product-form>
+            {%- else -%}
+              <a href="{{ product.url }}" class="cr-btn">{{ 'products.product.choose_options' | t }}</a>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if section.settings.link_label != blank -%}
+            <a href="{{ section.settings.link_url | default: routes.all_products_collection_url }}" class="cr-btn cr-btn--paper">{{ section.settings.link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('cr-deal-{{ section.id }}');
+    if (!root) return;
+    var h = root.querySelector('[data-cr-h]'), m = root.querySelector('[data-cr-m]'), s = root.querySelector('[data-cr-s]');
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var now = new Date();
+      var end = new Date(now); end.setHours(24, 0, 0, 0); // resets at local midnight
+      var left = Math.max(0, Math.floor((end - now) / 1000));
+      h.textContent = pad(Math.floor(left / 3600));
+      m.textContent = pad(Math.floor(left % 3600 / 60));
+      s.textContent = pad(left % 60);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Cart Room deal of the day",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Deal of the day", "label": "Eyebrow sticker" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "placeholder_title", "default": "Today's deal drops at 9 am", "label": "Title when no product is set" },
+    { "type": "richtext", "id": "text", "default": "<p>One thing, one day, one silly price. Resets at midnight.</p>", "label": "Text" },
+    { "type": "text", "id": "link_label", "default": "See all deals", "label": "Second button label" },
+    { "type": "url", "id": "link_url", "label": "Second button link" }
+  ],
+  "presets": [{ "name": "Cart Room deal of the day" }]
+}
+{% endschema %}
