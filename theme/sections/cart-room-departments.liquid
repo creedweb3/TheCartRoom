@@ -5,7 +5,14 @@
         {{ section.settings.title | escape }}
         {%- liquid
           assign tile_count = section.blocks.size
-          if section.settings.use_all_collections
+          if section.settings.menu != blank
+            assign tile_count = 0
+            for l in section.settings.menu.links
+              if l.type == "collection_link"
+                assign tile_count = tile_count | plus: 1
+              endif
+            endfor
+          elsif section.settings.use_all_collections
             assign tile_count = 0
             for c in collections
               unless c.handle == "frontpage" or c.handle == section.settings.exclude_handle
@@ -27,7 +34,31 @@
     {%- endif -%}
 
     <div class="cr-depts-grid" style="--cols: {{ section.settings.columns }};">
-      {%- if section.settings.use_all_collections -%}
+      {%- if section.settings.menu != blank -%}
+        {%- for l in section.settings.menu.links -%}
+          {%- if l.type != "collection_link" -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign col = l.object
+            assign img = col.image
+            if img == blank and col.products.first.featured_media != blank
+              assign img = col.products.first.featured_media
+            endif
+          -%}
+          <a href="{{ l.url }}" class="cr-sticker cr-dept">
+            <span class="cr-dept__media">
+              {%- if img != blank -%}
+                {{ img | image_url: width: 500 | image_tag: loading: "lazy", widths: "200,300,500", sizes: "(min-width: 990px) 200px, 40vw", alt: l.title }}
+              {%- else -%}
+                <span class="cr-dept__placeholder">{% render "cart-room-mark" %}</span>
+              {%- endif -%}
+            </span>
+            <span class="cr-dept__label">{{ l.title | escape }}</span>
+            {%- if l.links.size > 0 -%}
+              <span class="cr-dept__subs">{{ l.links.size }} types</span>
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      {%- elsif section.settings.use_all_collections -%}
         {%- for col in collections -%}
           {%- if col.handle == "frontpage" or col.handle == section.settings.exclude_handle -%}{%- continue -%}{%- endif -%}
           {%- liquid
@@ -87,6 +118,7 @@
   "settings": [
     { "type": "text", "id": "title", "default": "Departments", "label": "Heading" },
     { "type": "richtext", "id": "intro", "label": "Intro text (used on the departments page)" },
+    { "type": "link_list", "id": "menu", "label": "Departments menu (one tile per top-level link)" },
     { "type": "checkbox", "id": "use_all_collections", "default": false, "label": "Show every collection automatically (ignore the blocks below)" },
     { "type": "text", "id": "exclude_handle", "default": "selling-now", "label": "Collection handle to leave out when showing all" },
     { "type": "checkbox", "id": "show_count", "default": true, "label": "Show the count as a sticker" },

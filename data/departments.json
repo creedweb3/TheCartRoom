@@ -1,0 +1,412 @@
+{
+  "_note": "Source of truth for the store taxonomy. Department = smart collection on tag dept:<handle>; subcategory = smart collection on tag dept:<dept> AND sub:<sub>. Products need both tags.",
+  "departments": [
+    {
+      "handle": "tech",
+      "title": "Tech",
+      "blurb": "Phones, sound, power and the little gadgets that make a day easier.",
+      "subs": [
+        {
+          "handle": "phones-cases",
+          "title": "Phones & Cases"
+        },
+        {
+          "handle": "audio-headphones",
+          "title": "Audio & Headphones"
+        },
+        {
+          "handle": "chargers-cables",
+          "title": "Chargers & Cables"
+        },
+        {
+          "handle": "smart-home",
+          "title": "Smart Home"
+        },
+        {
+          "handle": "computer-accessories",
+          "title": "Computer Accessories"
+        },
+        {
+          "handle": "gadgets",
+          "title": "Gadgets"
+        }
+      ]
+    },
+    {
+      "handle": "home",
+      "title": "Home",
+      "blurb": "Kitchen, storage, bedding and the things that make a flat feel sorted.",
+      "subs": [
+        {
+          "handle": "kitchen-dining",
+          "title": "Kitchen & Dining"
+        },
+        {
+          "handle": "storage-organisation",
+          "title": "Storage & Organisation"
+        },
+        {
+          "handle": "bedding-bath",
+          "title": "Bedding & Bath"
+        },
+        {
+          "handle": "decor-lighting",
+          "title": "Décor & Lighting"
+        },
+        {
+          "handle": "cleaning",
+          "title": "Cleaning"
+        }
+      ]
+    },
+    {
+      "handle": "garden-diy",
+      "title": "Garden & DIY",
+      "blurb": "Tools, fixings and outdoor bits for jobs big and small.",
+      "subs": [
+        {
+          "handle": "garden-tools",
+          "title": "Garden Tools"
+        },
+        {
+          "handle": "outdoor-living",
+          "title": "Outdoor Living"
+        },
+        {
+          "handle": "tools-hardware",
+          "title": "Tools & Hardware"
+        },
+        {
+          "handle": "fixings-adhesives",
+          "title": "Fixings & Adhesives"
+        },
+        {
+          "handle": "electrical-lighting",
+          "title": "Electrical & Lighting"
+        }
+      ]
+    },
+    {
+      "handle": "fashion",
+      "title": "Fashion",
+      "blurb": "Clothes, shoes, bags and the finishing touches.",
+      "subs": [
+        {
+          "handle": "womens",
+          "title": "Women's"
+        },
+        {
+          "handle": "mens",
+          "title": "Men's"
+        },
+        {
+          "handle": "shoes",
+          "title": "Shoes"
+        },
+        {
+          "handle": "bags-wallets",
+          "title": "Bags & Wallets"
+        },
+        {
+          "handle": "jewellery-watches",
+          "title": "Jewellery & Watches"
+        },
+        {
+          "handle": "accessories",
+          "title": "Accessories"
+        }
+      ]
+    },
+    {
+      "handle": "beauty-wellbeing",
+      "title": "Beauty & Wellbeing",
+      "blurb": "Skin, hair, nails and a bit of looking after yourself.",
+      "subs": [
+        {
+          "handle": "skincare",
+          "title": "Skincare"
+        },
+        {
+          "handle": "hair-styling",
+          "title": "Hair & Styling"
+        },
+        {
+          "handle": "makeup-nails",
+          "title": "Makeup & Nails"
+        },
+        {
+          "handle": "health-personal-care",
+          "title": "Health & Personal Care"
+        },
+        {
+          "handle": "massage-relaxation",
+          "title": "Massage & Relaxation"
+        }
+      ]
+    },
+    {
+      "handle": "kids-baby",
+      "title": "Kids & Baby",
+      "blurb": "Toys, baby essentials and school stuff, tested by actual small people.",
+      "subs": [
+        {
+          "handle": "toys-games",
+          "title": "Toys & Games"
+        },
+        {
+          "handle": "baby-essentials",
+          "title": "Baby Essentials"
+        },
+        {
+          "handle": "kids-clothing",
+          "title": "Kids' Clothing"
+        },
+        {
+          "handle": "nursery",
+          "title": "Nursery"
+        },
+        {
+          "handle": "school-craft",
+          "title": "School & Craft"
+        }
+      ]
+    },
+    {
+      "handle": "pets",
+      "title": "Pets",
+      "blurb": "For dogs, cats and the small ones. Walk, feed, play.",
+      "subs": [
+        {
+          "handle": "dogs",
+          "title": "Dogs"
+        },
+        {
+          "handle": "cats",
+          "title": "Cats"
+        },
+        {
+          "handle": "small-pets-fish",
+          "title": "Small Pets & Fish"
+        },
+        {
+          "handle": "walking-travel",
+          "title": "Walking & Travel"
+        },
+        {
+          "handle": "feeding-grooming",
+          "title": "Feeding & Grooming"
+        }
+      ]
+    },
+    {
+      "handle": "sport-outdoors",
+      "title": "Sport & Outdoors",
+      "blurb": "Gym, bike, tent, beach. Kit for getting out there.",
+      "subs": [
+        {
+          "handle": "fitness-gym",
+          "title": "Fitness & Gym"
+        },
+        {
+          "handle": "cycling",
+          "title": "Cycling"
+        },
+        {
+          "handle": "camping-hiking",
+          "title": "Camping & Hiking"
+        },
+        {
+          "handle": "water-beach",
+          "title": "Water & Beach"
+        },
+        {
+          "handle": "sportswear",
+          "title": "Sportswear"
+        }
+      ]
+    },
+    {
+      "handle": "car-bike",
+      "title": "Car & Bike",
+      "blurb": "Interior, care and accessories for whatever you drive or ride.",
+      "subs": [
+        {
+          "handle": "car-interior",
+          "title": "Car Interior"
+        },
+        {
+          "handle": "car-care-tools",
+          "title": "Car Care & Tools"
+        },
+        {
+          "handle": "bike-accessories",
+          "title": "Bike Accessories"
+        },
+        {
+          "handle": "motorbike-scooter",
+          "title": "Motorbike & Scooter"
+        }
+      ]
+    },
+    {
+      "handle": "office-stationery",
+      "title": "Office & Stationery",
+      "blurb": "Desk, pens, files. Work and study, properly set up.",
+      "subs": [
+        {
+          "handle": "desk-setup",
+          "title": "Desk Setup"
+        },
+        {
+          "handle": "stationery",
+          "title": "Stationery"
+        },
+        {
+          "handle": "storage-filing",
+          "title": "Storage & Filing"
+        },
+        {
+          "handle": "study-home-office",
+          "title": "Study & Home Office"
+        }
+      ]
+    },
+    {
+      "handle": "deals-gifts",
+      "title": "Deals & Gifts",
+      "blurb": "Under a tenner, gift sets, party bits and the clearance shelf.",
+      "subs": [
+        {
+          "handle": "under-10",
+          "title": "Under £10"
+        },
+        {
+          "handle": "gift-sets",
+          "title": "Gift Sets"
+        },
+        {
+          "handle": "party-celebrations",
+          "title": "Party & Celebrations"
+        },
+        {
+          "handle": "clearance",
+          "title": "Clearance"
+        }
+      ]
+    },
+    {
+      "handle": "seasonal",
+      "title": "Seasonal",
+      "blurb": "Here for the season, then gone. Christmas to summer and everything in between.",
+      "subs": [
+        {
+          "handle": "christmas",
+          "title": "Christmas"
+        },
+        {
+          "handle": "halloween",
+          "title": "Halloween"
+        },
+        {
+          "handle": "easter",
+          "title": "Easter"
+        },
+        {
+          "handle": "valentines",
+          "title": "Valentine's"
+        },
+        {
+          "handle": "mothers-fathers-day",
+          "title": "Mother's & Father's Day"
+        },
+        {
+          "handle": "summer",
+          "title": "Summer"
+        },
+        {
+          "handle": "back-to-school",
+          "title": "Back to School"
+        }
+      ]
+    }
+  ],
+  "collection_ids": {
+    "departments": {
+      "tech": "697183076690",
+      "home": "697183109458",
+      "garden-diy": "697183142226",
+      "fashion": "697183174994",
+      "beauty-wellbeing": "697183207762",
+      "kids-baby": "697183240530",
+      "pets": "697183273298",
+      "sport-outdoors": "697183306066",
+      "car-bike": "697183338834",
+      "office-stationery": "697183371602",
+      "deals-gifts": "697183404370",
+      "seasonal": "697183437138"
+    },
+    "subcategories": {
+      "tech-phones-cases": "697183469906",
+      "tech-audio-headphones": "697183502674",
+      "tech-chargers-cables": "697183535442",
+      "tech-smart-home": "697183568210",
+      "tech-computer-accessories": "697183600978",
+      "tech-gadgets": "697183633746",
+      "home-kitchen-dining": "697183666514",
+      "home-storage-organisation": "697183699282",
+      "home-bedding-bath": "697183732050",
+      "home-decor-lighting": "697183764818",
+      "home-cleaning": "697183797586",
+      "garden-diy-garden-tools": "697183830354",
+      "garden-diy-outdoor-living": "697183863122",
+      "garden-diy-tools-hardware": "697183895890",
+      "garden-diy-fixings-adhesives": "697183928658",
+      "garden-diy-electrical-lighting": "697183961426",
+      "fashion-womens": "697183994194",
+      "fashion-mens": "697184026962",
+      "fashion-shoes": "697184059730",
+      "fashion-bags-wallets": "697184092498",
+      "fashion-jewellery-watches": "697184125266",
+      "fashion-accessories": "697184158034",
+      "beauty-wellbeing-skincare": "697184190802",
+      "beauty-wellbeing-hair-styling": "697184223570",
+      "beauty-wellbeing-makeup-nails": "697184256338",
+      "beauty-wellbeing-health-personal-care": "697184289106",
+      "beauty-wellbeing-massage-relaxation": "697184321874",
+      "kids-baby-toys-games": "697184354642",
+      "kids-baby-baby-essentials": "697184387410",
+      "kids-baby-kids-clothing": "697184420178",
+      "kids-baby-nursery": "697184485714",
+      "kids-baby-school-craft": "697184518482",
+      "pets-dogs": "697184551250",
+      "pets-cats": "697184584018",
+      "pets-small-pets-fish": "697184616786",
+      "pets-walking-travel": "697184649554",
+      "pets-feeding-grooming": "697184682322",
+      "sport-outdoors-fitness-gym": "697184715090",
+      "sport-outdoors-cycling": "697184747858",
+      "sport-outdoors-camping-hiking": "697184780626",
+      "sport-outdoors-water-beach": "697184813394",
+      "sport-outdoors-sportswear": "697184846162",
+      "car-bike-car-interior": "697184878930",
+      "car-bike-car-care-tools": "697184911698",
+      "car-bike-bike-accessories": "697184944466",
+      "car-bike-motorbike-scooter": "697185042770",
+      "office-stationery-desk-setup": "697185075538",
+      "office-stationery-stationery": "697185108306",
+      "office-stationery-storage-filing": "697185141074",
+      "office-stationery-study-home-office": "697185173842",
+      "deals-gifts-under-10": "697185206610",
+      "deals-gifts-gift-sets": "697185239378",
+      "deals-gifts-party-celebrations": "697185272146",
+      "deals-gifts-clearance": "697185304914",
+      "seasonal-christmas": "697185337682",
+      "seasonal-halloween": "697185370450",
+      "seasonal-easter": "697185403218",
+      "seasonal-valentines": "697185435986",
+      "seasonal-mothers-fathers-day": "697185468754",
+      "seasonal-summer": "697185501522",
+      "seasonal-back-to-school": "697185534290"
+    }
+  }
+}

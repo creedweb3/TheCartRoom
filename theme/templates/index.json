@@ -12,10 +12,10 @@
     "hero": {
       "type": "cart-room-hero",
       "settings": {
-        "eyebrow": "14 departments · one basket",
+        "eyebrow": "12 departments · one basket",
         "heading": "Everything you need. One cart.",
         "highlight_word": "cart",
-        "text": "<p>Small, well-made things across fourteen departments, tested by us, posted from London within a working day and tracked to your door.</p>",
+        "text": "<p>Small, well-made things across twelve departments, tested by us, posted from London within a working day and tracked to your door.</p>",
         "button_label_1": "Shop trending",
         "button_link_1": "shopify://collections/selling-now",
         "button_label_2": "Browse departments",

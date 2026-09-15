@@ -13,14 +13,15 @@
       "type": "cart-room-departments",
       "settings": {
         "title": "Departments",
-        "intro": "<p>Fourteen departments, one basket, one delivery. Pick a door.</p>",
-        "use_all_collections": true,
+        "intro": "<p>Twelve departments, one basket, one delivery. Pick a door.</p>",
+        "use_all_collections": false,
         "exclude_handle": "selling-now",
         "show_count": true,
         "link_label": "",
         "columns": 5,
         "show_all": false,
-        "all_label": "Every department"
+        "all_label": "Every department",
+        "menu": "departments"
       }
     },
     "receipt": {

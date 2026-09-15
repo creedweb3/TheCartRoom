@@ -1,0 +1,100 @@
+{%- comment -%}
+  Collection banner + subcategory stickers.
+  Walks the departments menu: if this collection is a department, show its children;
+  if it is a subcategory, show its siblings with a "back to department" chip.
+{%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+  assign dept_link = blank
+  assign is_sub = false
+  if menu != blank
+    for link in menu.links
+      if link.url == collection.url
+        assign dept_link = link
+        break
+      endif
+      for child in link.links
+        if child.url == collection.url
+          assign dept_link = link
+          assign is_sub = true
+          break
+        endif
+      endfor
+      if dept_link != blank
+        break
+      endif
+    endfor
+  endif
+-%}
+<section class="cr-colhead">
+  <div class="page-width">
+    <nav class="cr-colhead__crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="{{ routes.collections_url }}">Departments</a>
+      {%- if is_sub -%}
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="{{ dept_link.url }}">{{ dept_link.title | escape }}</a>
+      {%- endif -%}
+      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">{{ collection.title | escape }}</span>
+    </nav>
+
+    <div class="cr-colhead__row">
+      <div>
+        {%- if is_sub -%}
+          <span class="cr-eyebrow">{{ dept_link.title | escape }}</span>
+        {%- elsif dept_link != blank -%}
+          <span class="cr-eyebrow">Department</span>
+        {%- endif -%}
+        <h1 class="cr-display cr-colhead__title">
+          {{ collection.title | escape }}
+          {%- if section.settings.show_count -%}
+            <span class="cr-count">{{ collection.products_count }}</span>
+          {%- endif -%}
+        </h1>
+        {%- if collection.description != blank and section.settings.show_description -%}
+          <div class="cr-colhead__desc rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+      {%- if collection.image != blank and section.settings.show_image -%}
+        <div class="cr-colhead__image">
+          {{ collection.image | image_url: width: 600 | image_tag: loading: 'eager', widths: '300,450,600', sizes: '(min-width: 990px) 280px, 40vw', alt: collection.title }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if dept_link != blank and dept_link.links.size > 0 -%}
+      <ul class="cr-subcats list-unstyled" role="list" aria-label="Shop by type">
+        {%- if is_sub -%}
+          <li><a href="{{ dept_link.url }}" class="cr-subcat cr-subcat--all">&larr; All {{ dept_link.title | escape }}</a></li>
+        {%- endif -%}
+        {%- for child in dept_link.links -%}
+          <li>
+            <a href="{{ child.url }}" class="cr-subcat{% if child.url == collection.url %} is-current{% endif %}"{% if child.url == collection.url %} aria-current="page"{% endif %}>
+              {{ child.title | escape }}
+              {%- if section.settings.show_sub_counts and child.object.products_count > 0 -%}
+                <span class="cr-subcat__n">{{ child.object.products_count }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Room collection head",
+  "tag": "div",
+  "settings": [
+    { "type": "link_list", "id": "menu", "default": "main-menu", "label": "Departments menu (departments with subcategories nested)" },
+    { "type": "checkbox", "id": "show_count", "default": true, "label": "Show product count sticker" },
+    { "type": "checkbox", "id": "show_sub_counts", "default": true, "label": "Show counts on subcategory chips" },
+    { "type": "checkbox", "id": "show_description", "default": true, "label": "Show collection description" },
+    { "type": "checkbox", "id": "show_image", "default": true, "label": "Show collection image" }
+  ],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

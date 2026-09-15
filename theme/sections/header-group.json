@@ -54,7 +54,7 @@
       "type": "cart-room-header",
       "settings": {
         "menu": "departments",
-        "search_placeholder": "Search 14 departments",
+        "search_placeholder": "Search 12 departments",
         "search_button": "Go",
         "basket_label": "Basket",
         "free_delivery_threshold": 25
