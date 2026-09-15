@@ -49,6 +49,9 @@
   </div>
   <script>
     (function () {
+      // Runs after the page is parsed: the deal rule looks for a section further down the DOM.
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+      function init() {
       var root = document.getElementById('cr-ticker-{{ section.id }}');
       if (!root) return;
       var groups = Array.prototype.slice.call(root.querySelectorAll('.cr-ticker__group'));
@@ -109,6 +112,7 @@
           setVisible(incoming, true);
           slot++;
         }, rotate);
+      }
       }
     })();
   </script>
