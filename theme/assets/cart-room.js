@@ -5,35 +5,52 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover)').matches;
 
-  /* 1. Hero mascot: the eye slits themselves aim, morph and emote — they double as
-     eyes and eyebrows, so the expression lives in the shapes, not extra parts. */
+  /* 1. Hero mascot. The eye slits are the logo's own shapes; the expression system
+     signed off on the concept board:
+     - a dead zone around centre where the face is exactly the resting logo
+       (no pupils, no morph) — "not looking anywhere" is a region, not a pixel;
+     - beyond it, both slits open wide the SAME way whether you look up or down
+       (shape says how far, the pupil says which way);
+     - pupils are dots clipped inside the slits, radius 0 at rest, growing with
+       distance so they fade in instead of popping. */
   function initMascot() {
     var mascot = document.querySelector('.cr-hero__mascot');
     if (!mascot) return;
     var look = mascot.querySelector('.cr-hero__look');
-    var eyeL = mascot.querySelector('.cr-eye--l');
-    var eyeR = mascot.querySelector('.cr-eye--r');
+    var eyeL = mascot.querySelector('.cr-eye--l'), eyeR = mascot.querySelector('.cr-eye--r');
+    var clipL = mascot.querySelector('.cr-eyec--l'), clipR = mascot.querySelector('.cr-eyec--r');
+    var pupL = mascot.querySelector('.cr-pupil--l'), pupR = mascot.querySelector('.cr-pupil--r');
 
-    /* Each slit is a quad: an outer edge and an inner edge (base, left eye:
-       outer x112 y148–176, inner x158 y168–190). dx/dy in [-1,1] reshape it:
-       look up   -> inner corners lift past level (upturned) and both open wide;
-       look down -> inner corners drop hard and the slits squeeze (glower);
-       sideways  -> the near slit narrows while the far one opens (cocked brow). */
-    function quad(outerX, innerX, tilt, open) {
-      var hO = 14 * open, hI = 11 * open;      /* half-heights of the two edges */
-      var cO = 162, cI = 162 + tilt * 0.85;    /* centre line of each edge */
-      return 'M' + outerX + ' ' + (cO - hO).toFixed(1) +
-             ' L' + innerX + ' ' + (cI - hI).toFixed(1) +
-             ' L' + innerX + ' ' + (cI + hI).toFixed(1) +
-             ' L' + outerX + ' ' + (cO + hO).toFixed(1) + ' Z';
+    function quad(oX, iX, cO, hO, cI, hI) {
+      return 'M' + oX + ' ' + (cO - hO).toFixed(1) +
+             ' L' + iX + ' ' + (cI - hI).toFixed(1) +
+             ' L' + iX + ' ' + (cI + hI).toFixed(1) +
+             ' L' + oX + ' ' + (cO + hO).toFixed(1) + ' Z';
     }
-    function setEyes(dx, dy) {
-      if (!eyeL || !eyeR) return;
-      var tilt = 20 + dy * 26;                                   /* -6 upturned .. 46 glower */
-      var open = 1 + Math.max(0, -dy) * 0.5 - Math.max(0, dy) * 0.45; /* 0.55 .. 1.5 */
-      eyeL.setAttribute('d', quad(112, 158, tilt, open * (1 - dx * 0.22)));
-      eyeR.setAttribute('d', quad(208, 162, tilt, open * (1 + dx * 0.22)));
-      if (look) look.setAttribute('transform', 'translate(' + (dx * 18).toFixed(1) + ' ' + (dy * 12).toFixed(1) + ')');
+
+    function setEyes(rawDx, rawDy) {
+      if (!eyeL || !eyeR || !look) return;
+      /* dead zone: inner 28% of the range = fully at rest */
+      var dist = Math.hypot(rawDx, rawDy) || 1e-9;
+      var t = Math.max(0, Math.min(1, (dist - 0.28) / 0.72));
+      var k = t / dist, dx = rawDx * k, dy = rawDy * k;
+      /* symmetric morph: reacts to how far you look, not which way vertically */
+      var m = Math.abs(dy);
+      var tilt = 20 - m * 22 * (1 - Math.abs(dx) * 0.45);
+      var open = 1 + m * 0.5;
+      var oL = open * (1 - dx * 0.08), oR = open * (1 + dx * 0.08);
+      var cI0 = 162 + tilt * 0.85;
+      var dL = quad(112, 158, 162, 14 * oL, cI0, 11 * oL);
+      var dR = quad(208, 162, 162, 14 * oR, cI0, 11 * oR);
+      eyeL.setAttribute('d', dL); eyeR.setAttribute('d', dR);
+      if (clipL && clipR) { clipL.setAttribute('d', dL); clipR.setAttribute('d', dR); }
+      if (pupL && pupR) {
+        var pr = (8 * Math.min(1, t * 1.7)).toFixed(1);
+        var yC = (162 + cI0) / 2 + dy * 5.5;
+        pupL.setAttribute('cx', (135 + dx * 10).toFixed(1)); pupL.setAttribute('cy', yC.toFixed(1)); pupL.setAttribute('r', pr);
+        pupR.setAttribute('cx', (185 + dx * 10).toFixed(1)); pupR.setAttribute('cy', yC.toFixed(1)); pupR.setAttribute('r', pr);
+      }
+      look.setAttribute('transform', 'translate(' + (dx * 18).toFixed(1) + ' ' + (dy * 12).toFixed(1) + ')');
     }
 
     if (!reduceMotion) {
@@ -51,8 +68,8 @@
           });
         }, { passive: true });
       } else {
-        /* no cursor to follow: cycle through little expressions instead */
-        var seq = [[0.7, -0.4], [0, -0.8], [-0.7, 0.3], [0.2, 0.7], [0, 0]];
+        /* no cursor to follow: cycle through little expressions, resting in between */
+        var seq = [[0.7, -0.5], [0, 0], [-0.7, 0.5], [0.8, 0.4], [0, 0], [0, -0.9]];
         var cur = { x: 0, y: 0 }, step = -1;
         setInterval(function () {
           var target = seq[step = (step + 1) % seq.length];

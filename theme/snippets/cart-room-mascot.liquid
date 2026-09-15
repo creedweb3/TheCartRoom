@@ -1,13 +1,18 @@
 {% doc %}
-  Animated hero mascot: the same cart as the logo, with the two eye slits as separate
-  paths. The slits double as eyes and eyebrows — cart-room.js rewrites their `d` per
-  frame so the shapes themselves tilt, widen and squeeze as they track the cursor.
-  Basket fills with currentColor; slits fill with --cr-bg (the ground colour).
+  Animated hero mascot: the same cart as the logo, with the eye slits as separate paths
+  and a pupil dot per eye, clipped inside its slit. At rest (cursor near centre) the
+  pupils have radius 0 and the shapes sit at their logo defaults — the resting face IS
+  the logo. cart-room.js drives the morph, gaze and pupils; CSS blinks and squints.
+  Basket and pupils fill with currentColor; slits fill with --cr-bg (the ground colour).
 
   @example
   {% render 'cart-room-mascot' %}
 {% enddoc %}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 266 242" aria-hidden="true" focusable="false" class="cr-svg">
+  <defs>
+    <clipPath id="cr-eclip-l"><path class="cr-eyec--l" d="M112 148 L158 168 V190 L112 176 Z"/></clipPath>
+    <clipPath id="cr-eclip-r"><path class="cr-eyec--r" d="M208 148 L162 168 V190 L208 176 Z"/></clipPath>
+  </defs>
   <g fill="currentColor">
     <path d="M74 100 L46 60 H14" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M70 100 H250 Q262 100 259 112 L236 214 Q233 226 220 226 H100 Q88 226 85 214 L62 112 Q59 100 70 100 Z"/>
@@ -16,9 +21,11 @@
   </g>
   <g class="cr-hero__look">
     <g class="cr-hero__squint">
-      <g class="cr-hero__pupils" fill="var(--cr-bg, #ffce1b)">
-        <path class="cr-eye cr-eye--l" d="M112 148 L158 168 V190 L112 176 Z"/>
-        <path class="cr-eye cr-eye--r" d="M208 148 L162 168 V190 L208 176 Z"/>
+      <g class="cr-hero__pupils">
+        <path class="cr-eye cr-eye--l" fill="var(--cr-bg, #ffce1b)" d="M112 148 L158 168 V190 L112 176 Z"/>
+        <path class="cr-eye cr-eye--r" fill="var(--cr-bg, #ffce1b)" d="M208 148 L162 168 V190 L208 176 Z"/>
+        <circle class="cr-pupil--l" cx="135" cy="169" r="0" fill="currentColor" clip-path="url(#cr-eclip-l)"/>
+        <circle class="cr-pupil--r" cx="185" cy="169" r="0" fill="currentColor" clip-path="url(#cr-eclip-r)"/>
       </g>
     </g>
   </g>
