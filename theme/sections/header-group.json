@@ -14,58 +14,127 @@
     "ticker": {
       "type": "cart-room-ticker",
       "blocks": {
-        "l1": {
+        "uk1": {
           "type": "line",
           "settings": {
             "text": "Free UK delivery over £25",
             "link": "/pages/delivery",
+            "pinned": true,
             "show": "uk"
           }
         },
-        "l2": {
-          "type": "line",
-          "settings": {
-            "text": "Posted from London within 1 working day",
-            "show": "uk"
-          }
-        },
-        "l3": {
-          "type": "line",
-          "settings": {
-            "text": "30-day returns"
-          }
-        },
-        "l4": {
-          "type": "line",
-          "settings": {
-            "text": "Thank you · come again"
-          }
-        },
-        "i1": {
+        "in1": {
           "type": "line",
           "settings": {
             "text": "Ships to {country} · tracked to your door",
+            "pinned": true,
             "show": "intl"
           }
         },
-        "i2": {
+        "in2": {
           "type": "line",
           "settings": {
             "text": "Prices in {currency} · no surprises at checkout",
+            "pinned": true,
             "show": "intl"
+          }
+        },
+        "p01": {
+          "type": "line",
+          "settings": {
+            "text": "Everything you need. One cart.",
+            "link": "/"
+          }
+        },
+        "p02": {
+          "type": "line",
+          "settings": {
+            "text": "13 departments · one basket · one delivery",
+            "link": "/collections"
+          }
+        },
+        "p03": {
+          "type": "line",
+          "settings": {
+            "text": "Small, well-made things for ordinary life",
+            "link": "/collections/all"
+          }
+        },
+        "p04": {
+          "type": "line",
+          "settings": {
+            "text": "Chosen by people, not by algorithm"
+          }
+        },
+        "p05": {
+          "type": "line",
+          "settings": {
+            "text": "No junk. No filler. Just the good stuff."
+          }
+        },
+        "p06": {
+          "type": "line",
+          "settings": {
+            "text": "The cart is watching. It approves.",
+            "link": "/"
+          }
+        },
+        "p07": {
+          "type": "line",
+          "settings": {
+            "text": "10% off your first basket · join the list",
+            "link": "#cr-newsletter",
+            "rule": "no_subscribers"
+          }
+        },
+        "p08": {
+          "type": "line",
+          "settings": {
+            "text": "New things land every week",
+            "link": "/collections/all?sort_by=created-descending"
+          }
+        },
+        "p09": {
+          "type": "line",
+          "settings": {
+            "text": "Deal of the day · blink and it's gone",
+            "rule": "deal_live"
+          }
+        },
+        "p10": {
+          "type": "line",
+          "settings": {
+            "text": "One basket to rule them all"
+          }
+        },
+        "p11": {
+          "type": "line",
+          "settings": {
+            "text": "Warning: browsing may lead to buying",
+            "link": "/collections/all"
           }
         }
       },
       "block_order": [
-        "l1",
-        "l2",
-        "i1",
-        "i2",
-        "l3",
-        "l4"
+        "uk1",
+        "in1",
+        "in2",
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p11"
       ],
       "settings": {
-        "aria_label": "Store announcements"
+        "aria_label": "Store announcements",
+        "pool_size": 4,
+        "rotate_seconds": 25
       }
     },
     "header": {

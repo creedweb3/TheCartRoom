@@ -64,6 +64,7 @@
               <p class="cr-footer__form-msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
             {%- endif -%}
             {%- if form.posted_successfully? -%}
+              <script>try { localStorage.setItem('cr_newsletter', '1'); } catch (e) {}</script>
               <p class="cr-footer__form-msg" role="status">{{ 'newsletter.success' | t }}</p>
             {%- endif -%}
           {%- endform -%}

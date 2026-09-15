@@ -9,7 +9,7 @@
     assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
   endif
 -%}
-<section class="cr-section cr-deal-wrap" id="cr-deal-{{ section.id }}">
+<section class="cr-section cr-deal-wrap" id="cr-deal-{{ section.id }}"{% if product != blank %} data-cr-deal-live{% endif %}>
   <div class="page-width">
     <div class="cr-deal">
       <div class="cr-deal__media">

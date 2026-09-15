@@ -1,28 +1,117 @@
-{%- comment -%} Scrolling receipt-tape ticker. Content duplicated once so the loop is seamless. {%- endcomment -%}
+{%- comment -%}
+  Scrolling receipt-tape ticker. Content duplicated once so the loop is seamless.
+
+  Lines come in two kinds:
+  - pinned: always in the tape (market-filtered), e.g. the delivery promise
+  - pool:   shuffled per visitor; `pool_size` of them show at once and one is
+            swapped for the next every `rotate_seconds`
+  Per-line rules: audience (everyone / UK / outside UK), "hide once subscribed"
+  (newsletter success is remembered in the browser; logged-in customers who accept
+  marketing are excluded server-side) and "only while a deal is live on this page".
+{%- endcomment -%}
 {%- liquid
   assign is_uk = false
   if localization.market.handle == 'gb'
     assign is_uk = true
   endif
+  assign subscribed = false
+  if customer and customer.accepts_marketing
+    assign subscribed = true
+  endif
 -%}
 {%- if section.blocks.size > 0 -%}
-  <div class="cr-ticker" aria-label="{{ section.settings.aria_label | escape }}">
+  <div class="cr-ticker" aria-label="{{ section.settings.aria_label | escape }}" id="cr-ticker-{{ section.id }}" data-pool-size="{{ section.settings.pool_size }}" data-rotate="{{ section.settings.rotate_seconds }}">
     <div class="cr-ticker__track">
       {%- for i in (1..2) -%}
         <div class="cr-ticker__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
           {%- for block in section.blocks -%}
             {%- if block.settings.show == 'uk' and is_uk == false -%}{%- continue -%}{%- endif -%}
             {%- if block.settings.show == 'intl' and is_uk -%}{%- continue -%}{%- endif -%}
-            {%- if block.settings.link != blank -%}
-              <a href="{{ block.settings.link }}" class="cr-ticker__item"{% if i == 1 %} {{ block.shopify_attributes }}{% else %} tabindex="-1"{% endif %}>{% render 'cart-room-copy', text: block.settings.text %}</a>
-            {%- else -%}
-              <span class="cr-ticker__item"{% if i == 1 %} {{ block.shopify_attributes }}{% endif %}>{% render 'cart-room-copy', text: block.settings.text %}</span>
-            {%- endif -%}
+            {%- if block.settings.rule == 'no_subscribers' and subscribed -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign tag = 'span'
+              if block.settings.link != blank or block.settings.rule == 'deal_live'
+                assign tag = 'a'
+              endif
+            -%}
+            <{{ tag }}
+              {% if tag == 'a' %}href="{{ block.settings.link | default: '#' }}"{% endif %}
+              class="cr-ticker__item"
+              data-i="{{ forloop.index0 }}"
+              {% unless block.settings.pinned %}data-pool{% endunless %}
+              {% if block.settings.rule != 'always' %}data-rule="{{ block.settings.rule }}"{% endif %}
+              {% if i == 1 %}{{ block.shopify_attributes }}{% else %}tabindex="-1"{% endif %}
+            >{% render 'cart-room-copy', text: block.settings.text %}</{{ tag }}>
           {%- endfor -%}
         </div>
       {%- endfor -%}
     </div>
   </div>
+  <script>
+    (function () {
+      var root = document.getElementById('cr-ticker-{{ section.id }}');
+      if (!root) return;
+      var groups = Array.prototype.slice.call(root.querySelectorAll('.cr-ticker__group'));
+      var poolSize = parseInt(root.dataset.poolSize, 10) || 4;
+      var rotate = (parseInt(root.dataset.rotate, 10) || 0) * 1000;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // --- rules that need the browser ---------------------------------------
+      var subscribed = false;
+      try { subscribed = !!localStorage.getItem('cr_newsletter'); } catch (e) {}
+      var deal = document.querySelector('[data-cr-deal-live]');
+      groups.forEach(function (g) {
+        Array.prototype.slice.call(g.querySelectorAll('[data-rule]')).forEach(function (el) {
+          var rule = el.dataset.rule;
+          if (rule === 'no_subscribers' && subscribed) el.remove();
+          else if (rule === 'deal_live') { if (deal) el.setAttribute('href', '#' + deal.id); else el.remove(); }
+        });
+      });
+
+      // --- per-visitor shuffle (stable for the session) ------------------------
+      var seed;
+      try { seed = parseInt(sessionStorage.getItem('cr_ticker_seed'), 10); } catch (e) {}
+      if (!seed) { seed = (Math.random() * 2147483647) | 0; try { sessionStorage.setItem('cr_ticker_seed', seed); } catch (e) {} }
+      var rand = function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      var pool = Array.prototype.slice.call(groups[0].querySelectorAll('[data-pool]')).map(function (el) { return el.dataset.i; });
+      for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+      if (!pool.length) return;
+
+      // Reorder the pool lines to the visitor's order (pinned lines keep their place, first),
+      // then show the first poolSize of them.
+      groups.forEach(function (g) {
+        pool.forEach(function (idx) { var el = g.querySelector('[data-pool][data-i="' + idx + '"]'); if (el) g.appendChild(el); });
+      });
+      var visible = pool.slice(0, poolSize);
+      var queue = pool.slice(poolSize);
+      var setVisible = function (idx, on) {
+        groups.forEach(function (g) {
+          var el = g.querySelector('[data-pool][data-i="' + idx + '"]');
+          if (!el) return;
+          el.hidden = !on;
+          if (on && !reduce) { el.classList.remove('is-in'); void el.offsetWidth; el.classList.add('is-in'); }
+        });
+      };
+      visible.forEach(function (idx) { setVisible(idx, true); });
+      queue.forEach(function (idx) { setVisible(idx, false); });
+
+      // --- rotation: one slot at a time, round-robin; the queue is least-recently-shown first ---
+      if (rotate > 0 && queue.length && !(window.Shopify && Shopify.designMode)) {
+        var slot = 0;
+        setInterval(function () {
+          if (document.hidden) return;
+          var k = slot % visible.length;
+          var outgoing = visible[k];
+          var incoming = queue.shift();
+          visible[k] = incoming;
+          queue.push(outgoing);
+          setVisible(outgoing, false);
+          setVisible(incoming, true);
+          slot++;
+        }, rotate);
+      }
+    })();
+  </script>
 {%- endif -%}
 
 {% schema %}
@@ -31,32 +120,42 @@
   "tag": "div",
   "class": "section-cr-ticker",
   "settings": [
-    { "type": "text", "id": "aria_label", "default": "Store announcements", "label": "Accessible label" }
+    { "type": "text", "id": "aria_label", "default": "Store announcements", "label": "Accessible label" },
+    { "type": "range", "id": "pool_size", "min": 2, "max": 8, "step": 1, "default": 4, "label": "Shuffled lines shown at once", "info": "Pinned lines always show as well" },
+    { "type": "range", "id": "rotate_seconds", "min": 0, "max": 60, "step": 5, "default": 25, "unit": "s", "label": "Swap a line every", "info": "0 turns rotation off" }
   ],
   "blocks": [
     {
       "type": "line",
       "name": "Line",
       "settings": [
-        { "type": "text", "id": "text", "default": "Free UK delivery over £25", "label": "Text", "info": "{country} and {currency} are filled in per shopper" },
+        { "type": "text", "id": "text", "default": "Everything you need. One cart.", "label": "Text", "info": "{country} and {currency} are filled in per shopper" },
         { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "pinned", "default": false, "label": "Pinned (always in the tape, not shuffled)" },
         { "type": "select", "id": "show", "default": "all", "label": "Show to", "options": [
           { "value": "all", "label": "Everyone" },
           { "value": "uk", "label": "UK shoppers only" },
           { "value": "intl", "label": "Shoppers outside the UK only" }
+        ] },
+        { "type": "select", "id": "rule", "default": "always", "label": "Only show", "options": [
+          { "value": "always", "label": "Always" },
+          { "value": "no_subscribers", "label": "Until they join the newsletter" },
+          { "value": "deal_live", "label": "While a deal is live on this page (links to it)" }
         ] }
       ]
     }
   ],
-  "max_blocks": 8,
+  "max_blocks": 20,
   "presets": [
     {
       "name": "Cart Room ticker",
       "blocks": [
-        { "type": "line", "settings": { "text": "Free UK delivery over £25" } },
-        { "type": "line", "settings": { "text": "Posted from London within 1 working day" } },
-        { "type": "line", "settings": { "text": "30-day returns" } },
-        { "type": "line", "settings": { "text": "Thank you · come again" } }
+        { "type": "line", "settings": { "text": "Free UK delivery over £25", "pinned": true, "show": "uk" } },
+        { "type": "line", "settings": { "text": "Ships to {country} · tracked to your door", "pinned": true, "show": "intl" } },
+        { "type": "line", "settings": { "text": "Everything you need. One cart." } },
+        { "type": "line", "settings": { "text": "13 departments · one basket · one delivery" } },
+        { "type": "line", "settings": { "text": "10% off your first basket · join the list", "rule": "no_subscribers" } },
+        { "type": "line", "settings": { "text": "Deal of the day · blink and it's gone", "rule": "deal_live" } }
       ]
     }
   ],
