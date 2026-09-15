@@ -19,8 +19,10 @@
       {%- endform -%}
     </div>
   </div>
-  <div class="cr-join__road" aria-hidden="true"></div>
-  <div class="cr-join__roller" aria-hidden="true">{% render 'cart-room-mark' %}</div>
+  <div class="cr-join__lane" aria-hidden="true">
+    <div class="cr-join__road"></div>
+    <div class="cr-join__roller">{% render 'cart-room-mark' %}</div>
+  </div>
 </section>
 
 {% schema %}
