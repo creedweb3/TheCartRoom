@@ -272,6 +272,37 @@
       ]
     },
     {
+      "handle": "anime",
+      "title": "Anime",
+      "blurb": "Figures, plushies, cosplay and wall art from the shows you actually watch.",
+      "subs": [
+        {
+          "handle": "figures-collectibles",
+          "title": "Figures & Collectibles"
+        },
+        {
+          "handle": "clothing-cosplay",
+          "title": "Clothing & Cosplay"
+        },
+        {
+          "handle": "plushies",
+          "title": "Plushies"
+        },
+        {
+          "handle": "posters-wall-art",
+          "title": "Posters & Wall Art"
+        },
+        {
+          "handle": "accessories-keychains",
+          "title": "Accessories & Keychains"
+        },
+        {
+          "handle": "stationery-stickers",
+          "title": "Stationery & Stickers"
+        }
+      ]
+    },
+    {
       "handle": "deals-gifts",
       "title": "Deals & Gifts",
       "blurb": "Under a tenner, gift sets, party bits and the clearance shelf.",
@@ -343,7 +374,8 @@
       "car-bike": "697183338834",
       "office-stationery": "697183371602",
       "deals-gifts": "697183404370",
-      "seasonal": "697183437138"
+      "seasonal": "697183437138",
+      "anime": "697185993042"
     },
     "subcategories": {
       "tech-phones-cases": "697183469906",
@@ -406,7 +438,13 @@
       "seasonal-valentines": "697185435986",
       "seasonal-mothers-fathers-day": "697185468754",
       "seasonal-summer": "697185501522",
-      "seasonal-back-to-school": "697185534290"
+      "seasonal-back-to-school": "697185534290",
+      "anime-figures-collectibles": "697186025810",
+      "anime-clothing-cosplay": "697186058578",
+      "anime-plushies": "697186091346",
+      "anime-posters-wall-art": "697186124114",
+      "anime-accessories-keychains": "697186156882",
+      "anime-stationery-stickers": "697186189650"
     }
   }
 }

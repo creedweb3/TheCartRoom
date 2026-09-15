@@ -13,7 +13,7 @@
       "type": "cart-room-departments",
       "settings": {
         "title": "Departments",
-        "intro": "<p>Twelve departments, one basket, one delivery. Pick a door.</p>",
+        "intro": "<p>Thirteen departments, one basket, one delivery. Pick a door.</p>",
         "use_all_collections": false,
         "exclude_handle": "selling-now",
         "show_count": true,

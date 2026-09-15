@@ -5,7 +5,6 @@
 @media screen and (min-width: 990px) {
   .cr-depts__list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.8rem; overflow: visible; padding-top: 1.2rem; padding-bottom: 1.2rem; }
   .cr-depts__list li { min-width: 0; }
-  .cr-depts__list li:last-child { grid-column: span 2; }
   .cr-depts__link { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0.6rem 0.6rem 0.4rem; font-size: clamp(1.15rem, 1.05vw, 1.4rem); text-align: center; overflow: hidden; text-overflow: ellipsis; }
   .cr-depts__link:hover, .cr-depts__link.is-current { transform: rotate(0) translateY(-0.2rem); }
 }
