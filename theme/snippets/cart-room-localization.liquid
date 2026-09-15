@@ -31,7 +31,37 @@
     (function () {
       var f = document.getElementById('cr-loc-{{ id }}');
       if (!f) return;
-      f.querySelector('.cr-loc__select').addEventListener('change', function () { f.submit(); });
+      var sel = f.querySelector('.cr-loc__select');
+      var KEY = 'cr_loc_manual';
+      sel.addEventListener('change', function () {
+        try { localStorage.setItem(KEY, sel.value); } catch (e) {}
+        f.submit();
+      });
+      {%- if id == 'header' %}
+      // First visit: land the shopper in the market for the country Shopify detects from
+      // their IP. A manual choice (above) is remembered and never overridden.
+      if (window.Shopify && Shopify.designMode) return;
+      try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+      var current = {{ localization.country.iso_code | json }};
+      var available = {{ localization.available_countries | map: 'iso_code' | json }};
+      var apply = function (code) {
+        if (!code || code === current || available.indexOf(code) === -1) return;
+        sel.value = code;
+        f.submit();
+      };
+      var cached = null;
+      try { cached = sessionStorage.getItem('cr_loc_detected'); } catch (e) {}
+      if (cached) return apply(cached);
+      fetch('/browsing_context_suggestions.json?country[enabled]=true', { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var code = d && d.detected_values && d.detected_values.country && d.detected_values.country.handle;
+          if (!code) return;
+          try { sessionStorage.setItem('cr_loc_detected', code); } catch (e) {}
+          apply(code);
+        })
+        .catch(function () {});
+      {%- endif %}
     })();
   </script>
 {%- endif -%}
