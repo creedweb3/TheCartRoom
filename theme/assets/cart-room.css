@@ -3,6 +3,19 @@
    the bottom block re-skins Origin's stock pieces (buttons, cards, drawer) to match. */
 
 
+/* Luckiest Guy draws currency symbols tiny. This companion face covers ONLY the currency
+   code points (£ $ € ¥ ₹) with Rubik Bold and sits first in the display stack, so every
+   price, sticker and ticker line gets a proper symbol while everything else stays Luckiest Guy. */
+@font-face {
+  font-family: 'CR Currency';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: local('Rubik Bold'), local('Rubik-Bold'), url(https://fonts.gstatic.com/s/rubik/v31/iJWZBXyIfDnIV5PNhY1KTN7Z-Yh-4I-FV0U1.woff2) format('woff2');
+  unicode-range: U+0024, U+00A3, U+00A5, U+20AC, U+20B9;
+  size-adjust: 112%;
+}
+
 :root {
   --cr-ink: #111111;
   --cr-paper: #ffffff;
@@ -13,7 +26,7 @@
   --cr-line: 3px;
   --cr-radius: 1.4rem;
   --cr-shadow: 0.4rem 0.4rem 0 var(--cr-ink);
-  --cr-display: 'Luckiest Guy', 'Arial Black', Impact, sans-serif;
+  --cr-display: 'CR Currency', 'Luckiest Guy', 'Arial Black', Impact, sans-serif;
   --cr-body: 'Rubik', 'Segoe UI', system-ui, sans-serif;
 }
 
