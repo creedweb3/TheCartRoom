@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+<style>@import url('https://fonts.googleapis.com/css2?family=Bungee&amp;display=swap');</style>
+<rect width="800" height="400" fill="#ffffff"/>
+<text x="400" y="50" font-family="Bungee, Impact, sans-serif" font-size="32" letter-spacing="12" fill="#111111" text-anchor="middle">THE</text>
+<g font-family="Bungee, Impact, sans-serif" font-size="170" fill="#111111" text-anchor="middle">
+  <text x="406" y="190" letter-spacing="12">CART</text>
+  <text x="406" y="350" letter-spacing="12">ROOM</text>
+</g>
+<!-- the O's become narrowed eyes -->
+<g fill="#111111">
+  <circle cx="322" cy="289" r="36"/>
+  <circle cx="460" cy="289" r="36"/>
+</g>
+<g fill="#ffffff">
+  <path d="M300 270 L344 289 V308 L300 296 Z"/>
+  <path d="M482 270 L438 289 V308 L482 296 Z"/>
+</g>
+</svg>

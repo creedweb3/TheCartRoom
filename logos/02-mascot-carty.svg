@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+<style>@import url('https://fonts.googleapis.com/css2?family=Lilita+One&amp;display=swap');</style>
+<rect width="920" height="440" fill="#ffffff"/>
+<g transform="translate(30 30)">
+  <!-- sparks -->
+  <g stroke="#111111" stroke-width="12" stroke-linecap="round" fill="none">
+    <path d="M150 42 L140 12"/><path d="M190 36 L194 6"/><path d="M112 62 L90 42"/>
+  </g>
+  <ellipse cx="235" cy="352" rx="150" ry="12" fill="#111111" opacity=".12"/>
+  <!-- handle -->
+  <path d="M132 168 L82 96 H30" fill="none" stroke="#111111" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 168 L82 96 H30" fill="none" stroke="#FFCE1B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- legs -->
+  <path d="M168 280 V300 M302 280 V300" stroke="#111111" stroke-width="12" stroke-linecap="round"/>
+  <!-- basket -->
+  <path d="M120 150 H350 L318 280 H150 Z" fill="#FFCE1B" stroke="#111111" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M112 150 H358" stroke="#111111" stroke-width="22" stroke-linecap="round"/>
+  <path d="M296 176 L286 256 M322 176 L310 256" stroke="#111111" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+  <!-- eyes -->
+  <ellipse cx="192" cy="212" rx="28" ry="32" fill="#ffffff" stroke="#111111" stroke-width="9"/>
+  <ellipse cx="256" cy="212" rx="28" ry="32" fill="#ffffff" stroke="#111111" stroke-width="9"/>
+  <circle cx="204" cy="220" r="11" fill="#111111"/><circle cx="268" cy="220" r="11" fill="#111111"/>
+  <!-- smug lids -->
+  <path d="M158 174 H228 V198 Q192 188 158 200 Z" fill="#FFCE1B"/>
+  <path d="M222 174 H292 V198 Q256 188 222 200 Z" fill="#FFCE1B"/>
+  <path d="M160 199 Q192 188 226 198" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+  <path d="M224 199 Q256 188 290 198" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+  <path d="M206 250 Q232 268 258 248" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+  <!-- wheels -->
+  <circle cx="168" cy="320" r="26" fill="#ffffff" stroke="#111111" stroke-width="12"/>
+  <circle cx="302" cy="320" r="26" fill="#ffffff" stroke="#111111" stroke-width="12"/>
+  <circle cx="168" cy="320" r="8" fill="#111111"/><circle cx="302" cy="320" r="8" fill="#111111"/>
+</g>
+<g font-family="'Lilita One', 'Arial Black', sans-serif" fill="#111111">
+  <text x="432" y="118" font-size="46" letter-spacing="10">THE</text>
+  <text x="426" y="248" font-size="150">CART</text>
+  <text x="426" y="378" font-size="150">ROOM</text>
+</g>
+</svg>

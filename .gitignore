@@ -8,3 +8,4 @@ desktop.ini
 
 # Node
 node_modules/
+.claude/

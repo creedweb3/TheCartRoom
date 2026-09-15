@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+<style>@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;display=swap');</style>
+<defs>
+  <g id="cr-mark15">
+    <path d="M74 100 L46 60 H14" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 100 H250 Q262 100 259 112 L236 214 Q233 226 220 226 H100 Q88 226 85 214 L62 112 Q59 100 70 100 Z" fill="currentColor"/>
+    <path d="M112 148 L158 168 V190 L112 176 Z" fill="var(--bg)"/>
+    <path d="M208 148 L162 168 V190 L208 176 Z" fill="var(--bg)"/>
+    <circle cx="112" cy="262" r="22" fill="currentColor"/><circle cx="112" cy="262" r="7" fill="var(--bg)"/>
+    <circle cx="208" cy="262" r="22" fill="currentColor"/><circle cx="208" cy="262" r="7" fill="var(--bg)"/>
+  </g>
+  <g id="dc-text" font-family="'Luckiest Guy', 'Arial Black', sans-serif" font-size="170" text-anchor="middle">
+    <text x="400" y="262"><tspan rotate="-4 3 -3 4">CART</tspan></text>
+    <text x="400" y="452"><tspan rotate="3 -3 4 -3">ROOM</tspan></text>
+  </g>
+</defs>
+<rect width="800" height="520" fill="#F5A623"/>
+<!-- sticker contour: black outer, white inner, black letters -->
+<use href="#dc-text" fill="#111111" stroke="#111111" stroke-width="46" stroke-linejoin="round" paint-order="stroke"/>
+<use href="#dc-text" fill="#ffffff" stroke="#ffffff" stroke-width="28" stroke-linejoin="round" paint-order="stroke"/>
+<use href="#dc-text" fill="#111111"/>
+<!-- the mark sits on top like a hat -->
+<g transform="translate(318 -12) rotate(-7 130 140) scale(.56)">
+  <use href="#cr-mark15" style="color:#111111;--bg:#111111" stroke="#111111" stroke-width="60" stroke-linejoin="round" stroke-linecap="round"/>
+  <use href="#cr-mark15" style="color:#ffffff;--bg:#ffffff" stroke="#ffffff" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+  <use href="#cr-mark15" style="color:#111111;--bg:#ffffff"/>
+</g>
+</svg>

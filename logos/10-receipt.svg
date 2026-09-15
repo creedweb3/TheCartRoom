@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+<style>@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;display=swap');</style>
+<rect width="800" height="520" fill="#FFCE1B"/>
+<g transform="rotate(-2 400 260)">
+  <path fill="#111111" d="M180 60 L200 46 L220 60 L240 46 L260 60 L280 46 L300 60 L320 46 L340 60 L360 46 L380 60 L400 46 L420 60 L440 46 L460 60 L480 46 L500 60 L520 46 L540 60 L560 46 L580 60 L600 46 L620 60 V460 L600 474 L580 460 L560 474 L540 460 L520 474 L500 460 L480 474 L460 460 L440 474 L420 460 L400 474 L380 460 L360 474 L340 460 L320 474 L300 460 L280 474 L260 460 L240 474 L220 460 L200 474 L180 460 Z"/>
+  <!-- red cart at the top of the slip -->
+  <g transform="translate(372 76) scale(.6)" stroke="#E63B2E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M4 10 H24 L36 66 H84 L98 28 H30"/>
+    <circle cx="46" cy="84" r="8" fill="#E63B2E"/><circle cx="78" cy="84" r="8" fill="#E63B2E"/>
+  </g>
+  <path d="M212 148 H588" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <g font-family="'Luckiest Guy', 'Arial Black', sans-serif" fill="#ffffff" text-anchor="middle">
+    <text x="400" y="262" font-size="128">CART</text>
+    <text x="400" y="372" font-size="128">ROOM</text>
+    <text x="400" y="438" font-size="22" letter-spacing="5">THANK YOU &#183; COME AGAIN</text>
+  </g>
+  <path d="M212 398 H588" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+</g>
+</svg>

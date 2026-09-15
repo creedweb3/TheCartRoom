@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380">
+<style>@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&amp;display=swap');</style>
+<rect width="900" height="380" fill="#111111"/>
+<!-- one continuous stroke -->
+<path d="M80 110 H140 L190 262 L205 292 A22 22 0 1 0 235 292 L245 262 H330 L345 292 A22 22 0 1 0 375 292 L385 262 L410 150 H153"
+      fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="'Rubik Mono One', Impact, sans-serif" fill="#ffffff">
+  <text x="490" y="128" font-size="26" letter-spacing="8">THE</text>
+  <text x="486" y="206" font-size="58">CART</text>
+  <text x="486" y="282" font-size="58">ROOM</text>
+</g>
+<path d="M490 318 H800" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

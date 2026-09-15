@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+<style>@import url('https://fonts.googleapis.com/css2?family=Bungee&amp;display=swap');</style>
+<rect width="800" height="400" fill="#ffffff"/>
+<text x="400" y="160" font-family="Bungee, Impact, sans-serif" font-size="60" letter-spacing="6" fill="#111111" text-anchor="middle">THE CART</text>
+<g font-family="Bungee, Impact, sans-serif" font-size="190" fill="#111111">
+  <text x="91" y="340">R</text>
+  <text x="548" y="340">M</text>
+</g>
+<!-- first O: the cart -->
+<rect x="246" y="203" width="137" height="137" rx="30" fill="#111111"/>
+<g transform="translate(264 220) scale(1.0)" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M8 14 H24 L36 66 H82 L94 30 H30"/>
+  <circle cx="44" cy="84" r="7" fill="#ffffff"/><circle cx="76" cy="84" r="7" fill="#ffffff"/>
+</g>
+<!-- second O: the room -->
+<rect x="397" y="203" width="137" height="137" rx="30" fill="#111111"/>
+<g transform="translate(397 203)">
+  <path d="M42 108 V54 A26 26 0 0 1 94 54 V108 Z" fill="#ffffff"/>
+  <circle cx="82" cy="84" r="6" fill="#111111"/>
+  <rect x="26" y="108" width="84" height="9" rx="4.5" fill="#ffffff"/>
+</g>
+</svg>

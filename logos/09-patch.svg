@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<style>@import url('https://fonts.googleapis.com/css2?family=Bungee&amp;display=swap');</style>
+<defs>
+  <path id="arc-top" d="M 95 300 A 205 205 0 0 1 505 300"/>
+  <path id="arc-bottom" d="M 95 300 A 205 205 0 0 0 505 300"/>
+  <g id="cr-mark9">
+    <path d="M74 100 L46 60 H14" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 100 H250 Q262 100 259 112 L236 214 Q233 226 220 226 H100 Q88 226 85 214 L62 112 Q59 100 70 100 Z" fill="#ffffff"/>
+    <path d="M112 148 L158 168 V190 L112 176 Z" fill="#111111"/>
+    <path d="M208 148 L162 168 V190 L208 176 Z" fill="#111111"/>
+    <circle cx="112" cy="262" r="22" fill="#ffffff"/><circle cx="112" cy="262" r="7" fill="#111111"/>
+    <circle cx="208" cy="262" r="22" fill="#ffffff"/><circle cx="208" cy="262" r="7" fill="#111111"/>
+  </g>
+</defs>
+<rect width="600" height="600" fill="#F5A623"/>
+<circle cx="300" cy="300" r="272" fill="#111111"/>
+<circle cx="300" cy="300" r="250" fill="none" stroke="#ffffff" stroke-width="7"/>
+<circle cx="300" cy="300" r="164" fill="none" stroke="#ffffff" stroke-width="7"/>
+<use href="#cr-mark9" transform="translate(222 218) scale(.58)"/>
+<text font-family="Bungee, Impact, sans-serif" font-size="46" letter-spacing="7" fill="#ffffff">
+  <textPath href="#arc-top" startOffset="50%" text-anchor="middle">THE CART ROOM</textPath>
+</text>
+<text font-family="Bungee, Impact, sans-serif" font-size="26" letter-spacing="8" fill="#ffffff">
+  <textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">EST. 2026</textPath>
+</text>
+<circle cx="88" cy="300" r="7" fill="#ffffff"/><circle cx="512" cy="300" r="7" fill="#ffffff"/>
+</svg>

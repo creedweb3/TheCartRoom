@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+<style>@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;display=swap');</style>
+<defs>
+  <g id="cr-mark17">
+    <path d="M74 100 L46 60 H14" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 100 H250 Q262 100 259 112 L236 214 Q233 226 220 226 H100 Q88 226 85 214 L62 112 Q59 100 70 100 Z" fill="currentColor"/>
+    <path d="M112 148 L158 168 V190 L112 176 Z" fill="var(--bg)"/>
+    <path d="M208 148 L162 168 V190 L208 176 Z" fill="var(--bg)"/>
+    <circle cx="112" cy="262" r="22" fill="currentColor"/><circle cx="112" cy="262" r="7" fill="var(--bg)"/>
+    <circle cx="208" cy="262" r="22" fill="currentColor"/><circle cx="208" cy="262" r="7" fill="var(--bg)"/>
+  </g>
+  <g id="door17">
+    <path d="M42 108 V54 A26 26 0 0 1 94 54 V108 Z" fill="currentColor"/>
+    <circle cx="82" cy="84" r="6" fill="var(--bg)"/>
+    <rect x="26" y="108" width="84" height="9" rx="4.5" fill="currentColor"/>
+  </g>
+</defs>
+<rect width="800" height="620" fill="#FFCE1B"/>
+<g transform="rotate(-2 400 305)">
+  <!-- die-cut receipt slab: black keyline, white border, black body -->
+  <path d="M130 70 L152.5 56 L175 70 L197.5 56 L220 70 L242.5 56 L265 70 L287.5 56 L310 70 L332.5 56 L355 70 L377.5 56 L400 70 L422.5 56 L445 70 L467.5 56 L490 70 L512.5 56 L535 70 L557.5 56 L580 70 L602.5 56 L625 70 L647.5 56 L670 70 L670 540 L670 540 L647.5 554 L625 540 L602.5 554 L580 540 L557.5 554 L535 540 L512.5 554 L490 540 L467.5 554 L445 540 L422.5 554 L400 540 L377.5 554 L355 540 L332.5 554 L310 540 L287.5 554 L265 540 L242.5 554 L220 540 L197.5 554 L175 540 L152.5 554 L130 540 Z" fill="none" stroke="#111111" stroke-width="40" stroke-linejoin="round"/>
+  <path d="M130 70 L152.5 56 L175 70 L197.5 56 L220 70 L242.5 56 L265 70 L287.5 56 L310 70 L332.5 56 L355 70 L377.5 56 L400 70 L422.5 56 L445 70 L467.5 56 L490 70 L512.5 56 L535 70 L557.5 56 L580 70 L602.5 56 L625 70 L647.5 56 L670 70 L670 540 L670 540 L647.5 554 L625 540 L602.5 554 L580 540 L557.5 554 L535 540 L512.5 554 L490 540 L467.5 554 L445 540 L422.5 554 L400 540 L377.5 554 L355 540 L332.5 554 L310 540 L287.5 554 L265 540 L242.5 554 L220 540 L197.5 554 L175 540 L152.5 554 L130 540 Z" fill="none" stroke="#ffffff" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M130 70 L152.5 56 L175 70 L197.5 56 L220 70 L242.5 56 L265 70 L287.5 56 L310 70 L332.5 56 L355 70 L377.5 56 L400 70 L422.5 56 L445 70 L467.5 56 L490 70 L512.5 56 L535 70 L557.5 56 L580 70 L602.5 56 L625 70 L647.5 56 L670 70 L670 540 L670 540 L647.5 554 L625 540 L602.5 554 L580 540 L557.5 554 L535 540 L512.5 554 L490 540 L467.5 554 L445 540 L422.5 554 L400 540 L377.5 554 L355 540 L332.5 554 L310 540 L287.5 554 L265 540 L242.5 554 L220 540 L197.5 554 L175 540 L152.5 554 L130 540 Z" fill="#111111"/>
+
+  <g font-family="'Luckiest Guy', 'Arial Black', sans-serif" fill="#ffffff" text-anchor="middle">
+    <text x="400" y="150" font-size="56" letter-spacing="4"><tspan rotate="-3 2 -2 0 3 -2 2 -3">THE CART</tspan></text>
+    <text x="400" y="415" font-size="24" letter-spacing="5">THANK YOU &#183; COME AGAIN</text>
+  </g>
+  <path d="M170 175 H630" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <path d="M170 372 H630" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+  <!-- R [cart] [door] M -->
+  <g font-family="'Luckiest Guy', 'Arial Black', sans-serif" font-size="160" fill="#ffffff">
+    <text x="156" y="330" transform="rotate(-4 205 273)">R</text>
+    <text x="518" y="330" transform="rotate(4 580 273)">M</text>
+  </g>
+  <g transform="rotate(3 322 273)">
+    <rect x="265" y="216" width="114" height="114" rx="24" fill="#ffffff"/>
+    <use href="#cr-mark17" transform="translate(278 216) scale(.34)" style="color:#111111;--bg:#ffffff"/>
+  </g>
+  <g transform="rotate(-3 448 273)">
+    <rect x="391" y="216" width="114" height="114" rx="24" fill="#ffffff"/>
+    <use href="#door17" transform="translate(391 216) scale(.83)" style="color:#111111;--bg:#ffffff"/>
+  </g>
+
+  <!-- barcode -->
+  <rect x="292" y="446" width="5" height="58" fill="#ffffff"/><rect x="300" y="446" width="7" height="58" fill="#ffffff"/><rect x="313" y="446" width="3" height="58" fill="#ffffff"/><rect x="319" y="446" width="9" height="58" fill="#ffffff"/><rect x="331" y="446" width="5" height="58" fill="#ffffff"/><rect x="342" y="446" width="3" height="58" fill="#ffffff"/><rect x="351" y="446" width="3" height="58" fill="#ffffff"/><rect x="357" y="446" width="3" height="58" fill="#ffffff"/><rect x="364" y="446" width="7" height="58" fill="#ffffff"/><rect x="374" y="446" width="3" height="58" fill="#ffffff"/><rect x="380" y="446" width="9" height="58" fill="#ffffff"/><rect x="393" y="446" width="3" height="58" fill="#ffffff"/><rect x="402" y="446" width="3" height="58" fill="#ffffff"/><rect x="408" y="446" width="9" height="58" fill="#ffffff"/><rect x="420" y="446" width="9" height="58" fill="#ffffff"/><rect x="435" y="446" width="7" height="58" fill="#ffffff"/><rect x="445" y="446" width="3" height="58" fill="#ffffff"/><rect x="451" y="446" width="9" height="58" fill="#ffffff"/><rect x="463" y="446" width="5" height="58" fill="#ffffff"/><rect x="472" y="446" width="3" height="58" fill="#ffffff"/><rect x="481" y="446" width="3" height="58" fill="#ffffff"/><rect x="490" y="446" width="5" height="58" fill="#ffffff"/><rect x="501" y="446" width="3" height="58" fill="#ffffff"/><rect x="507" y="446" width="9" height="58" fill="#ffffff"/>
+</g>
+</svg>

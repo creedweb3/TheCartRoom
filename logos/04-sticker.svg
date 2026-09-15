@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+<style>@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;display=swap');</style>
+<rect width="800" height="520" fill="#F5A623"/>
+<g fill="#111111">
+  <rect x="120" y="92" width="612" height="350" rx="26" transform="rotate(-1.6 425 265)"/>
+  <rect x="128" y="100" width="598" height="342" rx="26" transform="rotate(1.4 425 265)"/>
+  <rect x="580" y="66" width="140" height="90" rx="18" transform="rotate(2 650 110)"/>
+  <rect x="96" y="360" width="150" height="100" rx="18" transform="rotate(-3 170 410)"/>
+</g>
+<g font-family="'Luckiest Guy', 'Arial Black', sans-serif" font-size="150" fill="#ffffff">
+  <text x="196" y="250" transform="rotate(-4 240 200)">C</text>
+  <text x="298" y="246" transform="rotate(3 340 200)">A</text>
+  <text x="398" y="252" transform="rotate(-2 440 200)">R</text>
+  <text x="494" y="246" transform="rotate(4 530 200)">T</text>
+  <text x="300" y="404" transform="rotate(3 340 360)">R</text>
+  <text x="396" y="408" transform="rotate(-3 440 360)">O</text>
+  <text x="492" y="402" transform="rotate(2 530 360)">O</text>
+  <text x="588" y="408" transform="rotate(-4 640 360)">M</text>
+</g>
+<circle cx="672" cy="150" r="14" fill="#E63B2E"/>
+<g transform="translate(140 318) rotate(-14 60 50) scale(1.15)" stroke="#E63B2E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M4 10 H24 L36 66 H84 L98 28 H30"/>
+  <circle cx="46" cy="84" r="8" fill="#E63B2E"/><circle cx="78" cy="84" r="8" fill="#E63B2E"/>
+</g>
+</svg>
