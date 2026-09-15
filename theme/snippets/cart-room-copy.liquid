@@ -1,0 +1,11 @@
+{% doc %}
+  Outputs a text setting with market placeholders filled in and HTML escaped.
+  {country}  -> the shopper's country name (e.g. "Canada")
+  {currency} -> the shopper's currency code (e.g. "CAD")
+
+  @param {string} text - the raw setting value
+
+  @example
+  {% render 'cart-room-copy', text: block.settings.text %}
+{% enddoc %}
+{{- text | replace: '{country}', localization.country.name | replace: '{currency}', localization.country.currency.iso_code | escape -}}

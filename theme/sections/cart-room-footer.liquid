@@ -5,8 +5,14 @@
         <a href="{{ routes.root_url }}" class="cr-footer__brand" aria-label="{{ shop.name | escape }}">
           {% render 'cart-room-logo', layout: 'stacked' %}
         </a>
-        {%- if section.settings.tagline != blank -%}
-          <p class="cr-footer__tagline">{{ section.settings.tagline | escape }}</p>
+        {%- liquid
+          assign tagline = section.settings.tagline
+          if localization.market.handle != 'gb' and section.settings.tagline_intl != blank
+            assign tagline = section.settings.tagline_intl
+          endif
+        -%}
+        {%- if tagline != blank -%}
+          <p class="cr-footer__tagline">{% render 'cart-room-copy', text: tagline %}</p>
         {%- endif -%}
       </div>
 
@@ -77,6 +83,7 @@
           {%- endfor -%}
         </ul>
       {%- endif -%}
+      {% render 'cart-room-localization', id: 'footer' %}
       <span class="cr-footer__stamp">{{ section.settings.stamp | escape }}</span>
     </div>
   </div>
@@ -89,6 +96,7 @@
   "class": "section-footer",
   "settings": [
     { "type": "text", "id": "tagline", "default": "Small, well-made things for ordinary life. Chosen well, sent fast.", "label": "Tagline" },
+    { "type": "text", "id": "tagline_intl", "default": "Thirteen departments, one basket. Small, well-made things, chosen well and shipped to {country}.", "label": "Tagline (outside the UK)", "info": "{country} and {currency} are filled in per shopper" },
     { "type": "text", "id": "help_heading", "default": "Help", "label": "Help heading" },
     { "type": "link_list", "id": "help_menu", "default": "footer", "label": "Help menu" },
     { "type": "text", "id": "depts_heading", "default": "Departments", "label": "Departments heading" },

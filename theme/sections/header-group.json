@@ -18,13 +18,15 @@
           "type": "line",
           "settings": {
             "text": "Free UK delivery over £25",
-            "link": "/pages/delivery"
+            "link": "/pages/delivery",
+            "show": "uk"
           }
         },
         "l2": {
           "type": "line",
           "settings": {
-            "text": "Posted from London within 1 working day"
+            "text": "Posted from London within 1 working day",
+            "show": "uk"
           }
         },
         "l3": {
@@ -38,11 +40,27 @@
           "settings": {
             "text": "Thank you · come again"
           }
+        },
+        "i1": {
+          "type": "line",
+          "settings": {
+            "text": "Ships to {country} · tracked to your door",
+            "show": "intl"
+          }
+        },
+        "i2": {
+          "type": "line",
+          "settings": {
+            "text": "Prices in {currency} · no surprises at checkout",
+            "show": "intl"
+          }
         }
       },
       "block_order": [
         "l1",
         "l2",
+        "i1",
+        "i2",
         "l3",
         "l4"
       ],

@@ -1,6 +1,20 @@
 {%- liquid
   assign words = section.settings.heading | strip | split: ' '
   assign hit = section.settings.highlight_word | strip | downcase
+  # UK is the primary market; every other market gets the international copy
+  assign is_uk = false
+  if localization.market.handle == 'gb'
+    assign is_uk = true
+  endif
+  assign hero_text = section.settings.text
+  assign hero_badge = section.settings.badge
+  unless is_uk
+    if section.settings.text_intl != blank
+      assign hero_text = section.settings.text_intl
+    endif
+    assign hero_badge = section.settings.badge_intl
+  endunless
+  assign hero_text = hero_text | replace: '{country}', localization.country.name | replace: '{currency}', localization.country.currency.iso_code
 -%}
 <section class="cr-hero">
   <div class="page-width cr-hero__grid">
@@ -16,8 +30,8 @@
           {%- endfor -%}
         </h1>
       {%- endif -%}
-      {%- if section.settings.text != blank -%}
-        <div class="cr-hero__text rte">{{ section.settings.text }}</div>
+      {%- if hero_text != blank -%}
+        <div class="cr-hero__text rte">{{ hero_text }}</div>
       {%- endif -%}
       {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
         <div class="cr-hero__buttons">
@@ -44,8 +58,8 @@
           {% render 'cart-room-mascot' %}
         </div>
       {%- endif -%}
-      {%- if section.settings.badge != blank -%}
-        <span class="cr-hero__badge">{{ section.settings.badge | escape }}</span>
+      {%- if hero_badge != blank -%}
+        <span class="cr-hero__badge">{% render 'cart-room-copy', text: hero_badge %}</span>
       {%- endif -%}
     </div>
   </div>
@@ -65,7 +79,10 @@
     { "type": "text", "id": "button_label_2", "default": "Browse departments", "label": "Second button label" },
     { "type": "url", "id": "button_link_2", "label": "Second button link" },
     { "type": "image_picker", "id": "image", "label": "Image (leave empty to show the mascot)" },
-    { "type": "text", "id": "badge", "default": "Free UK delivery over £25", "label": "Round badge text (leave empty to hide)" }
+    { "type": "text", "id": "badge", "default": "Free UK delivery over £25", "label": "Round badge text (leave empty to hide)" },
+    { "type": "header", "content": "Outside the UK", "info": "Shown to shoppers in every other market. {country} and {currency} are filled in per shopper." },
+    { "type": "richtext", "id": "text_intl", "default": "<p>Small, well-made things across thirteen departments, tested by us and shipped tracked to your door in {country}.</p>", "label": "Text (international)" },
+    { "type": "text", "id": "badge_intl", "default": "Ships to {country}", "label": "Round badge text (international, leave empty to hide)" }
   ],
   "presets": [{ "name": "Cart Room hero" }]
 }

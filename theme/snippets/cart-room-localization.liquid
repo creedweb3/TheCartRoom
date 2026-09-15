@@ -1,0 +1,36 @@
+{% doc %}
+  Country / currency selector as a sticker pill. Renders nothing while only one
+  market is active, so the header stays clean until a second market is switched on.
+  Submits the standard localization form on change; JS-free fallback is the Go button.
+
+  @param {string} id - unique suffix for form and input ids
+
+  @example
+  {% render 'cart-room-localization', id: 'header' %}
+{% enddoc %}
+{%- if localization.available_countries.size > 1 -%}
+  {%- form 'localization', id: 'cr-loc-' | append: id, class: 'cr-loc' -%}
+    <label class="visually-hidden" for="cr-loc-select-{{ id }}">{{ 'localization.country_label' | t }}</label>
+    <span class="cr-loc__pill">
+      <span class="cr-loc__code" aria-hidden="true">{{ localization.country.iso_code }}</span>
+      <span class="cr-loc__sep" aria-hidden="true">·</span>
+      <span class="cr-loc__cur" aria-hidden="true">{{ localization.country.currency.symbol }}{{ localization.country.currency.iso_code }}</span>
+      <span class="cr-loc__caret" aria-hidden="true">&#9662;</span>
+      <select name="country_code" id="cr-loc-select-{{ id }}" class="cr-loc__select" autocomplete="off">
+        {%- for country in localization.available_countries -%}
+          <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>
+            {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+          </option>
+        {%- endfor -%}
+      </select>
+    </span>
+    <noscript><button type="submit" class="cr-loc__go">Go</button></noscript>
+  {%- endform -%}
+  <script>
+    (function () {
+      var f = document.getElementById('cr-loc-{{ id }}');
+      if (!f) return;
+      f.querySelector('.cr-loc__select').addEventListener('change', function () { f.submit(); });
+    })();
+  </script>
+{%- endif -%}

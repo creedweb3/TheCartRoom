@@ -45,6 +45,7 @@
       </form>
 
       <nav class="cr-header__utils" aria-label="Account and basket">
+        {% render 'cart-room-localization', id: 'header' %}
         {%- if shop.customer_accounts_enabled -%}
           <a href="{{ routes.account_url }}" class="cr-header__util">
             <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
@@ -82,6 +83,14 @@
   Origin re-renders #CartDrawer from the server on every basket change, so the bar is rebuilt
   from the rendered total each time. Threshold in pence; keep in step with Settings > Shipping.
 {% endcomment %}
+{%- liquid
+  # The free-delivery bar is a UK promise (GBP threshold, Royal Mail); keep it off for other markets
+  assign show_ship_bar = true
+  if section.settings.free_delivery_uk_only and localization.market.handle != 'gb'
+    assign show_ship_bar = false
+  endif
+-%}
+{%- if show_ship_bar -%}
 <script>
   (function () {
     var THRESHOLD = {{ section.settings.free_delivery_threshold | times: 100 }};
@@ -115,6 +124,7 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   })();
 </script>
+{%- endif -%}
 
 {%- if settings.cart_type == 'notification' -%}
   {%- render 'cart-notification', color_scheme: 'scheme-2' -%}
@@ -131,7 +141,8 @@
     { "type": "text", "id": "search_button", "default": "Go", "label": "Search button label" },
     { "type": "text", "id": "account_label", "default": "Account", "label": "Account label" },
     { "type": "text", "id": "basket_label", "default": "Basket", "label": "Basket label" },
-    { "type": "number", "id": "free_delivery_threshold", "default": 25, "label": "Free delivery threshold (£)" }
+    { "type": "number", "id": "free_delivery_threshold", "default": 25, "label": "Free delivery threshold (£)" },
+    { "type": "checkbox", "id": "free_delivery_uk_only", "default": true, "label": "Only show the free-delivery bar to UK shoppers" }
   ],
   "enabled_on": { "groups": ["header"] }
 }

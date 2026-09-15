@@ -1,3 +1,9 @@
+{%- liquid
+  assign is_uk = false
+  if localization.market.handle == 'gb'
+    assign is_uk = true
+  endif
+-%}
 <section class="cr-section cr-receipt-wrap">
   <div class="page-width">
     <div class="cr-receipt">
@@ -8,10 +14,12 @@
       <hr class="cr-receipt__rule">
       <ul class="cr-receipt__lines">
         {%- for block in section.blocks -%}
+          {%- if block.settings.show == 'uk' and is_uk == false -%}{%- continue -%}{%- endif -%}
+          {%- if block.settings.show == 'intl' and is_uk -%}{%- continue -%}{%- endif -%}
           <li class="cr-receipt__line" {{ block.shopify_attributes }}>
-            <b>{{ block.settings.label | escape }}</b>
+            <b>{% render 'cart-room-copy', text: block.settings.label %}</b>
             <span class="cr-receipt__dots"></span>
-            <span class="cr-receipt__val">{{ block.settings.value | escape }}</span>
+            <span class="cr-receipt__val">{% render 'cart-room-copy', text: block.settings.value %}</span>
           </li>
         {%- endfor -%}
       </ul>
@@ -43,7 +51,12 @@
       "name": "Line",
       "settings": [
         { "type": "text", "id": "label", "default": "UK dispatch", "label": "Label" },
-        { "type": "text", "id": "value", "default": "Within 1 working day", "label": "Value" }
+        { "type": "text", "id": "value", "default": "Within 1 working day", "label": "Value", "info": "{country} and {currency} are filled in per shopper" },
+        { "type": "select", "id": "show", "default": "all", "label": "Show to", "options": [
+          { "value": "all", "label": "Everyone" },
+          { "value": "uk", "label": "UK shoppers only" },
+          { "value": "intl", "label": "Shoppers outside the UK only" }
+        ] }
       ]
     }
   ],

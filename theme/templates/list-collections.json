@@ -31,14 +31,16 @@
           "type": "line",
           "settings": {
             "label": "UK dispatch",
-            "value": "Within 1 working day, cut-off 2 pm"
+            "value": "Within 1 working day, cut-off 2 pm",
+            "show": "uk"
           }
         },
         "r2": {
           "type": "line",
           "settings": {
             "label": "Tracked delivery",
-            "value": "Royal Mail Tracked 48, free over £25"
+            "value": "Royal Mail Tracked 48, free over £25",
+            "show": "uk"
           }
         },
         "r3": {
@@ -47,12 +49,39 @@
             "label": "Returns",
             "value": "30 days, refund in 5 working days"
           }
+        },
+        "x1": {
+          "type": "line",
+          "settings": {
+            "label": "Dispatch",
+            "value": "Within 2 working days",
+            "show": "intl"
+          }
+        },
+        "x2": {
+          "type": "line",
+          "settings": {
+            "label": "Tracked delivery",
+            "value": "To your door in {country}, tracking on every order",
+            "show": "intl"
+          }
+        },
+        "x3": {
+          "type": "line",
+          "settings": {
+            "label": "Receipt",
+            "value": "Emailed with every order, in {currency}",
+            "show": "intl"
+          }
         }
       },
       "block_order": [
         "r1",
         "r2",
-        "r3"
+        "x1",
+        "x2",
+        "r3",
+        "x3"
       ],
       "settings": {
         "title": "Your order",
