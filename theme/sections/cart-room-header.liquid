@@ -1,7 +1,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rubik:wght@400;500;700&display=swap">
 {{ "cart-room.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-2.css" | asset_url | stylesheet_tag }}
+{{ "cart-room-3.css" | asset_url | stylesheet_tag }}
+<script src="{{ "cart-room.js" | asset_url }}" defer="defer"></script>
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
 {{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
 {{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}
@@ -49,14 +52,7 @@
           </a>
         {%- endif -%}
         <a href="{{ routes.cart_url }}" class="cr-header__util cr-header__basket" id="cart-icon-bubble">
-          <span class="cr-mark">{% render 'cart-room-mark' %}</span>
-          <span>{{ section.settings.basket_label | escape }}</span>
-          {%- if cart != empty -%}
-            <div class="cart-count-bubble">
-              {%- if cart.item_count < 100 -%}<span aria-hidden="true">{{ cart.item_count }}</span>{%- endif -%}
-              <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
-            </div>
-          {%- endif -%}
+          {% render 'cart-room-basket', label: section.settings.basket_label %}
         </a>
       </nav>
     </div>
@@ -93,7 +89,7 @@
     function inject(root) {
       var header = root.querySelector('.drawer__header');
       var totalEl = root.querySelector('.totals__total-value');
-      if (!header || !totalEl) return;
+      if (!header || !totalEl || !(THRESHOLD > 0)) return;
       var total = parseInt(totalEl.textContent.replace(/[^0-9]/g, ''), 10) || 0;
       var existing = root.querySelector('.orvane-ship');
       if (existing && existing.dataset.total === String(total)) return;
@@ -131,7 +127,7 @@
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo image (leave empty to use the built-in wordmark)" },
     { "type": "link_list", "id": "menu", "default": "main-menu", "label": "Department menu" },
-    { "type": "text", "id": "search_placeholder", "default": "Search 14 departments", "label": "Search placeholder" },
+    { "type": "text", "id": "search_placeholder", "default": "Search 13 departments", "label": "Search placeholder" },
     { "type": "text", "id": "search_button", "default": "Go", "label": "Search button label" },
     { "type": "text", "id": "account_label", "default": "Account", "label": "Account label" },
     { "type": "text", "id": "basket_label", "default": "Basket", "label": "Basket label" },

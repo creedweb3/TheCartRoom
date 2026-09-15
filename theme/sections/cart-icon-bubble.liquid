@@ -1,0 +1,6 @@
+{%- comment -%}
+  Overrides Origin's cart-icon-bubble section. cart-drawer.js / cart-notification.js
+  fetch this section and replace the innerHTML of #cart-icon-bubble with it, so it has to
+  produce the same markup as the header's basket pill.
+{%- endcomment -%}
+{% render 'cart-room-basket', label: 'Basket' %}

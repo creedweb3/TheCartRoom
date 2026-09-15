@@ -2,7 +2,6 @@
    Loaded after base.css and orvane.css. Everything here lives in the .cr-* namespace;
    the bottom block re-skins Origin's stock pieces (buttons, cards, drawer) to match. */
 
-@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rubik:wght@400;500;700&display=swap');
 
 :root {
   --cr-ink: #111111;

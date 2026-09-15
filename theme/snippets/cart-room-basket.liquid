@@ -1,0 +1,19 @@
+{% doc %}
+  Inner markup of the header basket pill. Rendered by the header AND by
+  sections/cart-icon-bubble.liquid, which Origin's cart JS swaps into #cart-icon-bubble
+  after every basket change — so both must stay identical.
+
+  @param {string} [label] - Visible label, defaults to "Basket"
+
+  @example
+  {% render 'cart-room-basket', label: 'Basket' %}
+{% enddoc %}
+<span class="cr-mark">{% render 'cart-room-mark' %}</span>
+<span>{{ label | default: 'Basket' | escape }}</span>
+<span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+{%- if cart != empty -%}
+  <div class="cart-count-bubble">
+    {%- if cart.item_count < 100 -%}<span aria-hidden="true">{{ cart.item_count }}</span>{%- endif -%}
+    <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+  </div>
+{%- endif -%}

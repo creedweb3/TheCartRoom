@@ -6,7 +6,7 @@
         <div class="cr-ticker__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
           {%- for block in section.blocks -%}
             {%- if block.settings.link != blank -%}
-              <a href="{{ block.settings.link }}" class="cr-ticker__item"{% if i == 1 %} {{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}</a>
+              <a href="{{ block.settings.link }}" class="cr-ticker__item"{% if i == 1 %} {{ block.shopify_attributes }}{% else %} tabindex="-1"{% endif %}>{{ block.settings.text | escape }}</a>
             {%- else -%}
               <span class="cr-ticker__item"{% if i == 1 %} {{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}</span>
             {%- endif -%}

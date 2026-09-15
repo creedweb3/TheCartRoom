@@ -4,6 +4,7 @@
 {%- liquid
   assign product = section.settings.product
   assign saving = 0
+  assign deal_form_id = "cr-deal-form-" | append: section.id
   if product != blank and product.compare_at_price > product.price
     assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
   endif
@@ -52,7 +53,7 @@
           {%- if product != blank -%}
             {%- if product.has_only_default_variant or product.variants.size == 1 -%}
               <product-form>
-                {%- form 'product', product, id: 'cr-deal-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                {%- form 'product', product, id: deal_form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                   <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                   <button type="submit" name="add" class="cr-btn product-form__submit" {% unless product.available %}disabled{% endunless %}>
                     <span>{% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
