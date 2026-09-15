@@ -58,7 +58,7 @@
 
 /* ===== Five layouts (order + which seam gets which combo) ================ */
 main#MainContent { display: flex; flex-direction: column; }
-main#MainContent > .shopify-section { order: 50; z-index: 50; }
+main > .shopify-section { position: relative; order: 50; z-index: 50; }
 [id$="__hero"] { order: 1 !important; z-index: 1 !important; }
 [id$="__receipt"] { order: 80 !important; z-index: 80 !important; }
 [id$="__join"] { order: 90 !important; z-index: 90 !important; }
