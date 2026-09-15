@@ -276,3 +276,34 @@ img { max-width: 100%; }
 @media screen and (min-width: 750px) and (max-width: 989px) {
   .cr-header .cr-loc__cur { display: none; }
 }
+
+/* ===== Trust band (sections/cart-room-trust.liquid) ====================== */
+.cr-trust { background: var(--cr-yellow); border-top: var(--cr-line) solid var(--cr-ink); border-bottom: var(--cr-line) solid var(--cr-ink); padding: 4rem 0 3.2rem; }
+.cr-trust__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.6rem; margin: 0; padding: 0; }
+.cr-trust__card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.6rem 1.6rem 1.8rem; color: var(--cr-ink); }
+.cr-trust__card:nth-child(4n+1) { transform: rotate(-1.2deg); }
+.cr-trust__card:nth-child(4n+2) { transform: rotate(0.8deg); }
+.cr-trust__card:nth-child(4n+3) { transform: rotate(-0.5deg); }
+.cr-trust__card:nth-child(4n) { transform: rotate(1.1deg); }
+.cr-trust__icon { display: flex; align-items: center; justify-content: center; width: 5.2rem; height: 5.2rem; margin-bottom: 0.4rem; padding: 0.7rem; box-sizing: border-box; border: 0.2rem solid var(--cr-ink); border-radius: 50%; background: var(--cr-cream); }
+.cr-trust__title { font-family: var(--cr-display); font-size: 1.7rem; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.05; }
+.cr-trust__text { font-size: 1.4rem; line-height: 1.4; color: var(--cr-muted); }
+.cr-trust__pay { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem 1.6rem; margin-top: 2.8rem; padding-top: 2rem; border-top: 0.2rem dashed var(--cr-ink); }
+.cr-trust__paylabel { display: inline-block; padding: 0.5rem 1.1rem 0.3rem; background: var(--cr-ink); color: var(--cr-yellow); border-radius: 999px; font-family: var(--cr-display); font-size: 1.3rem; letter-spacing: 0.06em; text-transform: uppercase; transform: rotate(-2deg); }
+.cr-trust__paylist { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; }
+.cr-trust__paylist li { display: flex; border: 0.2rem solid var(--cr-ink); border-radius: 0.5rem; background: var(--cr-paper); }
+.cr-trust__paylist svg { display: block; width: 3.8rem; height: 2.4rem; }
+@media screen and (max-width: 989px) { .cr-trust__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (max-width: 749px) {
+  .cr-trust { padding: 2.8rem 0 2.4rem; }
+  .cr-trust__grid { gap: 1.4rem 1rem; }
+  .cr-trust__card { padding: 1.2rem 1.2rem 1.4rem; }
+  .cr-trust__icon { width: 4.4rem; height: 4.4rem; }
+  .cr-trust__title { font-size: 1.5rem; }
+  .cr-trust__text { font-size: 1.3rem; }
+}
+
+/* Product page notes under the buy button (custom_liquid blocks in templates/product.json) */
+.cr-pdp-notes { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.cr-pdp-notes li { display: flex; align-items: center; gap: 1rem; font-size: 1.4rem; color: var(--cr-ink); }
+.cr-pdp-notes .cr-icon { width: 2.8rem; height: 2.8rem; flex: none; }
