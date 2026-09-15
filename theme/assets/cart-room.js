@@ -5,36 +5,72 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover)').matches;
 
-  /* 1. Hero mascot: pupils follow the cursor; tap/click makes it wiggle. */
+  /* 1. Hero mascot: the eye slits themselves aim, morph and emote — they double as
+     eyes and eyebrows, so the expression lives in the shapes, not extra parts. */
   function initMascot() {
     var mascot = document.querySelector('.cr-hero__mascot');
     if (!mascot) return;
     var look = mascot.querySelector('.cr-hero__look');
-    var browL = mascot.querySelector('.cr-hero__brow--l'), browR = mascot.querySelector('.cr-hero__brow--r');
-    if (look && canHover && !reduceMotion) {
-      var raf = null, mx = 0, my = 0;
-      function paint() {
-        raf = null;
-        var r = mascot.getBoundingClientRect();
-        var cx = r.left + r.width / 2, cy = r.top + r.height * 0.45;
-        // normalise against a short radius so small moves near the cart read as a sharp glance
-        var dx = Math.max(-1, Math.min(1, (mx - cx) / 320));
-        var dy = Math.max(-1, Math.min(1, (my - cy) / 260));
-        look.setAttribute('transform', 'translate(' + (dx * 20).toFixed(1) + ' ' + (dy * 13).toFixed(1) + ')');
-        if (browL && browR) {
-          // cursor above: brows lift (surprised); below: brows drop (frown); to the side: one brow cocked
-          var lift = -dy * 12;
-          var tiltL = (-dy * 10) + (dx * 6), tiltR = (dy * 10) + (dx * 6);
-          var yL = lift + dx * 5, yR = lift - dx * 5;
-          browL.setAttribute('transform', 'translate(' + (dx * 6).toFixed(1) + ' ' + yL.toFixed(1) + ') rotate(' + tiltL.toFixed(1) + ' 132 134)');
-          browR.setAttribute('transform', 'translate(' + (dx * 6).toFixed(1) + ' ' + yR.toFixed(1) + ') rotate(' + tiltR.toFixed(1) + ' 188 134)');
-        }
-      }
-      window.addEventListener('mousemove', function (e) {
-        mx = e.clientX; my = e.clientY;
-        if (!raf) raf = requestAnimationFrame(paint);
-      }, { passive: true });
+    var eyeL = mascot.querySelector('.cr-eye--l');
+    var eyeR = mascot.querySelector('.cr-eye--r');
+
+    /* Each slit is a quad: an outer edge and an inner edge (base, left eye:
+       outer x112 y148–176, inner x158 y168–190). dx/dy in [-1,1] reshape it:
+       look up   -> inner corners lift past level (upturned) and both open wide;
+       look down -> inner corners drop hard and the slits squeeze (glower);
+       sideways  -> the near slit narrows while the far one opens (cocked brow). */
+    function quad(outerX, innerX, tilt, open) {
+      var hO = 14 * open, hI = 11 * open;      /* half-heights of the two edges */
+      var cO = 162, cI = 162 + tilt * 0.85;    /* centre line of each edge */
+      return 'M' + outerX + ' ' + (cO - hO).toFixed(1) +
+             ' L' + innerX + ' ' + (cI - hI).toFixed(1) +
+             ' L' + innerX + ' ' + (cI + hI).toFixed(1) +
+             ' L' + outerX + ' ' + (cO + hO).toFixed(1) + ' Z';
     }
+    function setEyes(dx, dy) {
+      if (!eyeL || !eyeR) return;
+      var tilt = 20 + dy * 26;                                   /* -6 upturned .. 46 glower */
+      var open = 1 + Math.max(0, -dy) * 0.5 - Math.max(0, dy) * 0.45; /* 0.55 .. 1.5 */
+      eyeL.setAttribute('d', quad(112, 158, tilt, open * (1 - dx * 0.22)));
+      eyeR.setAttribute('d', quad(208, 162, tilt, open * (1 + dx * 0.22)));
+      if (look) look.setAttribute('transform', 'translate(' + (dx * 18).toFixed(1) + ' ' + (dy * 12).toFixed(1) + ')');
+    }
+
+    if (!reduceMotion) {
+      if (canHover) {
+        var raf = null, mx = 0, my = 0;
+        window.addEventListener('mousemove', function (e) {
+          mx = e.clientX; my = e.clientY;
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = null;
+            var r = mascot.getBoundingClientRect();
+            var dx = Math.max(-1, Math.min(1, (mx - (r.left + r.width / 2)) / 300));
+            var dy = Math.max(-1, Math.min(1, (my - (r.top + r.height * 0.45)) / 240));
+            setEyes(dx, dy);
+          });
+        }, { passive: true });
+      } else {
+        /* no cursor to follow: cycle through little expressions instead */
+        var seq = [[0.7, -0.4], [0, -0.8], [-0.7, 0.3], [0.2, 0.7], [0, 0]];
+        var cur = { x: 0, y: 0 }, step = -1;
+        setInterval(function () {
+          var target = seq[step = (step + 1) % seq.length];
+          var from = { x: cur.x, y: cur.y }, t0 = null;
+          function tween(ts) {
+            if (t0 === null) t0 = ts;
+            var p = Math.min(1, (ts - t0) / 600);
+            p = 1 - Math.pow(1 - p, 3);
+            cur.x = from.x + (target[0] - from.x) * p;
+            cur.y = from.y + (target[1] - from.y) * p;
+            setEyes(cur.x, cur.y);
+            if (p < 1) requestAnimationFrame(tween);
+          }
+          requestAnimationFrame(tween);
+        }, 2600);
+      }
+    }
+
     mascot.addEventListener('click', function () {
       if (reduceMotion) return;
       mascot.classList.remove('is-wiggling');

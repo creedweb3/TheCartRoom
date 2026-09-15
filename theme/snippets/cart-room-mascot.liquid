@@ -1,8 +1,8 @@
 {% doc %}
-  Animated hero mascot: the same cart as the logo, but the eye slits and eyebrows are
-  separate shapes so they can move. Basket fills with currentColor; slits and brows fill
-  with --cr-bg (the ground colour). cart-room.js drives .cr-hero__look and .cr-hero__brow;
-  CSS blinks .cr-hero__pupils and squints/furrows on hover.
+  Animated hero mascot: the same cart as the logo, with the two eye slits as separate
+  paths. The slits double as eyes and eyebrows — cart-room.js rewrites their `d` per
+  frame so the shapes themselves tilt, widen and squeeze as they track the cursor.
+  Basket fills with currentColor; slits fill with --cr-bg (the ground colour).
 
   @example
   {% render 'cart-room-mascot' %}
@@ -14,13 +14,11 @@
     <circle cx="112" cy="262" r="22"/><circle cx="112" cy="262" r="7" fill="var(--cr-bg, #ffce1b)"/>
     <circle cx="208" cy="262" r="22"/><circle cx="208" cy="262" r="7" fill="var(--cr-bg, #ffce1b)"/>
   </g>
-  <g class="cr-hero__brow cr-hero__brow--l"><path class="cr-hero__browline" d="M108 130 L156 138" fill="none" stroke="var(--cr-bg, #ffce1b)" stroke-width="10" stroke-linecap="round"/></g>
-  <g class="cr-hero__brow cr-hero__brow--r"><path class="cr-hero__browline" d="M212 130 L164 138" fill="none" stroke="var(--cr-bg, #ffce1b)" stroke-width="10" stroke-linecap="round"/></g>
   <g class="cr-hero__look">
     <g class="cr-hero__squint">
       <g class="cr-hero__pupils" fill="var(--cr-bg, #ffce1b)">
-        <path d="M112 148 L158 168 V190 L112 176 Z"/>
-        <path d="M208 148 L162 168 V190 L208 176 Z"/>
+        <path class="cr-eye cr-eye--l" d="M112 148 L158 168 V190 L112 176 Z"/>
+        <path class="cr-eye cr-eye--r" d="M208 148 L162 168 V190 L208 176 Z"/>
       </g>
     </g>
   </g>
