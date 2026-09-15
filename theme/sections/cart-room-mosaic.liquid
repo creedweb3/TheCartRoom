@@ -1,0 +1,67 @@
+{%- comment -%}
+  Department mosaic: a bento wall of every department under the hero. Tile sizes and
+  colours cycle by position; icons come from snippets/cart-room-dept-icon.
+{%- endcomment -%}
+{%- liquid
+  assign menu = section.settings.menu
+-%}
+{%- if menu != blank -%}
+  <section class="cr-section cr-mosaic-wrap cr-paper" id="cr-mosaic-{{ section.id }}">
+    <div class="page-width">
+      <div class="cr-section__head">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}<span class="cr-eyebrow cr-stamp">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+          <h2 class="cr-display cr-section__title cr-stamp">{{ section.settings.title | escape }}</h2>
+          {%- if section.settings.note != blank -%}<span class="cr-hand cr-mosaic__note">{{ section.settings.note | escape }}</span>{%- endif -%}
+        </div>
+        {%- if section.settings.link_label != blank -%}
+          <a href="{{ section.settings.link_url | default: routes.collections_url }}" class="cr-section__link">{{ section.settings.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+      <ul class="cr-mosaic list-unstyled" role="list">
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign col = link.object
+            assign icon_handle = link.handle
+            assign count = ''
+            if link.type == 'collection_link' and col != blank
+              assign icon_handle = col.handle
+            endif
+            if link.links.size > 0
+              assign count = link.links.size | append: ' types'
+            elsif col != blank and col.products_count > 0
+              assign count = col.products_count | append: ' things'
+            endif
+            assign n = forloop.index0 | modulo: 5
+          -%}
+          <li class="cr-mosaic__tile cr-mosaic__tile--c{{ n }}{% if forloop.index == 1 or forloop.index == 5 or forloop.index == 10 %} cr-mosaic__tile--big{% endif %}{% if forloop.last %} cr-mosaic__tile--all{% endif %}">
+            <a href="{{ link.url }}" class="cr-mosaic__link">
+              <span class="cr-mosaic__icon" aria-hidden="true">
+                {%- if forloop.last -%}{% render 'cart-room-mark' %}{%- else -%}{% render 'cart-room-dept-icon', handle: icon_handle %}{%- endif -%}
+              </span>
+              <span class="cr-mosaic__label">{{ link.title | escape }}</span>
+              {%- if count != blank -%}<span class="cr-mosaic__count">{{ count }}</span>{%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart Room department mosaic",
+  "tag": "div",
+  "settings": [
+    { "type": "link_list", "id": "menu", "default": "main-menu", "label": "Menu (last link is styled as the 'all departments' tile)" },
+    { "type": "text", "id": "eyebrow", "default": "13 doors", "label": "Eyebrow sticker" },
+    { "type": "text", "id": "title", "default": "Pick a door", "label": "Heading" },
+    { "type": "text", "id": "note", "default": "one basket, whichever doors you open", "label": "Handwritten note under the heading" },
+    { "type": "text", "id": "link_label", "default": "All departments", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "presets": [{ "name": "Cart Room department mosaic" }]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+{%- comment -%}
+  Numbers band: four big stamp stats on a tilted yellow band (seam: tilted band).
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <section class="cr-numbers cr-tilt" id="cr-numbers-{{ section.id }}">
+    <div class="page-width">
+      <ul class="cr-numbers__grid list-unstyled" role="list">
+        {%- for block in section.blocks -%}
+          <li class="cr-sticker cr-numbers__stat" {{ block.shopify_attributes }}>
+            <span class="cr-display cr-numbers__n">{{ block.settings.number | escape }}</span>
+            <span class="cr-numbers__l">{{ block.settings.label | escape }}</span>
+            {%- if block.settings.sub != blank -%}<span class="cr-numbers__s">{% render 'cart-room-copy', text: block.settings.sub %}</span>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart Room numbers band",
+  "tag": "div",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Number",
+      "settings": [
+        { "type": "text", "id": "number", "default": "13", "label": "Big number" },
+        { "type": "text", "id": "label", "default": "Departments", "label": "Label" },
+        { "type": "text", "id": "sub", "default": "one basket, one delivery", "label": "Small line", "info": "{country} and {currency} are filled in per shopper" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Cart Room numbers band",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "13", "label": "Departments", "sub": "one basket, one delivery" } },
+        { "type": "stat", "settings": { "number": "100%", "label": "Tested by us", "sub": "before it's listed" } },
+        { "type": "stat", "settings": { "number": "30", "label": "Day returns", "sub": "no awkward questions" } },
+        { "type": "stat", "settings": { "number": "5", "label": "Day refunds", "sub": "working days, not weeks" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

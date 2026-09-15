@@ -14,8 +14,13 @@
     if card_product.compare_at_price > card_product.price
       assign saving = card_product.compare_at_price | minus: card_product.price | times: 100 | divided_by: card_product.compare_at_price
     endif
+    assign created = card_product.created_at | date: '%s' | plus: 0
+    assign now = 'now' | date: '%s' | plus: 0
+    assign age_days = now | minus: created | divided_by: 86400
+    assign pick = card_product.metafields.custom.picked_for.value
   -%}
   <div class="cr-sticker cr-card">
+    <span class="cr-card__tape" aria-hidden="true"></span>
     <a href="{{ card_product.url }}" class="cr-card__media" aria-label="{{ card_product.title | escape }}">
       {%- if card_product.featured_media -%}
         {{ card_product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 990px) 280px, 45vw', alt: card_product.featured_media.alt }}
@@ -28,12 +33,19 @@
       {%- elsif saving > 0 -%}
         <span class="cr-card__badge">Save {{ saving }}%</span>
       {%- endif -%}
+      {%- if card_product.tags contains 'tested' -%}
+        <span class="cr-card__stamp" aria-hidden="true">Tested</span>
+      {%- endif -%}
+      {%- if age_days < 30 and saving == 0 and card_product.available -%}
+        <span class="cr-card__stamp cr-card__stamp--new" aria-hidden="true">New</span>
+      {%- endif -%}
     </a>
     <div class="cr-card__info">
       {%- if card_product.vendor != blank and card_product.vendor != shop.name -%}
         <div class="cr-card__dept">{{ card_product.vendor | escape }}</div>
       {%- endif -%}
       <h3 class="cr-card__title"><a href="{{ card_product.url }}">{{ card_product.title | escape }}</a></h3>
+      {%- if pick != blank -%}<span class="cr-card__pick">{{ pick | escape }}</span>{%- endif -%}
       <div class="cr-card__price">{% render 'price', product: card_product %}</div>
       {%- if card_product.has_only_default_variant or card_product.variants.size == 1 -%}
         <product-form>

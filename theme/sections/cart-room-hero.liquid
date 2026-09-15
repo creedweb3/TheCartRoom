@@ -16,7 +16,7 @@
   endunless
   assign hero_text = hero_text | replace: '{country}', localization.country.name | replace: '{currency}', localization.country.currency.iso_code
 -%}
-<section class="cr-hero">
+<section class="cr-hero cr-tear" style="--tear-bg: var(--cr-yellow);">
   <div class="page-width cr-hero__grid">
     <div class="cr-hero__copy">
       {%- if section.settings.eyebrow != blank -%}
@@ -46,6 +46,22 @@
     </div>
 
     <div class="cr-hero__art">
+      {%- if section.settings.sticker_menu != blank -%}
+        <div class="cr-hero__stickers">
+          {%- assign shown = 0 -%}
+          {%- for link in section.settings.sticker_menu.links -%}
+            {%- if shown >= 5 -%}{%- break -%}{%- endif -%}
+            {%- if link.type != 'collection_link' or link.object == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <a href="{{ link.url }}" class="cr-hero__stk" aria-label="{{ link.title | escape }}">
+              <span class="cr-hero__stk-media" aria-hidden="true">{% render 'cart-room-dept-icon', handle: link.object.handle %}</span>
+              <span class="cr-hero__stk-label">{{ link.title | escape }}</span>
+            </a>
+          {%- endfor -%}
+          <span class="cr-hero__sparkle" style="left: 12%; top: -4%;" aria-hidden="true">&#10022;</span>
+          <span class="cr-hero__sparkle" style="right: 18%; top: 46%; animation-delay: -0.6s;" aria-hidden="true">&#10022;</span>
+        </div>
+      {%- endif -%}
       {%- if section.settings.image != blank -%}
         <div class="cr-hero__image">
           {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'eager', widths: '480,720,1000', sizes: '(min-width: 990px) 480px, 90vw', alt: section.settings.image.alt | default: shop.name }}
@@ -79,6 +95,7 @@
     { "type": "text", "id": "button_label_2", "default": "Browse departments", "label": "Second button label" },
     { "type": "url", "id": "button_link_2", "label": "Second button link" },
     { "type": "image_picker", "id": "image", "label": "Image (leave empty to show the mascot)" },
+    { "type": "link_list", "id": "sticker_menu", "default": "main-menu", "label": "Floating department stickers (first 5 collection links; leave empty to hide)" },
     { "type": "text", "id": "badge", "default": "Free UK delivery over £25", "label": "Round badge text (leave empty to hide)" },
     { "type": "header", "content": "Outside the UK", "info": "Shown to shoppers in every other market. {country} and {currency} are filled in per shopper." },
     { "type": "richtext", "id": "text_intl", "default": "<p>Small, well-made things across thirteen departments, tested by us and shipped tracked to your door in {country}.</p>", "label": "Text (international)" },

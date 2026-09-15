@@ -23,12 +23,6 @@
         "badge": "Free UK delivery over £25"
       }
     },
-    "strip": {
-      "type": "cart-room-dept-strip",
-      "settings": {
-        "menu": "departments"
-      }
-    },
     "trending": {
       "type": "cart-room-trending",
       "settings": {
@@ -198,11 +192,67 @@
         "total_value": "Sorted",
         "thanks": "Thank you · come again"
       }
+    },
+    "mosaic": {
+      "type": "cart-room-mosaic",
+      "settings": {
+        "menu": "departments",
+        "eyebrow": "13 doors",
+        "title": "Pick a door",
+        "note": "one basket, whichever doors you open",
+        "link_label": "All departments",
+        "link_url": "/collections"
+      }
+    },
+    "numbers": {
+      "type": "cart-room-numbers",
+      "blocks": {
+        "n1": {
+          "type": "stat",
+          "settings": {
+            "number": "13",
+            "label": "Departments",
+            "sub": "one basket, one delivery"
+          }
+        },
+        "n2": {
+          "type": "stat",
+          "settings": {
+            "number": "100%",
+            "label": "Tested by us",
+            "sub": "before it's listed"
+          }
+        },
+        "n3": {
+          "type": "stat",
+          "settings": {
+            "number": "30",
+            "label": "Day returns",
+            "sub": "no awkward questions"
+          }
+        },
+        "n4": {
+          "type": "stat",
+          "settings": {
+            "number": "5",
+            "label": "Day refunds",
+            "sub": "working days, not weeks"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "hero",
-    "strip",
+    "mosaic",
+    "numbers",
     "trending",
     "deal",
     "newin",

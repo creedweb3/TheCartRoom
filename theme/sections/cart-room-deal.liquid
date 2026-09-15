@@ -10,6 +10,7 @@
   endif
 -%}
 <section class="cr-section cr-deal-wrap" id="cr-deal-{{ section.id }}"{% if product != blank %} data-cr-deal-live{% endif %}>
+  <span class="cr-eyebrow cr-eyebrow--red cr-deal__straddle">{{ section.settings.eyebrow | escape }}</span>
   <div class="page-width">
     <div class="cr-deal">
       <div class="cr-deal__media">

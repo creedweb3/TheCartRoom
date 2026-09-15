@@ -1,0 +1,151 @@
+/* The Cart Room — round 4: texture, seams, mosaic, numbers, collage hero, cut-and-paste details.
+   Loaded after cart-room-3.css. Style: sticker base + Riso red accents + cut-and-paste touches.
+   Seams rotate down the home page: tear → tilt → straddle → overlap → tear, with one texture
+   running through every band so it reads as a single surface. */
+
+:root { --cr-hand: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive; --cr-tear-bottom: polygon(0 0, 100% 0, 100.0% calc(100% - 11px), 97.7% calc(100% - 14px), 95.5% calc(100% - 14px), 93.2% calc(100% - 11px), 90.9% calc(100% - 4px), 88.6% calc(100% - 14px), 86.4% calc(100% - 13px), 84.1% calc(100% - 2px), 81.8% calc(100% - 5px), 79.5% calc(100% - 5px), 77.3% calc(100% - 11px), 75.0% calc(100% - 13px), 72.7% calc(100% - 5px), 70.5% calc(100% - 9px), 68.2% calc(100% - 7px), 65.9% calc(100% - 5px), 63.6% calc(100% - 9px), 61.4% calc(100% - 4px), 59.1% calc(100% - 7px), 56.8% calc(100% - 9px), 54.5% calc(100% - 2px), 52.3% calc(100% - 13px), 50.0% calc(100% - 2px), 47.7% calc(100% - 4px), 45.5% calc(100% - 2px), 43.2% calc(100% - 13px), 40.9% calc(100% - 5px), 38.6% calc(100% - 2px), 36.4% calc(100% - 4px), 34.1% calc(100% - 5px), 31.8% calc(100% - 13px), 29.5% calc(100% - 5px), 27.3% calc(100% - 4px), 25.0% calc(100% - 4px), 22.7% calc(100% - 5px), 20.5% calc(100% - 2px), 18.2% calc(100% - 13px), 15.9% calc(100% - 2px), 13.6% calc(100% - 11px), 11.4% calc(100% - 5px), 9.1% calc(100% - 5px), 6.8% calc(100% - 2px), 4.5% calc(100% - 4px), 2.3% calc(100% - 9px), 0.0% calc(100% - 11px)); --cr-tear-top: polygon(0.0% 7px, 2.3% 13px, 4.5% 9px, 6.8% 13px, 9.1% 5px, 11.4% 7px, 13.6% 14px, 15.9% 11px, 18.2% 14px, 20.5% 7px, 22.7% 5px, 25.0% 5px, 27.3% 4px, 29.5% 9px, 31.8% 11px, 34.1% 9px, 36.4% 14px, 38.6% 4px, 40.9% 2px, 43.2% 5px, 45.5% 11px, 47.7% 11px, 50.0% 11px, 52.3% 14px, 54.5% 14px, 56.8% 5px, 59.1% 5px, 61.4% 7px, 63.6% 14px, 65.9% 5px, 68.2% 2px, 70.5% 7px, 72.7% 14px, 75.0% 7px, 77.3% 4px, 79.5% 11px, 81.8% 2px, 84.1% 14px, 86.4% 11px, 88.6% 9px, 90.9% 5px, 93.2% 14px, 95.5% 2px, 97.7% 13px, 100.0% 7px, 100% 100%, 0 100%); }
+.cr-hand { font-family: var(--cr-hand); font-size: 1.9rem; font-weight: 600; line-height: 1.1; color: var(--cr-ink); }
+
+/* ===== Continuous texture (seam 8) ======================================= */
+/* paper bands: fine dot grid; cream bands: ghosted department icons */
+.cr-section, .cr-mosaic-wrap, .cr-receipt-wrap {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1px, transparent 1.3px);
+  background-size: 2.2rem 2.2rem;
+}
+.cr-deal-wrap, .cr-reviews, .cr-strip { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22260%22%20height%3D%22260%22%20viewBox%3D%220%200%20260%20260%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%220.07%22%3E%3Cg%20transform%3D%22translate%2818%2020%29%20rotate%28-12%2024%2024%29%22%3E%0A%20%20%3Cellipse%20cx%3D%2210%22%20cy%3D%2221%22%20rx%3D%224.5%22%20ry%3D%226%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%2238%22%20cy%3D%2221%22%20rx%3D%224.5%22%20ry%3D%226%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%2218%22%20cy%3D%2211%22%20rx%3D%224.5%22%20ry%3D%226%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%2230%22%20cy%3D%2211%22%20rx%3D%224.5%22%20ry%3D%226%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M24%2022%20C31%2022%2038%2029%2038%2034%20C38%2039%2033%2042%2028%2040%20L24%2038%20L20%2040%20C15%2042%2010%2039%2010%2034%20C10%2029%2017%2022%2024%2022%20Z%22%2F%3E%0A%3C%2Fg%3E%3Cg%20transform%3D%22translate%28150%2040%29%20rotate%288%2024%2024%29%22%3E%0A%20%20%3Cpath%20d%3D%22M2%2022%20C6%2020%2010%2019%2013%2017%20A5%205%200%200%201%2021%2012.5%20A8%208%200%200%201%2035%2014%20A8%208%200%200%201%2044.5%2026%20A8%208%200%200%201%2032%2036.5%20A8.5%208.5%200%200%201%2016%2034%20A4.5%204.5%200%200%201%209%2030.5%20C5%2030%202%2026%202%2022%20Z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M31.5%2020.5%20A4.8%204.8%200%201%201%2026.5%2013.5%20A2.4%202.4%200%200%201%2029%2016.2%22%20stroke-width%3D%222.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M35.8%2030.5%20A4%204%200%201%201%2040.8%2023.4%20A2%202%200%200%201%2038.4%2026%22%20stroke-width%3D%222.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M22.8%2033.5%20A4.2%204.2%200%201%200%2018.3%2025.5%20A2%202%200%200%200%2020.2%2028.2%22%20stroke-width%3D%222.6%22%2F%3E%0A%3C%2Fg%3E%3Cg%20transform%3D%22translate%2860%20150%29%20rotate%286%2024%2024%29%22%3E%0A%20%20%3Cpath%20d%3D%22M8%2022%20L24%208%20L40%2022%20V41%20H8%20Z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M19%2041%20V29%20H29%20V41%22%2F%3E%0A%3C%2Fg%3E%3Cg%20transform%3D%22translate%28180%20170%29%20rotate%28-9%2024%2024%29%22%3E%0A%20%20%3Cpath%20d%3D%22M17%206%20L24%2010%20L31%206%20L42%2012%20L38%2020%20L33%2018%20V42%20H15%20V18%20L10%2020%20L6%2012%20Z%22%2F%3E%0A%3C%2Fg%3E%3Cg%20transform%3D%22translate%28120%20100%29%20rotate%280%2024%2024%29%22%3E%0A%20%20%3Cpath%20d%3D%22M24%204%20L26.3%208.7%20L31.4%206.9%20L31.6%2012.4%20L37%2011.6%20L35.3%2016.7%20L40.5%2017.9%20L37.1%2022.1%20L41.6%2025.3%20L36.9%2028%20L39.6%2032.8%20L34.2%2033.6%20L34.7%2039%20L29.6%2037.4%20L27.8%2042.6%20L24%2038.7%20L20.2%2042.6%20L18.4%2037.4%20L13.3%2039%20L13.8%2033.6%20L8.4%2032.8%20L11.1%2028%20L6.4%2025.3%20L10.9%2022.1%20L7.5%2017.9%20L12.7%2016.7%20L11%2011.6%20L16.4%2012.4%20L16.6%206.9%20L21.7%208.7%20Z%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2219%22%20cy%3D%2219%22%20r%3D%222.8%22%20stroke-width%3D%222.4%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2229%22%20cy%3D%2229%22%20r%3D%222.8%22%20stroke-width%3D%222.4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M30%2018%20L18%2030%22%20stroke-width%3D%222.6%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"); background-size: 26rem 26rem; }
+.cr-reviews { background-color: var(--cr-cream); }
+
+/* ===== Torn edges (seam 2) ============================================== */
+.cr-tear { position: relative; isolation: isolate; z-index: 1; overflow: visible !important; background: transparent !important; border-bottom: 0 !important; }
+.cr-tear::before, .cr-tear::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.cr-tear::before { background: var(--cr-ink); clip-path: var(--cr-tear-bottom); bottom: -0.4rem; }
+.cr-tear::after { background: var(--tear-bg, var(--cr-yellow)); background-image: var(--tear-tx, none); background-size: 26rem 26rem; clip-path: var(--cr-tear-bottom); }
+.cr-tear--top { margin-top: -1.4rem; padding-top: 6.4rem; }
+.cr-tear--top::before { clip-path: var(--cr-tear-top); bottom: 0; top: -0.4rem; }
+.cr-tear--top::after { clip-path: var(--cr-tear-top); }
+.cr-tear--top.cr-reviews { border-bottom: var(--cr-line) solid var(--cr-ink) !important; }
+
+/* ===== Tilted band (seam 9) ============================================= */
+.cr-tilt { position: relative; isolation: isolate; z-index: 2; margin: -1.2rem 0; padding: 4.8rem 0; }
+.cr-tilt::before, .cr-tilt::after { content: ''; position: absolute; left: 0; right: 0; z-index: -1; pointer-events: none; clip-path: polygon(0 1.6rem, 100% 0, 100% calc(100% - 1.6rem), 0 100%); }
+.cr-tilt::before { top: -0.4rem; bottom: -0.4rem; background: var(--cr-ink); }
+.cr-tilt::after { top: 0; bottom: 0; background: var(--cr-yellow); }
+
+/* ===== Numbers band (alive 5) =========================================== */
+.cr-numbers__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 1.2rem 0; }
+.cr-numbers__stat { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2rem 1.4rem 1.8rem; transform: rotate(-1.2deg); }
+.cr-numbers__stat:nth-child(even) { transform: rotate(1.1deg); box-shadow: 0.4rem 0.4rem 0 var(--cr-red); }
+.cr-numbers__n { font-size: clamp(4rem, 5vw, 5.6rem); line-height: 1; }
+.cr-numbers__l { margin-top: 0.4rem; font-family: var(--cr-display); font-size: 1.5rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.cr-numbers__s { margin-top: 0.3rem; font-family: var(--cr-hand); font-size: 1.7rem; color: var(--cr-muted); }
+@media screen and (max-width: 749px) { .cr-numbers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; } .cr-numbers__stat { padding: 1.4rem 1rem 1.2rem; } }
+
+/* ===== Department mosaic (alive 2) ===================================== */
+.cr-mosaic__note { display: block; margin-top: 0.2rem; transform: rotate(-1.5deg); transform-origin: left; color: var(--cr-muted); }
+.cr-mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 11rem; grid-auto-flow: dense; gap: 1.4rem; margin: 0; padding: 0; }
+.cr-mosaic__tile--big { grid-column: span 2; grid-row: span 2; }
+.cr-mosaic__link {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 1.4rem;
+  border: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); box-shadow: var(--cr-shadow);
+  color: var(--cr-ink); text-decoration: none; overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cr-mosaic__tile--c0 .cr-mosaic__link { background: var(--cr-yellow); }
+.cr-mosaic__tile--c1 .cr-mosaic__link { background: var(--cr-paper); }
+.cr-mosaic__tile--c2 .cr-mosaic__link { background: var(--cr-cream); }
+.cr-mosaic__tile--c3 .cr-mosaic__link { background: var(--cr-paper); }
+.cr-mosaic__tile--c4 .cr-mosaic__link { background: var(--cr-cream); }
+.cr-mosaic__tile--all .cr-mosaic__link { background: var(--cr-ink); color: var(--cr-yellow); box-shadow: 0.4rem 0.4rem 0 var(--cr-yellow); }
+.cr-mosaic__tile--all .cr-mosaic__count { color: var(--cr-paper); }
+.cr-mosaic__tile:nth-child(3n+2) .cr-mosaic__link { transform: rotate(0.6deg); }
+.cr-mosaic__tile:nth-child(3n) .cr-mosaic__link { transform: rotate(-0.5deg); }
+.cr-mosaic__link:hover { transform: rotate(0) translateY(-0.3rem); box-shadow: 0.6rem 0.6rem 0 var(--cr-red); }
+.cr-mosaic__icon { position: absolute; top: 1rem; right: 1rem; width: 5rem; height: 5rem; }
+.cr-mosaic__tile--big .cr-mosaic__icon { width: 11rem; height: 11rem; top: 1.6rem; right: 1.6rem; transform: rotate(-8deg); }
+.cr-mosaic__tile--all .cr-mosaic__icon { width: 5.6rem; height: auto; }
+.cr-mosaic__icon .cr-icon-wrap { aspect-ratio: 1; }
+.cr-mosaic__label { font-family: var(--cr-display); font-size: 1.7rem; text-transform: uppercase; line-height: 1; letter-spacing: 0.02em; text-wrap: balance; }
+.cr-mosaic__tile--big .cr-mosaic__label { font-size: 2.6rem; }
+.cr-mosaic__count { margin-top: 0.3rem; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cr-muted); }
+@media screen and (max-width: 989px) { .cr-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 10rem; gap: 1.2rem; } }
+@media screen and (max-width: 749px) {
+  .cr-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9rem; gap: 1rem; }
+  .cr-mosaic__tile--big { grid-row: span 1; }
+  .cr-mosaic__tile--big .cr-mosaic__icon { width: 5rem; height: 5rem; top: 1rem; right: 1rem; }
+  .cr-mosaic__tile--big .cr-mosaic__label { font-size: 1.7rem; }
+  .cr-mosaic__link { padding: 1rem; }
+}
+
+/* ===== Collage hero (alive 7) =========================================== */
+.cr-hero__art { position: relative; }
+.cr-hero__stickers { position: absolute; inset: 0; pointer-events: none; }
+.cr-hero__stk {
+  position: absolute; width: 9.4rem; padding: 0.6rem 0.6rem 0.5rem; background: var(--cr-paper);
+  border: 0.2rem solid var(--cr-ink); border-radius: 0.8rem; box-shadow: 0.35rem 0.35rem 0 var(--cr-ink);
+  pointer-events: auto; text-decoration: none; color: var(--cr-ink);
+  animation: cr-stk-bob 5s ease-in-out infinite;
+}
+.cr-hero__stk::before { content: ''; position: absolute; top: -0.8rem; left: 50%; width: 4.2rem; height: 1.4rem; transform: translateX(-50%) rotate(-4deg); background: rgba(255, 206, 27, 0.85); border: 0.1rem dashed rgba(17, 17, 17, 0.35); }
+.cr-hero__stk-media { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 1.2rem; background: var(--cr-cream); border: 0.2rem solid var(--cr-ink); border-radius: 0.5rem; }
+.cr-hero__stk-label { display: block; margin-top: 0.4rem; font-family: var(--cr-hand); font-size: 1.6rem; text-align: center; line-height: 1; }
+.cr-hero__stk:nth-child(1) { left: -2%; top: 2%; transform: rotate(-9deg); animation-delay: 0s; }
+.cr-hero__stk:nth-child(2) { right: -3%; top: -2%; transform: rotate(7deg); animation-delay: -1.2s; }
+.cr-hero__stk:nth-child(3) { left: -6%; bottom: 8%; transform: rotate(5deg); animation-delay: -2.4s; }
+.cr-hero__stk:nth-child(4) { right: -2%; bottom: 14%; transform: rotate(-6deg); animation-delay: -3.1s; box-shadow: 0.35rem 0.35rem 0 var(--cr-red); }
+.cr-hero__stk:nth-child(5) { left: 30%; bottom: -6%; transform: rotate(3deg); animation-delay: -4s; }
+.cr-hero__stk:hover { animation-play-state: paused; z-index: 3; }
+@keyframes cr-stk-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.8rem; } }
+.cr-hero__sparkle { position: absolute; font-size: 2.4rem; color: var(--cr-ink); pointer-events: none; animation: cr-spark 1.8s ease-in-out infinite; }
+@media screen and (max-width: 989px) { .cr-hero__stk { width: 7.4rem; } .cr-hero__stk:nth-child(3), .cr-hero__stk:nth-child(5) { display: none; } }
+@media screen and (max-width: 749px) { .cr-hero__stk:nth-child(n+3) { display: none; } .cr-hero__stk { width: 6.6rem; } }
+
+/* ===== Deal: straddling sticker (seam 1) + card hangs into the next band (seam 7) ===== */
+.cr-deal-wrap { position: relative; padding-top: 6.4rem; padding-bottom: 0; overflow: visible; }
+.cr-deal-wrap .page-width { padding-top: 0 !important; padding-bottom: 0 !important; }
+.cr-deal__straddle {
+  position: absolute; top: 0; left: 50%; z-index: 4; transform: translate(-50%, -50%) rotate(-3deg);
+  font-size: 1.9rem; padding: 0.9rem 2rem 0.6rem; margin: 0; letter-spacing: 0.08em;
+  box-shadow: 0.4rem 0.4rem 0 var(--cr-ink); animation: cr-wobble 3s ease-in-out infinite;
+}
+.cr-deal .cr-eyebrow { display: none; }
+.cr-deal { position: relative; z-index: 2; margin-bottom: -7rem; box-shadow: 0.8rem 0.8rem 0 var(--cr-red), 1.2rem 1.2rem 0 var(--cr-ink); }
+.shopify-section:has(.cr-deal-wrap) + .shopify-section .cr-section { padding-top: 11.5rem; }
+@media screen and (max-width: 749px) {
+  .cr-deal-wrap { padding-top: 4.8rem; }
+  .cr-deal__straddle { font-size: 1.4rem; padding: 0.7rem 1.4rem 0.5rem; white-space: nowrap; }
+  .cr-deal { margin-bottom: -4rem; }
+  .shopify-section:has(.cr-deal-wrap) + .shopify-section .cr-section { padding-top: 8rem; }
+}
+
+/* ===== Cards: tape, stamps, red #1, handwritten pick (alive 1, styles 2 + 10) ===== */
+.cr-card { overflow: visible; }
+.cr-card__tape { position: absolute; top: -0.9rem; left: 50%; width: 6.4rem; height: 1.8rem; transform: translateX(-50%) rotate(-3deg); background: rgba(255, 206, 27, 0.85); border: 0.1rem dashed rgba(17, 17, 17, 0.35); z-index: 3; pointer-events: none; }
+.cr-cards > :nth-child(3n+2) .cr-card__tape, .cr-carousel__track > :nth-child(3n+2) .cr-card__tape { left: 30%; transform: rotate(4deg); }
+.cr-cards > :nth-child(3n) .cr-card__tape, .cr-carousel__track > :nth-child(3n) .cr-card__tape { left: 70%; transform: translateX(-50%) rotate(-7deg); }
+.cr-card__stamp {
+  position: absolute; right: 0.8rem; bottom: 0.8rem; z-index: 2; padding: 0.35rem 0.7rem 0.2rem;
+  font-family: var(--cr-display); font-size: 1.15rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--cr-red); border: 0.25rem solid var(--cr-red); border-radius: 0.5rem; transform: rotate(-12deg);
+  mix-blend-mode: multiply; opacity: 0.9; pointer-events: none;
+}
+.cr-card__stamp--new { right: auto; left: 0.8rem; top: 0.8rem; bottom: auto; transform: rotate(10deg); }
+.cr-card__pick { font-family: var(--cr-hand); font-size: 1.6rem; color: var(--cr-muted); line-height: 1.1; margin-top: -0.2rem; }
+.cr-card__pick::before { content: '\2192  '; }
+.cr-carousel__track > :first-child .cr-card { box-shadow: 0.6rem 0.6rem 0 var(--cr-red); }
+.cr-card:hover { box-shadow: 0.6rem 0.6rem 0 var(--cr-red) !important; }
+
+/* ===== Reviews as polaroids with tape (style 10) ======================== */
+.cr-review { position: relative; border-radius: 0.6rem; padding-top: 2.2rem; }
+.cr-review::before { content: ''; position: absolute; top: -0.9rem; left: 50%; width: 7rem; height: 1.8rem; transform: translateX(-50%) rotate(-3deg); background: rgba(255, 206, 27, 0.85); border: 0.1rem dashed rgba(17, 17, 17, 0.35); }
+.cr-review:nth-child(even) { transform: rotate(1.4deg); }
+.cr-review:nth-child(even)::before { transform: translateX(-50%) rotate(5deg); }
+.cr-review:nth-child(odd) { transform: rotate(-1.2deg); }
+.cr-review:nth-child(3n) { box-shadow: 0.4rem 0.4rem 0 var(--cr-red); }
+.cr-review__who b { font-family: var(--cr-hand); font-size: 1.9rem; text-transform: none; letter-spacing: 0; }
+
+/* ===== Section heads: a handwritten aside under titles ================= */
+.cr-section__note { display: block; margin-top: 0.4rem; font-family: var(--cr-hand); font-size: 1.9rem; color: var(--cr-muted); transform: rotate(-1.2deg); transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-hero__stk, .cr-deal__straddle, .cr-hero__sparkle { animation: none; }
+}
