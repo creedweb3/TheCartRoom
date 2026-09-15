@@ -1,11 +1,17 @@
 {% doc %}
   Outputs a text setting with market placeholders filled in and HTML escaped.
-  {country}  -> the shopper's country name (e.g. "Canada")
-  {currency} -> the shopper's currency code (e.g. "CAD")
+  The placeholders are {country} (shopper's country name, e.g. "Canada") and
+  {currency} (shopper's currency code, e.g. "CAD"). They are assembled here from
+  pieces because a literal "}" inside an output tag trips Liquid's parser.
 
   @param {string} text - the raw setting value
 
   @example
   {% render 'cart-room-copy', text: block.settings.text %}
 {% enddoc %}
-{{- text | replace: '{country}', localization.country.name | replace: '{currency}', localization.country.currency.iso_code | escape -}}
+{%- liquid
+  assign ph_country = '{country}'
+  assign ph_currency = '{currency}'
+  assign out = text | replace: ph_country, localization.country.name | replace: ph_currency, localization.country.currency.iso_code
+  echo out | escape
+-%}

@@ -9,7 +9,8 @@
   {% render 'cart-room-localization', id: 'header' %}
 {% enddoc %}
 {%- if localization.available_countries.size > 1 -%}
-  {%- form 'localization', id: 'cr-loc-' | append: id, class: 'cr-loc' -%}
+  {%- assign form_id = 'cr-loc-' | append: id -%}
+  {%- form 'localization', id: form_id, class: 'cr-loc' -%}
     <label class="visually-hidden" for="cr-loc-select-{{ id }}">{{ 'localization.country_label' | t }}</label>
     <span class="cr-loc__pill">
       <span class="cr-loc__code" aria-hidden="true">{{ localization.country.iso_code }}</span>
