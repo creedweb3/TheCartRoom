@@ -88,14 +88,23 @@
 /* Trending carousel */
 .cr-carousel { position: relative; }
 .cr-carousel__track {
-  display: flex; gap: 2.4rem;
+  --cr-carousel-cols: 4; --cr-carousel-gap: 2.4rem; --cr-carousel-bleed: 2rem;
+  display: flex; gap: var(--cr-carousel-gap);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  padding: 2.4rem 2rem 2rem; margin: -2.4rem -2rem 0;
+  /* The bleed gives the rank stickers and card shadows room past the column edge.
+     scroll-padding keeps the snap points inside it, otherwise the first snap lands at
+     scrollLeft = bleed and the #1 sticker is clipped. */
+  padding: 2.4rem var(--cr-carousel-bleed) 2rem; margin: -2.4rem calc(-1 * var(--cr-carousel-bleed)) 0;
+  scroll-padding-inline: var(--cr-carousel-bleed);
   scrollbar-width: none;
 }
 .cr-carousel__track::-webkit-scrollbar { display: none; }
-.cr-carousel__track > * { flex: 0 0 min(72vw, 26rem); scroll-snap-align: start; }
-@media screen and (min-width: 750px) { .cr-carousel__track > * { flex-basis: 26rem; } }
+/* Cards fill the column exactly (N per view) so no neighbour peeks past the edge. */
+.cr-carousel__track > * {
+  flex: 0 0 calc((100% - (var(--cr-carousel-cols) - 1) * var(--cr-carousel-gap)) / var(--cr-carousel-cols));
+  min-width: 0; scroll-snap-align: start;
+}
+@media screen and (max-width: 1099px) { .cr-carousel__track { --cr-carousel-cols: 3; } }
 .cr-carousel__nav { display: flex; gap: 0.8rem; }
 .cr-carousel__btn {
   width: 4.4rem; height: 4.4rem; padding: 0.3rem 0 0;

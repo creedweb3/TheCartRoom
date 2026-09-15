@@ -52,11 +52,22 @@
     var root = document.getElementById('cr-trending-{{ section.id }}');
     if (!root) return;
     var track = root.querySelector('[data-cr-track]');
+    // Step from the last requested target, not the in-flight position, so quick
+    // clicks during a smooth scroll still land on card boundaries.
+    var pending = null, settle;
+    track.addEventListener('scrollend', function () { pending = null; });
     root.querySelectorAll('[data-cr-scroll]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var card = track.firstElementChild;
-        var step = card ? card.getBoundingClientRect().width + 24 : 300;
-        track.scrollBy({ left: step * 2 * parseInt(btn.dataset.crScroll, 10), behavior: 'smooth' });
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+        var step = card ? card.getBoundingClientRect().width + gap : 300;
+        var from = pending === null ? track.scrollLeft : pending;
+        var max = track.scrollWidth - track.clientWidth;
+        var to = Math.max(0, Math.min(max, Math.round(from / step) * step + step * 2 * parseInt(btn.dataset.crScroll, 10)));
+        pending = to;
+        clearTimeout(settle);
+        settle = setTimeout(function () { pending = null; }, 1500);
+        track.scrollTo({ left: to, behavior: 'smooth' });
       });
     });
   })();

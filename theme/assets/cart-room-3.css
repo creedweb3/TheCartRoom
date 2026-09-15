@@ -139,14 +139,13 @@ img { max-width: 100%; }
   .cr-card__price { font-size: 1.5rem; padding: 0.4rem 0.8rem 0.15rem; }
   .cr-card__btn, .cr-card .cr-btn { min-height: 4rem; font-size: 1.35rem; padding: 0.5rem 1rem 0.3rem; }
   .cr-card__badge { font-size: 1.1rem; padding: 0.4rem 0.8rem 0.25rem; }
-  .cr-carousel__track { gap: 1.4rem; padding: 2rem 1.2rem 1.6rem; margin: -2rem -1.2rem 0; }
-  .cr-carousel__track > * { flex-basis: 68vw; }
+  .cr-carousel__track { --cr-carousel-gap: 1.4rem; --cr-carousel-bleed: 1.2rem; padding-top: 2rem; padding-bottom: 1.6rem; margin-top: -2rem; }
+  .cr-carousel__track > * { flex-basis: 68vw; } /* deliberate peek: no arrows on phones */
   .cr-carousel__nav { display: none; }
   .cr-rank { width: 4.4rem; height: 4.4rem; font-size: 1.7rem; top: -1.2rem; left: -0.8rem; }
 }
 @media screen and (min-width: 750px) and (max-width: 989px) {
   .cr-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 1.8rem; }
-  .cr-carousel__track > * { flex-basis: 24rem; }
 }
 
 /* ===== Deal of the day =================================================== */
