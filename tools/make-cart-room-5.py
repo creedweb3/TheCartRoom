@@ -122,6 +122,11 @@ main > .shopify-section {{ position: relative; order: 50; z-index: 50; }}
 {tilt(5, SEQ5, ['mosaic'])}
 {straddle(5, ['trending'])}
 
+/* ===== Cards: only ever one red card in a row ============================ */
+/* the #1 card wears the red shadow by default; while any other card in the same row is hovered, the red moves to that card */
+.cr-carousel__track:has(.cr-card:hover) > :first-child .cr-card:not(:hover),
+.cr-cards:has(.cr-card:hover) .cr-card:not(:hover) {{ box-shadow: var(--cr-shadow) !important; }}
+
 /* ===== Join band: newsletter + receipt side by side ======================= */
 .cr-join__grid {{ display: grid; gap: 3.2rem; align-items: center; }}
 .cr-join .cr-receipt {{ margin: 0; max-width: 56rem; width: 100%; justify-self: center; }}
