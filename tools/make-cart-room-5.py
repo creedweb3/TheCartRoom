@@ -83,6 +83,37 @@ css = f"""/* The Cart Room — round 5: no straight seams, five rotating home la
 /* the numbers band is red: it can sit right under the yellow hero, so it must not read as more hero */
 .cr-numbers.cr-band {{ --tear-bg: var(--cr-red); }}
 .cr-numbers__stat:nth-child(even) {{ box-shadow: 0.4rem 0.4rem 0 var(--cr-yellow); }} /* a red shadow would vanish into the band */
+
+/* ===== Numbers band treatments (demo switch: ?numbers=ink|receipt|tags) ===== */
+/* 1 — Ink: black band, the same tilted white cards, yellow/red shadows */
+html[data-cr-numbers="ink"] .cr-numbers.cr-band {{ --tear-bg: var(--cr-ink); --tear-tx: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.3px); }}
+html[data-cr-numbers="ink"] .cr-numbers__stat {{ box-shadow: 0.5rem 0.5rem 0 var(--cr-yellow); }}
+html[data-cr-numbers="ink"] .cr-numbers__stat:nth-child(even) {{ box-shadow: 0.5rem 0.5rem 0 var(--cr-red); }}
+/* 2 — Till receipt: one strip on cream, the stats are tear-off stubs with punched perforations between them */
+html[data-cr-numbers="receipt"] .cr-numbers.cr-band, html[data-cr-numbers="tags"] .cr-numbers.cr-band {{ --tear-bg: var(--cr-cream); }}
+html[data-cr-numbers="receipt"] .cr-numbers__grid {{ gap: 0; background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); box-shadow: 0.6rem 0.6rem 0 var(--cr-ink); transform: rotate(-0.6deg); padding: 0; }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat {{ border: 0; border-radius: 0; box-shadow: none; transform: none; padding: 2.4rem 1.2rem 2rem; }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat {{ border-left: var(--cr-line) dashed var(--cr-ink); }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::after {{ content: ''; position: absolute; left: -1.3rem; width: 2.2rem; height: 2.2rem; box-sizing: border-box; border-radius: 50%; background: var(--cr-cream); border: var(--cr-line) solid var(--cr-ink); }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::before {{ top: -1.3rem; }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::after {{ bottom: -1.3rem; }}
+html[data-cr-numbers="receipt"] .cr-numbers__s {{ font-family: var(--cr-body); font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; }}
+/* 4 — Swing tags: white tags hung on strings over cream; hole punched through to the band */
+html[data-cr-numbers="tags"] .cr-numbers__grid {{ align-items: start; padding-top: 3rem; }}
+html[data-cr-numbers="tags"] .cr-numbers__stat {{ padding: 3.4rem 1.4rem 2rem; border-radius: 1.4rem 1.4rem 1rem 1rem; box-shadow: 0.5rem 0.5rem 0 var(--cr-ink); transform-origin: 50% -2rem; }}
+html[data-cr-numbers="tags"] .cr-numbers__stat::before {{ content: ''; position: absolute; top: 1rem; left: 50%; width: 1.4rem; height: 1.4rem; margin-left: -0.7rem; box-sizing: border-box; border-radius: 50%; background: var(--cr-cream); border: var(--cr-line) solid var(--cr-ink); }}
+html[data-cr-numbers="tags"] .cr-numbers__stat::after {{ content: ''; position: absolute; top: -2.4rem; left: 50%; width: 0.3rem; height: 3.2rem; margin-left: -0.15rem; background: var(--cr-ink); transform: rotate(8deg); transform-origin: top; }}
+html[data-cr-numbers="tags"] .cr-numbers__stat:nth-child(1) {{ transform: rotate(-4deg); }}
+html[data-cr-numbers="tags"] .cr-numbers__stat:nth-child(2) {{ transform: rotate(3deg); }}
+html[data-cr-numbers="tags"] .cr-numbers__stat:nth-child(3) {{ transform: rotate(-2deg); }}
+html[data-cr-numbers="tags"] .cr-numbers__stat:nth-child(4) {{ transform: rotate(4deg); }}
+@media screen and (max-width: 749px) {{
+  /* two-up on phones: the third stub starts a new row, so its perforation runs along the top instead */
+  html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3) {{ border-left: 0; border-top: var(--cr-line) dashed var(--cr-ink); }}
+  html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3)::before, html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3)::after {{ display: none; }}
+  html[data-cr-numbers="tags"] .cr-numbers__grid {{ row-gap: 3.6rem; }}
+}}
+
 /* retire the round-4 mechanics these replace */
 .cr-tear::before, .cr-tear::after, .cr-tilt::before, .cr-tilt::after {{ display: none; }}
 .cr-tilt {{ margin: 0; }}
