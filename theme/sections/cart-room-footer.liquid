@@ -2,8 +2,12 @@
   <div class="page-width">
     <div class="cr-footer__grid">
       <div>
-        <a href="{{ routes.root_url }}" class="cr-footer__brand" aria-label="{{ shop.name | escape }}">
+        <a href="{{ routes.root_url }}" class="cr-footer__brand cr-footer__brand--stacked" aria-label="{{ shop.name | escape }}">
           {% render 'cart-room-logo', layout: 'stacked' %}
+        </a>
+        {%- comment -%} Phones show the one-line wordmark instead: the stacked mark is 19rem tall on a 37.5rem screen. {%- endcomment -%}
+        <a href="{{ routes.root_url }}" class="cr-footer__brand cr-footer__brand--row" aria-label="{{ shop.name | escape }}">
+          {% render 'cart-room-logo' %}
         </a>
         {%- liquid
           assign tagline = section.settings.tagline

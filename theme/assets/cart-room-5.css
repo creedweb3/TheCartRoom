@@ -158,6 +158,8 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
   .cr-footer__depts .cr-footer__menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.4rem; }
 }
 .cr-footer__bottom { margin-top: 3.2rem; padding-top: 1.6rem; }
+.cr-footer__brand--row { display: none; } /* phones only, see the ≤749 block */
+.cr-section__head .cr-eyebrow { margin-right: 0.8rem; } /* the sticker sits inline before the title; give it a gap */
 
 /* ===== Responsive ======================================================== */
 @media screen and (max-width: 989px) {
@@ -181,4 +183,35 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
   html[data-cr-variant] .cr-band:not(.cr-hero) { --tear-poly: var(--cr-poly-top); --cr-lap: 2rem; --cr-straddle-top: 0.8rem; --cr-pt: var(--cr-band-pad); }
   html[data-cr-variant] .cr-band { --cr-lap-below: 2rem; }
   html[data-cr-variant] .cr-section__head .cr-eyebrow, .cr-deal__straddle { font-size: 1.3rem !important; padding: 0.6rem 1.2rem 0.4rem !important; white-space: nowrap; }
+
+  /* ---- Phone fixes ---- */
+  /* header: the base ≤989 rule hides every span in a util, which took the cart mark with it and left an empty pill */
+  .cr-header .cr-header__basket .cr-mark { display: block; }
+
+  /* deal of the day: image beside the words instead of a tall stack; timer and button run full width underneath */
+  .cr-deal { grid-template-columns: 11rem minmax(0, 1fr); grid-template-areas: 'media title' 'media prices' 'media text' 'timer timer' 'cta cta'; gap: 0.6rem 1.4rem; align-items: start; padding: 1.6rem; }
+  .cr-deal > div:not(.cr-deal__media) { display: contents; } /* the words' wrapper only — the media box is a div too */
+  .cr-deal__media { grid-area: media; max-width: none; margin: 0; }
+  .cr-deal__title { grid-area: title; margin: 0; font-size: 2.2rem; line-height: 1.05; }
+  .cr-deal__prices { grid-area: prices; }
+  .cr-deal .rte { grid-area: text; font-size: 1.4rem; }
+  .cr-deal .rte p { margin: 0; }
+  .cr-timer { grid-area: timer; margin: 1rem 0 0; }
+  .cr-deal__actions { grid-area: cta; }
+
+  /* new in: the home page's grid becomes the same peek-scroll row as trending, so four cards cost one row, not two */
+  .cr-card__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  [id$="__newin"] .cr-cards { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2rem 1.2rem 1.6rem; margin: -2rem -1.2rem 0; }
+  [id$="__newin"] .cr-cards::-webkit-scrollbar { display: none; }
+  [id$="__newin"] .cr-cards > * { flex: 0 0 68vw; scroll-snap-align: start; }
+
+  /* footer: one column, only what a phone needs — help links (two-up), the newsletter box, the legal line */
+  .cr-footer { padding: 4.4rem 0 1.6rem; }
+  .cr-footer__grid { grid-template-columns: 1fr; gap: 2.4rem; }
+  .cr-footer__depts, .cr-footer__news p, .cr-footer__brand--stacked { display: none; }
+  .cr-footer__brand--row { display: block; max-width: 20rem; }
+  .cr-footer__tagline { margin-top: 1rem; font-size: 1.4rem; }
+  .cr-footer__heading { margin-bottom: 1rem; }
+  .cr-footer__menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; }
+  .cr-footer__bottom { margin-top: 2.4rem; padding-top: 1.2rem; gap: 1rem; }
 }
