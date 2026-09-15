@@ -112,7 +112,7 @@
     "join": {
       "type": "cart-room-join",
       "settings": {
-        "eyebrow": "10% off your first basket",
+        "eyebrow": "Your first basket",
         "title": "Get in the room",
         "text": "One email a fortnight: what’s new, what’s trending, what’s on offer. Nothing else.",
         "button": "Join",
@@ -121,7 +121,10 @@
         "receipt_subtitle": "What every basket gets",
         "total_label": "Total",
         "total_value": "Sorted",
-        "thanks": "Thank you · come again"
+        "thanks": "Thank you · come again",
+        "big": "10%",
+        "big_sub": "off",
+        "ps": "P.S. your 10% code lands in the first email — usually within the minute. Unsubscribe is one tap, no guilt trip."
       },
       "blocks": {
         "r1": {

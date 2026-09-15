@@ -26,6 +26,21 @@
         {%- endform -%}
       </div>
 
+      {%- comment -%} Middle column on wide screens: the offer set huge, with a handwritten P.S. pointing back at the form. {%- endcomment -%}
+      {%- if section.settings.big != blank or section.settings.ps != blank -%}
+        <div class="cr-join__mid">
+          {%- if section.settings.big != blank -%}
+            <div class="cr-join__big" aria-hidden="true">{{ section.settings.big | escape }}{%- if section.settings.big_sub != blank -%}<small>{{ section.settings.big_sub | escape }}</small>{%- endif -%}</div>
+          {%- endif -%}
+          {%- if section.settings.ps != blank -%}
+            <p class="cr-join__ps">
+              <svg class="cr-join__arrow" viewBox="0 0 190 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M180 20 C 120 10, 60 30, 12 62"/><path d="M34 48 L12 62 L30 74"/></svg>
+              {{ section.settings.ps | escape }}
+            </p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
       {%- comment -%} The "what every basket gets" receipt now lives in this band (it used to be its own section). {%- endcomment -%}
       {%- if section.settings.show_receipt -%}
         <div class="cr-receipt">
@@ -72,6 +87,10 @@
     { "type": "text", "id": "title", "default": "Get in the room", "label": "Heading" },
     { "type": "text", "id": "text", "default": "One email a fortnight: what's new, what's trending, what's on offer. Nothing else.", "label": "Text" },
     { "type": "text", "id": "button", "default": "Join", "label": "Button" },
+    { "type": "header", "content": "Middle column (wide screens)" },
+    { "type": "text", "id": "big", "default": "10%", "label": "Big number" },
+    { "type": "text", "id": "big_sub", "default": "off", "label": "Word under the number" },
+    { "type": "text", "id": "ps", "default": "P.S. your 10% code lands in the first email — usually within the minute. Unsubscribe is one tap, no guilt trip.", "label": "Handwritten P.S." },
     { "type": "header", "content": "Receipt" },
     { "type": "checkbox", "id": "show_receipt", "default": true, "label": "Show the receipt beside the form" },
     { "type": "text", "id": "receipt_title", "default": "Your order", "label": "Receipt heading" },

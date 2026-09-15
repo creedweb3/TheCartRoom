@@ -98,14 +98,37 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
 .cr-carousel__track:has(.cr-card:hover) > :first-child .cr-card:not(:hover),
 .cr-cards:has(.cr-card:hover) .cr-card:not(:hover) { box-shadow: var(--cr-shadow) !important; }
 
-/* ===== Join band: newsletter + receipt side by side ======================= */
+/* ===== Join band: newsletter · big number + P.S. · receipt ================ */
 .cr-join__grid { display: grid; gap: 3.2rem; align-items: center; }
 .cr-join .cr-receipt { margin: 0; max-width: 56rem; width: 100%; justify-self: center; }
-@media screen and (min-width: 990px) {
-  .cr-join__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4.8rem; }
-  .cr-join .cr-receipt { justify-self: end; transform: rotate(1.2deg); }
+.cr-join__mid { display: grid; justify-items: center; gap: 1.2rem; text-align: center; }
+/* the offer, outlined: yellow fill on the yellow band so only the ink stroke and the drop shadow show */
+.cr-join__big { font-family: var(--cr-display); font-size: clamp(9rem, 12vw, 22rem); line-height: 0.8; color: var(--cr-yellow); -webkit-text-stroke: 0.35rem var(--cr-ink); paint-order: stroke fill; text-shadow: 0.8rem 0.8rem 0 var(--cr-ink); transform: rotate(-4deg); }
+.cr-join__big small { display: block; font-size: 0.24em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cr-ink); -webkit-text-stroke: 0; text-shadow: none; transform: rotate(2deg); margin-top: 0.3em; }
+.cr-join__ps { position: relative; margin: 0; max-width: 34ch; font-family: var(--cr-hand); font-size: 2.6rem; line-height: 1.15; color: var(--cr-ink); transform: rotate(-2.5deg); }
+.cr-join__arrow { display: none; position: absolute; width: 15rem; height: auto; left: -13rem; top: 0.6rem; color: var(--cr-ink); }
+@media screen and (max-width: 989px) {
+  .cr-join__big { font-size: 8rem; }
+  .cr-join__ps { font-size: 2.2rem; }
 }
-@media screen and (min-width: 1400px) { .cr-join__grid { gap: 8rem; } }
+@media screen and (min-width: 990px) {
+  /* two columns: form + note left, receipt right; the big number tucks under the form */
+  .cr-join__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: 'form receipt' 'mid receipt'; gap: 2.4rem 4.8rem; }
+  .cr-join__inner { grid-area: form; }
+  .cr-join__mid { grid-area: mid; grid-template-columns: auto 1fr; align-items: center; justify-items: start; text-align: left; gap: 2.4rem; }
+  .cr-join__big { font-size: 11rem; }
+  .cr-join .cr-receipt { grid-area: receipt; justify-self: end; transform: rotate(1.2deg); }
+}
+@media screen and (min-width: 1300px) {
+  /* three columns: the number and the P.S. get the room in the middle, arrow points back at the form */
+  .cr-join__grid { grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); grid-template-areas: 'form mid receipt'; gap: 4.8rem; }
+  .cr-join__mid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 2rem; padding-left: 8rem; }
+  .cr-join__big { font-size: clamp(14rem, 12vw, 22rem); }
+  .cr-join__arrow { display: block; }
+}
+@media screen and (min-width: 1600px) { .cr-join__grid { gap: 6.4rem; } }
+@media (prefers-reduced-motion: no-preference) { .cr-join__big { animation: cr-wobble-soft 6s ease-in-out infinite; } }
+@keyframes cr-wobble-soft { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-2deg); } }
 
 /* ===== 3. Footer: wide, not long, torn top ================================ */
 .cr-footer { position: relative; isolation: isolate; z-index: 100; margin-top: -2rem; padding: 6.4rem 0 2rem; background: transparent; }
@@ -139,7 +162,7 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
 @media screen and (max-width: 749px) {
   :root { --cr-band-pad: 4.8rem; }
   .cr-hero.cr-band { padding-bottom: 1.2rem; }
-  .cr-join.cr-band { padding-bottom: 12.5rem; }
+  .cr-join.cr-band { padding-bottom: 13.5rem; }
   /* a tilt reads as a slope on a narrow screen: every rip is level on phones */
   html[data-cr-variant] .cr-band:not(.cr-hero) { --tear-poly: var(--cr-poly-top); --cr-lap: 2rem; --cr-straddle-top: 0.8rem; --cr-pt: var(--cr-band-pad); }
   html[data-cr-variant] .cr-band { --cr-lap-below: 2rem; }
