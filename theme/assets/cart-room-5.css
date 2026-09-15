@@ -187,6 +187,9 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
   /* ---- Phone fixes ---- */
   /* header: the base ≤989 rule hides every span in a util, which took the cart mark with it and left an empty pill */
   .cr-header .cr-header__basket .cr-mark { display: block; }
+  /* the drawer lists every department, so the pill strip is redundant while it is open */
+  .cr-header:has(.menu-drawer-container[open]) .cr-depts { display: none; }
+  .cr-header .menu-drawer__menu, .cr-header .menu-drawer__menu li { list-style: none; }
 
   /* deal of the day: image beside the words instead of a tall stack; timer and button run full width underneath */
   .cr-deal { grid-template-columns: 11rem minmax(0, 1fr); grid-template-areas: 'media title' 'media prices' 'media text' 'timer timer' 'cta cta'; gap: 0.6rem 1.4rem; align-items: start; padding: 1.6rem; }
