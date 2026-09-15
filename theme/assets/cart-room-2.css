@@ -91,7 +91,7 @@
 .cr-carousel__track {
   display: flex; gap: 2.4rem;
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  padding: 1.6rem 1.2rem 1.6rem; margin: -1.6rem -1.2rem 0;
+  padding: 2.4rem 2rem 2rem; margin: -2.4rem -2rem 0;
   scrollbar-width: none;
 }
 .cr-carousel__track::-webkit-scrollbar { display: none; }
@@ -109,7 +109,7 @@
 .cr-carousel__btn:hover { background: var(--cr-yellow); }
 .cr-carousel__btn:active { transform: translate(0.3rem, 0.3rem); box-shadow: none; }
 .cr-rank {
-  position: absolute; top: -1.4rem; left: -1.2rem; z-index: 1;
+  position: absolute; top: -1.6rem; left: -1.2rem; z-index: 2;
   width: 5.2rem; height: 5.2rem;
   display: flex; align-items: center; justify-content: center;
   background: var(--cr-yellow); color: var(--cr-ink);
@@ -214,3 +214,9 @@
   .cr-strip__track, .cr-reviews__track { animation: none; width: 100%; overflow-x: auto; }
   .cr-strip__group:nth-child(2), .cr-reviews__group:nth-child(2) { display: none; }
 }
+
+/* Fixes: keep badges inside clipped boxes; give rotated/offset stickers room */
+.cr-card__badge { left: 0.8rem; top: 0.8rem; }
+.cr-reviews__track { padding: 2rem 0 2.4rem; }
+.cr-strip { padding: 2rem 0; }
+.cr-deal-wrap .page-width { padding-top: 0.6rem; padding-bottom: 1rem; }
