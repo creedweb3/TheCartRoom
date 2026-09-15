@@ -38,7 +38,7 @@ img { max-width: 100%; }
   .cr-search { order: 3; flex-basis: 100%; height: 4.4rem; box-shadow: 0.3rem 0.3rem 0 var(--cr-ink); }
   .cr-search__go { height: 3.2rem; font-size: 1.4rem; }
   .cr-depts { display: block; }
-  .cr-depts__list { display: flex; gap: 0.6rem; padding: 0.8rem 0; overflow-x: auto; }
+  .cr-depts__list { display: flex; gap: 0.6rem; padding: 0.8rem 1.5rem; overflow-x: auto; }
   .cr-depts__link { font-size: 1.3rem; padding: 0.5rem 1.1rem 0.3rem; }
 }
 /* Tablet: single row, no account label, chips scroll in one line */

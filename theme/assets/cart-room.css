@@ -239,9 +239,13 @@ body { font-family: var(--cr-body); letter-spacing: 0; }
 
 .cr-depts { border-top: 0.2rem dashed var(--cr-ink); background: var(--cr-cream); }
 .cr-depts__list {
-  display: flex; gap: 0.8rem; margin: 0; padding-top: 1rem; padding-bottom: 1rem;
+  display: flex; gap: 0.8rem;
+  /* .list-unstyled zeroes padding and .cr-depts__list used to zero margin, both of which
+     defeated .page-width — the list sat flush-left at 1200px. Centre it and match the row above. */
+  max-width: var(--page-width); margin: 0 auto; padding: 1rem 1.5rem;
   overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
+@media screen and (min-width: 750px) { .cr-depts__list { padding-left: 5rem; padding-right: 5rem; } }
 .cr-depts__list::-webkit-scrollbar { display: none; }
 .cr-depts__link {
   display: inline-block; white-space: nowrap;
