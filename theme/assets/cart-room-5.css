@@ -38,13 +38,16 @@
 /* ink outline only along the torn top edge — never past the flat bottom, or it peeks through the next band's rip as a second line */
 .cr-band::before { top: -0.4rem; background: var(--cr-ink); }
 .cr-band::after { top: 0; background-color: var(--tear-bg, var(--cr-paper)); background-image: var(--tear-tx, none); background-size: var(--tear-sz, 2.2rem 2.2rem); }
-.cr-hero.cr-band { --tear-poly: var(--cr-poly-rect); --tear-bg: var(--cr-yellow); margin-top: 0; padding-top: 0; padding-bottom: calc(2.4rem + var(--cr-lap-below, 2rem)); }
+.cr-hero.cr-band { --tear-poly: var(--cr-poly-rect); --tear-bg: var(--cr-yellow); --tear-tx: var(--cr-ghost); --tear-sz: 26rem 26rem; margin-top: 0; padding-top: 0; padding-bottom: calc(2.4rem + var(--cr-lap-below, 2rem)); }
 .cr-hero.cr-band::before { display: none; }
 /* the cart mascot rolls along the bottom 12rem (11rem tall + bob); the receipt must never dip into that lane */
 .cr-join.cr-band { padding-bottom: 15.5rem; }
 .cr-mosaic-wrap.cr-band, .cr-section.cr-band, .cr-receipt-wrap.cr-band { --tear-bg: var(--cr-paper); --tear-tx: var(--cr-dots); }
 .cr-deal-wrap.cr-band, .cr-reviews.cr-band { --tear-bg: var(--cr-cream); --tear-tx: var(--cr-ghost); --tear-sz: 26rem 26rem; }
-.cr-numbers.cr-band, .cr-join.cr-band { --tear-bg: var(--cr-yellow); }
+.cr-join.cr-band { --tear-bg: var(--cr-yellow); }
+/* the numbers band is red: it can sit right under the yellow hero, so it must not read as more hero */
+.cr-numbers.cr-band { --tear-bg: var(--cr-red); }
+.cr-numbers__stat:nth-child(even) { box-shadow: 0.4rem 0.4rem 0 var(--cr-yellow); } /* a red shadow would vanish into the band */
 /* retire the round-4 mechanics these replace */
 .cr-tear::before, .cr-tear::after, .cr-tilt::before, .cr-tilt::after { display: none; }
 .cr-tilt { margin: 0; }
@@ -106,7 +109,11 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
 .cr-join__big { font-family: var(--cr-display); font-size: clamp(9rem, 12vw, 22rem); line-height: 0.8; color: var(--cr-yellow); -webkit-text-stroke: 0.35rem var(--cr-ink); paint-order: stroke fill; text-shadow: 0.8rem 0.8rem 0 var(--cr-ink); transform: rotate(-4deg); }
 .cr-join__big small { display: block; font-size: 0.24em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cr-ink); -webkit-text-stroke: 0; text-shadow: none; transform: rotate(2deg); margin-top: 0.3em; }
 .cr-join__ps { position: relative; margin: 0; max-width: 34ch; font-family: var(--cr-hand); font-size: 2.6rem; line-height: 1.15; color: var(--cr-ink); transform: rotate(-2.5deg); }
-.cr-join__arrow { display: none; position: absolute; width: 15rem; height: auto; left: -13rem; top: 0.6rem; color: var(--cr-ink); }
+/* the arrow spans the fixed gap between the form column and the P.S. (column gap + the mid column's left padding).
+   It hangs off the P.S.'s bottom-left: the form is centred in the row like the mid column, so the Join button sits
+   a near-constant ~7rem above the P.S.'s bottom edge whatever the viewport — the head is drawn at that height. */
+.cr-join__arrow { display: none; position: absolute; left: calc(-1 * (var(--cr-join-gap) + 8rem) + 0.4rem); bottom: -0.6rem; width: calc(var(--cr-join-gap) + 8rem - 0.8rem); height: 9rem; color: var(--cr-ink); overflow: visible; }
+.cr-join__arrow path { vector-effect: non-scaling-stroke; }
 @media screen and (max-width: 989px) {
   .cr-join__big { font-size: 8rem; }
   .cr-join__ps { font-size: 2.2rem; }
@@ -121,12 +128,13 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
 }
 @media screen and (min-width: 1300px) {
   /* three columns: the number and the P.S. get the room in the middle, arrow points back at the form */
-  .cr-join__grid { grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); grid-template-areas: 'form mid receipt'; gap: 4.8rem; }
+  /* the form column never exceeds the form itself (48rem), so the gap the arrow crosses is a known size; leftover width goes to the receipt side */
+  .cr-join__grid { --cr-join-gap: 4.8rem; grid-template-columns: minmax(0, 48rem) minmax(0, max-content) minmax(30rem, 1fr); grid-template-areas: 'form mid receipt'; gap: var(--cr-join-gap); }
   .cr-join__mid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 2rem; padding-left: 8rem; }
   .cr-join__big { font-size: clamp(14rem, 12vw, 22rem); }
   .cr-join__arrow { display: block; }
 }
-@media screen and (min-width: 1600px) { .cr-join__grid { gap: 6.4rem; } }
+@media screen and (min-width: 1600px) { .cr-join__grid { --cr-join-gap: 6.4rem; } }
 @media (prefers-reduced-motion: no-preference) { .cr-join__big { animation: cr-wobble-soft 6s ease-in-out infinite; } }
 @keyframes cr-wobble-soft { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-2deg); } }
 
