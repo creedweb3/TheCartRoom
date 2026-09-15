@@ -17,11 +17,21 @@ def order(v, seq):
     """seq: visual order of the six movable sections; order == z-index so each band lies over the one above it"""
     return ' '.join(f'html[data-cr-variant="{v}"] [id$="__{name}"] {{ order: {i * 10}; z-index: {i * 10}; }}' for i, name in enumerate(seq, start=1))
 
-def tilt(v, sections):
-    return ', '.join(f'html[data-cr-variant="{v}"] [id$="__{s}"] .cr-band' for s in sections) + ' { --tear-poly: var(--cr-poly-tilt); --cr-lap: 3.6rem; --cr-straddle-top: 1.6rem; --cr-pt: calc(var(--cr-band-pad) + 1.6rem); }'
+def tilt(v, seq, sections):
+    """tilted bands overlap deeper (3.6rem) to hide the slope, so the band visually above each one pads its bottom by that much"""
+    full = ['hero'] + seq
+    above = [full[full.index(s) - 1] for s in sections]
+    return (', '.join(f'html[data-cr-variant="{v}"] [id$="__{s}"] .cr-band' for s in sections) + ' { --tear-poly: var(--cr-poly-tilt); --cr-lap: 3.6rem; --cr-straddle-top: 1.6rem; --cr-pt: calc(var(--cr-band-pad) + 1.6rem); }' + chr(10)
+            + ', '.join(f'html[data-cr-variant="{v}"] [id$="__{s}"] .cr-band' for s in above) + ' { --cr-lap-below: 3.6rem; }')
 
 def straddle(v, sections):
     return ', '.join(f'html[data-cr-variant="{v}"] [id$="__{s}"] .cr-section__head .cr-eyebrow' for s in sections) + ' { position: absolute; top: var(--cr-straddle-top); left: 50%; z-index: 4; transform: translate(-50%, -50%) rotate(-3deg); font-size: 1.7rem; padding: 0.8rem 1.8rem 0.5rem; margin: 0; box-shadow: 0.4rem 0.4rem 0 var(--cr-ink); }'
+
+SEQ1 = ['mosaic', 'numbers', 'trending', 'deal', 'newin', 'reviews']
+SEQ2 = ['trending', 'mosaic', 'numbers', 'deal', 'newin', 'reviews']
+SEQ3 = ['numbers', 'mosaic', 'trending', 'deal', 'newin', 'reviews']
+SEQ4 = ['mosaic', 'trending', 'deal', 'numbers', 'newin', 'reviews']
+SEQ5 = ['trending', 'deal', 'mosaic', 'numbers', 'newin', 'reviews']
 
 css = f"""/* The Cart Room — round 5: no straight seams, five rotating home layouts, full-width, wide footer.
    Loaded after cart-room-4.css.
@@ -42,8 +52,11 @@ css = f"""/* The Cart Room — round 5: no straight seams, five rotating home la
 }}
 
 /* ===== 2. Use the width ================================================== */
-:root {{ --page-width: 152rem; }}
-@media screen and (min-width: 1600px) {{ :root {{ --page-width: 160rem; }} }}
+:root {{ --page-width: 184rem; }}
+.page-width {{ max-width: var(--page-width); }}
+@media screen and (min-width: 750px) and (max-width: 989px) {{ .page-width {{ padding-left: 2.4rem; padding-right: 2.4rem; }} }}
+@media screen and (min-width: 990px) {{ .page-width {{ padding-left: 3.2rem; padding-right: 3.2rem; }} }}
+@media screen and (min-width: 1600px) {{ .page-width {{ padding-left: 4.8rem; padding-right: 4.8rem; }} }}
 
 /* ===== 1. Bands ========================================================== */
 /* overflow-x: clip keeps the reviews marquee from widening the page; overflow-y stays visible so rips and stickers can leave the band */
@@ -51,14 +64,16 @@ css = f"""/* The Cart Room — round 5: no straight seams, five rotating home la
 .cr-band.cr-band {{
   position: relative; isolation: isolate; z-index: 1; overflow-x: clip !important; overflow-y: visible !important;
   background: transparent !important; border: 0 !important;
-  margin-top: calc(-1 * var(--cr-lap)); margin-bottom: 0; padding: var(--cr-pt, var(--cr-band-pad)) 0 var(--cr-band-pad);
+  margin-top: calc(-1 * var(--cr-lap)); margin-bottom: 0;
+  /* the next band overlaps this one by its --cr-lap, so the bottom padding adds that back: content sits --cr-band-pad from the rip on both sides */
+  padding: var(--cr-pt, var(--cr-band-pad)) 0 calc(var(--cr-band-pad) + var(--cr-lap-below, 2rem));
 }}
 .shopify-section:has(.cr-deal-wrap) + .shopify-section .cr-section.cr-band {{ padding-top: var(--cr-pt, var(--cr-band-pad)); }} /* neutralise the round-4 (0,4,0) rule */
 .cr-band::before, .cr-band::after {{ content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; clip-path: var(--tear-poly, var(--cr-poly-top)); }}
 /* ink outline only along the torn top edge — never past the flat bottom, or it peeks through the next band's rip as a second line */
 .cr-band::before {{ top: -0.4rem; background: var(--cr-ink); }}
 .cr-band::after {{ top: 0; background-color: var(--tear-bg, var(--cr-paper)); background-image: var(--tear-tx, none); background-size: var(--tear-sz, 2.2rem 2.2rem); }}
-.cr-hero.cr-band {{ --tear-poly: var(--cr-poly-rect); --tear-bg: var(--cr-yellow); margin-top: 0; padding-top: 0; padding-bottom: 2rem; }}
+.cr-hero.cr-band {{ --tear-poly: var(--cr-poly-rect); --tear-bg: var(--cr-yellow); margin-top: 0; padding-top: 0; padding-bottom: calc(2.4rem + var(--cr-lap-below, 2rem)); }}
 .cr-hero.cr-band::before {{ display: none; }}
 .cr-join.cr-band {{ padding-bottom: 12rem; }}
 .cr-mosaic-wrap.cr-band, .cr-section.cr-band, .cr-receipt-wrap.cr-band {{ --tear-bg: var(--cr-paper); --tear-tx: var(--cr-dots); }}
@@ -84,31 +99,43 @@ main > .shopify-section {{ position: relative; order: 50; z-index: 50; }}
 [id$="__join"] {{ order: 90 !important; z-index: 90 !important; }}
 
 /* 1 — hero · mosaic(+sticker) · numbers(tilt) · trending · deal · new in · reviews(+sticker) */
-{order(1, ['mosaic', 'numbers', 'trending', 'deal', 'newin', 'reviews'])}
-{tilt(1, ['numbers'])}
+{order(1, SEQ1)}
+{tilt(1, SEQ1, ['numbers'])}
 {straddle(1, ['mosaic', 'reviews'])}
 
 /* 2 — hero · trending · mosaic · numbers(tilt) · deal · new in · reviews(tilt) */
-{order(2, ['trending', 'mosaic', 'numbers', 'deal', 'newin', 'reviews'])}
-{tilt(2, ['numbers', 'reviews'])}
+{order(2, SEQ2)}
+{tilt(2, SEQ2, ['numbers', 'reviews'])}
 
 /* 3 — hero · numbers(tilt) · mosaic · trending(+sticker) · deal · new in · reviews(+sticker) */
-{order(3, ['numbers', 'mosaic', 'trending', 'deal', 'newin', 'reviews'])}
-{tilt(3, ['numbers'])}
+{order(3, SEQ3)}
+{tilt(3, SEQ3, ['numbers'])}
 {straddle(3, ['trending', 'reviews'])}
 
 /* 4 — hero · mosaic · trending · deal · numbers(tilt) · new in · reviews(+sticker) */
-{order(4, ['mosaic', 'trending', 'deal', 'numbers', 'newin', 'reviews'])}
-{tilt(4, ['numbers'])}
+{order(4, SEQ4)}
+{tilt(4, SEQ4, ['numbers'])}
 {straddle(4, ['reviews'])}
 
 /* 5 — hero · trending(+sticker) · deal · mosaic(tilt) · numbers · new in · reviews */
-{order(5, ['trending', 'deal', 'mosaic', 'numbers', 'newin', 'reviews'])}
-{tilt(5, ['mosaic'])}
+{order(5, SEQ5)}
+{tilt(5, SEQ5, ['mosaic'])}
 {straddle(5, ['trending'])}
 
-/* ===== 3. Footer: wide, not long ========================================= */
-.cr-footer {{ padding: 4.4rem 0 2rem; }}
+/* ===== Join band: newsletter + receipt side by side ======================= */
+.cr-join__grid {{ display: grid; gap: 3.2rem; align-items: center; }}
+.cr-join .cr-receipt {{ margin: 0; max-width: 56rem; width: 100%; justify-self: center; }}
+@media screen and (min-width: 990px) {{
+  .cr-join__grid {{ grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4.8rem; }}
+  .cr-join .cr-receipt {{ justify-self: end; transform: rotate(1.2deg); }}
+}}
+@media screen and (min-width: 1400px) {{ .cr-join__grid {{ gap: 8rem; }} }}
+
+/* ===== 3. Footer: wide, not long, torn top ================================ */
+.cr-footer {{ position: relative; isolation: isolate; z-index: 100; margin-top: -2rem; padding: 6.4rem 0 2rem; background: transparent; }}
+.cr-footer::before {{ content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cr-ink); clip-path: var(--cr-poly-top); }}
+.cr-join__roller {{ bottom: 2.2rem; }} /* wheels ride the footer's torn edge instead of hiding under it */
+.cr-join__dust {{ bottom: 2.6rem; }}
 @media screen and (min-width: 990px) {{
   .cr-footer__grid {{ grid-template-columns: 1.1fr 0.9fr 2.2fr 1.4fr; gap: 3.2rem; align-items: start; }}
   .cr-footer__depts .cr-footer__menu {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem 1.6rem; }}
@@ -139,6 +166,7 @@ main > .shopify-section {{ position: relative; order: 50; z-index: 50; }}
   .cr-join.cr-band {{ padding-bottom: 10rem; }}
   /* a tilt reads as a slope on a narrow screen: every rip is level on phones */
   html[data-cr-variant] .cr-band:not(.cr-hero) {{ --tear-poly: var(--cr-poly-top); --cr-lap: 2rem; --cr-straddle-top: 0.8rem; --cr-pt: var(--cr-band-pad); }}
+  html[data-cr-variant] .cr-band {{ --cr-lap-below: 2rem; }}
   html[data-cr-variant] .cr-section__head .cr-eyebrow, .cr-deal__straddle {{ font-size: 1.3rem !important; padding: 0.6rem 1.2rem 0.4rem !important; white-space: nowrap; }}
 }}
 """

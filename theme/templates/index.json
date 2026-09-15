@@ -115,11 +115,14 @@
         "eyebrow": "10% off your first basket",
         "title": "Get in the room",
         "text": "One email a fortnight: what’s new, what’s trending, what’s on offer. Nothing else.",
-        "button": "Join"
-      }
-    },
-    "receipt": {
-      "type": "cart-room-receipt",
+        "button": "Join",
+        "show_receipt": true,
+        "receipt_title": "Your order",
+        "receipt_subtitle": "What every basket gets",
+        "total_label": "Total",
+        "total_value": "Sorted",
+        "thanks": "Thank you · come again"
+      },
       "blocks": {
         "r1": {
           "type": "line",
@@ -185,14 +188,7 @@
         "r3",
         "r4",
         "x3"
-      ],
-      "settings": {
-        "title": "Your order",
-        "subtitle": "What every basket gets",
-        "total_label": "Total",
-        "total_value": "Sorted",
-        "thanks": "Thank you · come again"
-      }
+      ]
     },
     "mosaic": {
       "type": "cart-room-mosaic",
@@ -258,7 +254,6 @@
     "deal",
     "newin",
     "reviews",
-    "receipt",
     "join"
   ]
 }

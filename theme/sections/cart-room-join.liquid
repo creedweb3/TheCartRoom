@@ -1,22 +1,59 @@
+{%- liquid
+  assign is_uk = false
+  if localization.market.handle == 'gb'
+    assign is_uk = true
+  endif
+-%}
 <section class="cr-join cr-band">
   <div class="page-width">
-    <div class="cr-join__inner">
-      {%- if section.settings.eyebrow != blank -%}<span class="cr-eyebrow" style="justify-self: start;">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
-      <h2 class="cr-display cr-join__title">{{ section.settings.title | escape }}</h2>
-      {%- if section.settings.text != blank -%}<p class="cr-join__text">{{ section.settings.text | escape }}</p>{%- endif -%}
-      {%- form 'customer', id: 'cr-join-form' -%}
-        <input type="hidden" name="contact[tags]" value="newsletter">
-        <div class="cr-join__form">
-          <input id="cr-join-email" type="email" name="contact[email]" value="{{ form.email }}" aria-required="true" autocomplete="email" placeholder="{{ 'newsletter.label' | t }}" aria-label="{{ 'newsletter.label' | t }}" required>
-          <button type="submit" name="commit">{{ section.settings.button | escape }}</button>
+    <div class="cr-join__grid">
+      <div class="cr-join__inner">
+        {%- if section.settings.eyebrow != blank -%}<span class="cr-eyebrow" style="justify-self: start;">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="cr-display cr-join__title">{{ section.settings.title | escape }}</h2>
+        {%- if section.settings.text != blank -%}<p class="cr-join__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+        {%- form 'customer', id: 'cr-join-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="cr-join__form">
+            <input id="cr-join-email" type="email" name="contact[email]" value="{{ form.email }}" aria-required="true" autocomplete="email" placeholder="{{ 'newsletter.label' | t }}" aria-label="{{ 'newsletter.label' | t }}" required>
+            <button type="submit" name="commit">{{ section.settings.button | escape }}</button>
+          </div>
+          {%- if form.errors -%}
+            <p class="cr-join__msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="cr-join__msg" role="status">{{ 'newsletter.success' | t }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      {%- comment -%} The "what every basket gets" receipt now lives in this band (it used to be its own section). {%- endcomment -%}
+      {%- if section.settings.show_receipt -%}
+        <div class="cr-receipt">
+          <h2 class="cr-display cr-receipt__title">{{ section.settings.receipt_title | escape }}</h2>
+          {%- if section.settings.receipt_subtitle != blank -%}
+            <p class="cr-receipt__sub">{{ section.settings.receipt_subtitle | escape }}</p>
+          {%- endif -%}
+          <hr class="cr-receipt__rule">
+          <ul class="cr-receipt__lines">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.show == 'uk' and is_uk == false -%}{%- continue -%}{%- endif -%}
+              {%- if block.settings.show == 'intl' and is_uk -%}{%- continue -%}{%- endif -%}
+              <li class="cr-receipt__line" {{ block.shopify_attributes }}>
+                <b>{% render 'cart-room-copy', text: block.settings.label %}</b>
+                <span class="cr-receipt__dots"></span>
+                <span class="cr-receipt__val">{% render 'cart-room-copy', text: block.settings.value %}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <hr class="cr-receipt__rule">
+          <div class="cr-receipt__total">
+            <span>{{ section.settings.total_label | escape }}</span>
+            <span>{{ section.settings.total_value | escape }}</span>
+          </div>
+          <div class="cr-receipt__barcode" aria-hidden="true"></div>
+          <p class="cr-receipt__thanks">{{ section.settings.thanks | escape }}</p>
         </div>
-        {%- if form.errors -%}
-          <p class="cr-join__msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
-        {%- endif -%}
-        {%- if form.posted_successfully? -%}
-          <p class="cr-join__msg" role="status">{{ 'newsletter.success' | t }}</p>
-        {%- endif -%}
-      {%- endform -%}
+      {%- endif -%}
     </div>
   </div>
   <div class="cr-join__lane" aria-hidden="true">
@@ -34,8 +71,41 @@
     { "type": "text", "id": "eyebrow", "default": "10% off your first basket", "label": "Eyebrow sticker" },
     { "type": "text", "id": "title", "default": "Get in the room", "label": "Heading" },
     { "type": "text", "id": "text", "default": "One email a fortnight: what's new, what's trending, what's on offer. Nothing else.", "label": "Text" },
-    { "type": "text", "id": "button", "default": "Join", "label": "Button" }
+    { "type": "text", "id": "button", "default": "Join", "label": "Button" },
+    { "type": "header", "content": "Receipt" },
+    { "type": "checkbox", "id": "show_receipt", "default": true, "label": "Show the receipt beside the form" },
+    { "type": "text", "id": "receipt_title", "default": "Your order", "label": "Receipt heading" },
+    { "type": "text", "id": "receipt_subtitle", "default": "What every basket gets", "label": "Receipt subheading" },
+    { "type": "text", "id": "total_label", "default": "Total", "label": "Total label" },
+    { "type": "text", "id": "total_value", "default": "Sorted", "label": "Total value" },
+    { "type": "text", "id": "thanks", "default": "Thank you · come again", "label": "Receipt footer line" }
   ],
-  "presets": [{ "name": "Cart Room join band" }]
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Receipt line",
+      "settings": [
+        { "type": "text", "id": "label", "default": "UK dispatch", "label": "Label" },
+        { "type": "text", "id": "value", "default": "Within 1 working day", "label": "Value", "info": "{country} and {currency} are filled in per shopper" },
+        { "type": "select", "id": "show", "default": "all", "label": "Show to", "options": [
+          { "value": "all", "label": "Everyone" },
+          { "value": "uk", "label": "UK shoppers only" },
+          { "value": "intl", "label": "Shoppers outside the UK only" }
+        ] }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Cart Room join band",
+      "blocks": [
+        { "type": "line", "settings": { "label": "UK dispatch", "value": "Within 1 working day, cut-off 2 pm" } },
+        { "type": "line", "settings": { "label": "Tracked delivery", "value": "Royal Mail Tracked 48, free over £25" } },
+        { "type": "line", "settings": { "label": "Returns", "value": "30 days, refund in 5 working days" } },
+        { "type": "line", "settings": { "label": "VAT receipt", "value": "On every order, automatically" } }
+      ]
+    }
+  ]
 }
 {% endschema %}
