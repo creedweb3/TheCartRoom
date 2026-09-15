@@ -28,7 +28,7 @@
       {%- endif -%}
 
       {%- if section.settings.depts_menu != blank -%}
-        <div>
+        <div class="cr-footer__depts">
           <h3 class="cr-display cr-footer__heading">{{ section.settings.depts_heading | escape }}</h3>
           <ul class="cr-footer__menu">
             {%- for link in section.settings.depts_menu.links -%}

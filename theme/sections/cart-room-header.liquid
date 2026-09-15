@@ -5,6 +5,7 @@
 {{ "cart-room-2.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-3.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-4.css" | asset_url | stylesheet_tag }}
+{{ "cart-room-5.css" | asset_url | stylesheet_tag }}
 <script src="{{ "cart-room.js" | asset_url }}" defer="defer"></script>
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
 {{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
@@ -17,6 +18,18 @@
   .cr-header .menu-drawer__menu-item { display: block; width: 100%; }
 {% endstyle %}
 
+<script>
+  // Five home layouts: one is chosen per session so returning visitors see a different arrangement.
+  // Force one with ?variant=1..5 (handy for the theme editor and for sharing a specific layout).
+  (function () {
+    var v = null;
+    try { v = parseInt(new URLSearchParams(location.search).get('variant'), 10) || null; } catch (e) {}
+    try { if (!v) v = parseInt(sessionStorage.getItem('cr_variant'), 10) || null; } catch (e) {}
+    if (!v || v < 1 || v > 5) v = 1 + Math.floor(Math.random() * 5);
+    try { sessionStorage.setItem('cr_variant', v); } catch (e) {}
+    document.documentElement.setAttribute('data-cr-variant', v);
+  })();
+</script>
 <div class="header-wrapper">
   <header class="cr-header">
     <div class="cr-header__row page-width">

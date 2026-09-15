@@ -16,7 +16,7 @@
   endunless
   assign hero_text = hero_text | replace: '{country}', localization.country.name | replace: '{currency}', localization.country.currency.iso_code
 -%}
-<section class="cr-hero cr-tear" style="--tear-bg: var(--cr-yellow);">
+<section class="cr-hero cr-band">
   <div class="page-width cr-hero__grid">
     <div class="cr-hero__copy">
       {%- if section.settings.eyebrow != blank -%}

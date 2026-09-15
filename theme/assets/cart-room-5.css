@@ -1,0 +1,119 @@
+/* The Cart Room — round 5: no straight seams, five rotating home layouts, full-width, wide footer.
+   Loaded after cart-room-4.css. Every band is a torn-paper strip; some seams add a straddling
+   sticker, a tilt, or an overlap on top of the tear. html[data-cr-variant="1..5"] (set per
+   session in the header) chooses which seam gets which combo and the section order. */
+
+:root {
+  --cr-poly-bottom: polygon(0 0, 100% 0, 100.0% calc(100% - 2px), 97.5% calc(100% - 7px), 95.0% calc(100% - 13px), 92.5% calc(100% - 11px), 90.0% calc(100% - 7px), 87.5% calc(100% - 5px), 85.0% calc(100% - 4px), 82.5% calc(100% - 7px), 80.0% calc(100% - 14px), 77.5% calc(100% - 5px), 75.0% calc(100% - 2px), 72.5% calc(100% - 14px), 70.0% calc(100% - 7px), 67.5% calc(100% - 13px), 65.0% calc(100% - 13px), 62.5% calc(100% - 14px), 60.0% calc(100% - 11px), 57.5% calc(100% - 14px), 55.0% calc(100% - 2px), 52.5% calc(100% - 13px), 50.0% calc(100% - 13px), 47.5% calc(100% - 2px), 45.0% calc(100% - 2px), 42.5% calc(100% - 5px), 40.0% calc(100% - 2px), 37.5% calc(100% - 9px), 35.0% calc(100% - 14px), 32.5% calc(100% - 4px), 30.0% calc(100% - 2px), 27.5% calc(100% - 5px), 25.0% calc(100% - 9px), 22.5% calc(100% - 7px), 20.0% calc(100% - 14px), 17.5% calc(100% - 5px), 15.0% calc(100% - 9px), 12.5% calc(100% - 14px), 10.0% calc(100% - 9px), 7.5% calc(100% - 13px), 5.0% calc(100% - 14px), 2.5% calc(100% - 14px), 0.0% calc(100% - 14px));
+  --cr-poly-both: polygon(0.0% 5px, 2.5% 5px, 5.0% 4px, 7.5% 5px, 10.0% 7px, 12.5% 4px, 15.0% 5px, 17.5% 2px, 20.0% 2px, 22.5% 13px, 25.0% 13px, 27.5% 2px, 30.0% 14px, 32.5% 4px, 35.0% 4px, 37.5% 4px, 40.0% 5px, 42.5% 13px, 45.0% 7px, 47.5% 11px, 50.0% 5px, 52.5% 7px, 55.0% 11px, 57.5% 2px, 60.0% 4px, 62.5% 5px, 65.0% 9px, 67.5% 13px, 70.0% 5px, 72.5% 2px, 75.0% 2px, 77.5% 14px, 80.0% 14px, 82.5% 9px, 85.0% 13px, 87.5% 14px, 90.0% 13px, 92.5% 9px, 95.0% 4px, 97.5% 4px, 100.0% 5px, 100.0% calc(100% - 13px), 97.5% calc(100% - 9px), 95.0% calc(100% - 13px), 92.5% calc(100% - 13px), 90.0% calc(100% - 13px), 87.5% calc(100% - 7px), 85.0% calc(100% - 9px), 82.5% calc(100% - 9px), 80.0% calc(100% - 4px), 77.5% calc(100% - 9px), 75.0% calc(100% - 14px), 72.5% calc(100% - 9px), 70.0% calc(100% - 14px), 67.5% calc(100% - 11px), 65.0% calc(100% - 11px), 62.5% calc(100% - 2px), 60.0% calc(100% - 13px), 57.5% calc(100% - 13px), 55.0% calc(100% - 5px), 52.5% calc(100% - 5px), 50.0% calc(100% - 5px), 47.5% calc(100% - 4px), 45.0% calc(100% - 7px), 42.5% calc(100% - 11px), 40.0% calc(100% - 2px), 37.5% calc(100% - 7px), 35.0% calc(100% - 14px), 32.5% calc(100% - 13px), 30.0% calc(100% - 9px), 27.5% calc(100% - 2px), 25.0% calc(100% - 5px), 22.5% calc(100% - 4px), 20.0% calc(100% - 9px), 17.5% calc(100% - 13px), 15.0% calc(100% - 2px), 12.5% calc(100% - 7px), 10.0% calc(100% - 7px), 7.5% calc(100% - 2px), 5.0% calc(100% - 13px), 2.5% calc(100% - 4px), 0.0% calc(100% - 4px));
+  --cr-poly-tilt: polygon(0.0% calc(4px + 1.6rem * (1 - 0.000)), 2.5% calc(14px + 1.6rem * (1 - 0.025)), 5.0% calc(5px + 1.6rem * (1 - 0.050)), 7.5% calc(4px + 1.6rem * (1 - 0.075)), 10.0% calc(2px + 1.6rem * (1 - 0.100)), 12.5% calc(5px + 1.6rem * (1 - 0.125)), 15.0% calc(5px + 1.6rem * (1 - 0.150)), 17.5% calc(2px + 1.6rem * (1 - 0.175)), 20.0% calc(7px + 1.6rem * (1 - 0.200)), 22.5% calc(13px + 1.6rem * (1 - 0.225)), 25.0% calc(4px + 1.6rem * (1 - 0.250)), 27.5% calc(7px + 1.6rem * (1 - 0.275)), 30.0% calc(4px + 1.6rem * (1 - 0.300)), 32.5% calc(14px + 1.6rem * (1 - 0.325)), 35.0% calc(7px + 1.6rem * (1 - 0.350)), 37.5% calc(9px + 1.6rem * (1 - 0.375)), 40.0% calc(5px + 1.6rem * (1 - 0.400)), 42.5% calc(9px + 1.6rem * (1 - 0.425)), 45.0% calc(13px + 1.6rem * (1 - 0.450)), 47.5% calc(14px + 1.6rem * (1 - 0.475)), 50.0% calc(5px + 1.6rem * (1 - 0.500)), 52.5% calc(7px + 1.6rem * (1 - 0.525)), 55.0% calc(13px + 1.6rem * (1 - 0.550)), 57.5% calc(13px + 1.6rem * (1 - 0.575)), 60.0% calc(2px + 1.6rem * (1 - 0.600)), 62.5% calc(5px + 1.6rem * (1 - 0.625)), 65.0% calc(7px + 1.6rem * (1 - 0.650)), 67.5% calc(4px + 1.6rem * (1 - 0.675)), 70.0% calc(14px + 1.6rem * (1 - 0.700)), 72.5% calc(13px + 1.6rem * (1 - 0.725)), 75.0% calc(2px + 1.6rem * (1 - 0.750)), 77.5% calc(2px + 1.6rem * (1 - 0.775)), 80.0% calc(9px + 1.6rem * (1 - 0.800)), 82.5% calc(7px + 1.6rem * (1 - 0.825)), 85.0% calc(11px + 1.6rem * (1 - 0.850)), 87.5% calc(9px + 1.6rem * (1 - 0.875)), 90.0% calc(5px + 1.6rem * (1 - 0.900)), 92.5% calc(11px + 1.6rem * (1 - 0.925)), 95.0% calc(9px + 1.6rem * (1 - 0.950)), 97.5% calc(14px + 1.6rem * (1 - 0.975)), 100.0% calc(11px + 1.6rem * (1 - 1.000)), 100.0% calc(100% - 14px - 1.6rem * 1.000), 97.5% calc(100% - 4px - 1.6rem * 0.975), 95.0% calc(100% - 11px - 1.6rem * 0.950), 92.5% calc(100% - 4px - 1.6rem * 0.925), 90.0% calc(100% - 7px - 1.6rem * 0.900), 87.5% calc(100% - 5px - 1.6rem * 0.875), 85.0% calc(100% - 5px - 1.6rem * 0.850), 82.5% calc(100% - 5px - 1.6rem * 0.825), 80.0% calc(100% - 5px - 1.6rem * 0.800), 77.5% calc(100% - 2px - 1.6rem * 0.775), 75.0% calc(100% - 4px - 1.6rem * 0.750), 72.5% calc(100% - 4px - 1.6rem * 0.725), 70.0% calc(100% - 2px - 1.6rem * 0.700), 67.5% calc(100% - 14px - 1.6rem * 0.675), 65.0% calc(100% - 2px - 1.6rem * 0.650), 62.5% calc(100% - 4px - 1.6rem * 0.625), 60.0% calc(100% - 5px - 1.6rem * 0.600), 57.5% calc(100% - 14px - 1.6rem * 0.575), 55.0% calc(100% - 5px - 1.6rem * 0.550), 52.5% calc(100% - 11px - 1.6rem * 0.525), 50.0% calc(100% - 11px - 1.6rem * 0.500), 47.5% calc(100% - 9px - 1.6rem * 0.475), 45.0% calc(100% - 2px - 1.6rem * 0.450), 42.5% calc(100% - 11px - 1.6rem * 0.425), 40.0% calc(100% - 14px - 1.6rem * 0.400), 37.5% calc(100% - 5px - 1.6rem * 0.375), 35.0% calc(100% - 5px - 1.6rem * 0.350), 32.5% calc(100% - 9px - 1.6rem * 0.325), 30.0% calc(100% - 11px - 1.6rem * 0.300), 27.5% calc(100% - 7px - 1.6rem * 0.275), 25.0% calc(100% - 5px - 1.6rem * 0.250), 22.5% calc(100% - 14px - 1.6rem * 0.225), 20.0% calc(100% - 5px - 1.6rem * 0.200), 17.5% calc(100% - 2px - 1.6rem * 0.175), 15.0% calc(100% - 2px - 1.6rem * 0.150), 12.5% calc(100% - 7px - 1.6rem * 0.125), 10.0% calc(100% - 11px - 1.6rem * 0.100), 7.5% calc(100% - 14px - 1.6rem * 0.075), 5.0% calc(100% - 2px - 1.6rem * 0.050), 2.5% calc(100% - 2px - 1.6rem * 0.025), 0.0% calc(100% - 9px - 1.6rem * 0.000));
+  --cr-poly-top: polygon(0.0% 14px, 2.5% 14px, 5.0% 5px, 7.5% 2px, 10.0% 7px, 12.5% 5px, 15.0% 14px, 17.5% 2px, 20.0% 13px, 22.5% 5px, 25.0% 14px, 27.5% 14px, 30.0% 7px, 32.5% 2px, 35.0% 11px, 37.5% 7px, 40.0% 9px, 42.5% 13px, 45.0% 9px, 47.5% 11px, 50.0% 14px, 52.5% 14px, 55.0% 13px, 57.5% 11px, 60.0% 4px, 62.5% 7px, 65.0% 13px, 67.5% 4px, 70.0% 13px, 72.5% 13px, 75.0% 4px, 77.5% 13px, 80.0% 11px, 82.5% 13px, 85.0% 9px, 87.5% 9px, 90.0% 14px, 92.5% 11px, 95.0% 2px, 97.5% 5px, 100.0% 7px, 100% 100%, 0 100%);
+  --cr-dots: radial-gradient(rgba(17, 17, 17, 0.16) 1px, transparent 1.3px);
+}
+
+/* ===== 2. Use the width ================================================== */
+:root { --page-width: 152rem; }
+@media screen and (min-width: 1600px) { :root { --page-width: 160rem; } }
+
+/* ===== 1. Torn bands everywhere ========================================== */
+/* Each band paints itself via two pseudo-elements (ink edge, then fill) clipped to a torn polygon.
+   Straight rules and flat backgrounds are switched off on the elements themselves. */
+.cr-band { position: relative; isolation: isolate; z-index: 1; overflow: visible !important; background: transparent !important; border: 0 !important; margin-top: -1.4rem; padding-top: 6.2rem; padding-bottom: 6.2rem; }
+.cr-band::before, .cr-band::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: var(--tear-poly, var(--cr-poly-both)); }
+.cr-band::before { background: var(--cr-ink); top: -0.4rem; bottom: -0.4rem; }
+.cr-band::after { background-color: var(--tear-bg, var(--cr-paper)); background-image: var(--tear-tx, none); background-size: var(--tear-sz, 2.2rem 2.2rem); }
+.cr-band + .cr-band { margin-top: -1.4rem; }
+/* the band right under the header keeps a straight top; the last band feeds the footer */
+.cr-hero.cr-band { --tear-poly: var(--cr-poly-bottom); margin-top: 0; padding-top: 0; padding-bottom: 1.6rem; }
+.cr-join.cr-band { --tear-poly: var(--cr-poly-top); padding-bottom: 12rem; }
+/* fills + textures per band */
+.cr-hero.cr-band { --tear-bg: var(--cr-yellow); }
+.cr-mosaic-wrap.cr-band, .cr-section.cr-band, .cr-receipt-wrap.cr-band { --tear-bg: var(--cr-paper); --tear-tx: var(--cr-dots); }
+.cr-deal-wrap.cr-band, .cr-reviews.cr-band { --tear-bg: var(--cr-cream); --tear-tx: var(--cr-ghost); --tear-sz: 26rem 26rem; }
+.cr-numbers.cr-band, .cr-join.cr-band { --tear-bg: var(--cr-yellow); }
+/* retire the round-4 mechanics these replace */
+.cr-tear::before, .cr-tear::after, .cr-tilt::before, .cr-tilt::after { display: none; }
+.cr-tilt { margin: 0; }
+.cr-section, .cr-mosaic-wrap, .cr-receipt-wrap, .cr-deal-wrap, .cr-reviews { background-image: none; }
+.cr-deal-wrap.cr-band { padding-top: 6.4rem; padding-bottom: 0; }
+.cr-deal { margin-bottom: -5rem; }
+.shopify-section:has(.cr-deal-wrap) + .shopify-section .cr-section { padding-top: 6.2rem; }
+.cr-numbers.cr-band { padding: 5.6rem 0 5rem; }
+.cr-reviews.cr-band { padding-top: 6.2rem; padding-bottom: 5rem; }
+.cr-receipt-wrap.cr-band .page-width { padding-top: 1rem; padding-bottom: 1rem; }
+
+/* ===== Seam add-ons (applied per variant below) ========================== */
+/* + straddle: the section's eyebrow sticker sits on the seam above */
+.cr-seam-straddle .cr-section__head { position: static; }
+.cr-seam-straddle .cr-section__head .cr-eyebrow {
+  position: absolute; top: 0; left: 50%; z-index: 4; transform: translate(-50%, -50%) rotate(-3deg);
+  font-size: 1.7rem; padding: 0.8rem 1.8rem 0.5rem; margin: 0; box-shadow: 0.4rem 0.4rem 0 var(--cr-ink);
+}
+/* + tilt: the band leans */
+.cr-seam-tilt { --tear-poly: var(--cr-poly-tilt); }
+/* + overlap: the section's first row climbs up into the band above */
+.cr-seam-overlap .cr-cards, .cr-seam-overlap .cr-mosaic, .cr-seam-overlap .cr-carousel, .cr-seam-overlap .cr-numbers__grid { position: relative; z-index: 3; margin-top: -8rem; }
+.cr-seam-overlap .cr-section__head { position: relative; z-index: 3; }
+.cr-seam-overlap.cr-band { padding-top: 9rem; }
+
+/* ===== Five layouts (order + which seam gets which combo) ================ */
+main#MainContent { display: flex; flex-direction: column; }
+main#MainContent > .shopify-section { order: 50; z-index: 50; }
+[id$="__hero"] { order: 1 !important; z-index: 1 !important; }
+[id$="__receipt"] { order: 80 !important; z-index: 80 !important; }
+[id$="__join"] { order: 90 !important; z-index: 90 !important; }
+/* 1 — hero, mosaic, numbers⤴tilt, trending, deal+straddle, newin+overlap, reviews+straddle */
+html[data-cr-variant="1"] [id$="__mosaic"] { order: 10; z-index: 10; } html[data-cr-variant="1"] [id$="__numbers"] { order: 20; z-index: 20; } html[data-cr-variant="1"] [id$="__trending"] { order: 30; z-index: 30; } html[data-cr-variant="1"] [id$="__deal"] { order: 40; z-index: 40; } html[data-cr-variant="1"] [id$="__newin"] { order: 50; z-index: 50; } html[data-cr-variant="1"] [id$="__reviews"] { order: 60; z-index: 60; }
+html[data-cr-variant="1"] .cr-numbers { --tear-poly: var(--cr-poly-tilt); }
+html[data-cr-variant="1"] .cr-reviews .cr-section__head .cr-eyebrow, html[data-cr-variant="1"] .cr-mosaic-wrap .cr-section__head .cr-eyebrow { position: absolute; top: 0; left: 50%; z-index: 4; transform: translate(-50%, -50%) rotate(-3deg); font-size: 1.7rem; padding: 0.8rem 1.8rem 0.5rem; margin: 0; box-shadow: 0.4rem 0.4rem 0 var(--cr-ink); }
+html[data-cr-variant="1"] .shopify-section:has(.cr-deal-wrap) + .shopify-section .cr-cards { position: relative; z-index: 3; }
+/* 2 — hero, trending+overlap, mosaic, numbers⤴tilt, deal+straddle, newin, reviews⤴tilt */
+html[data-cr-variant="2"] [id$="__trending"] { order: 10; z-index: 10; } html[data-cr-variant="2"] [id$="__mosaic"] { order: 20; z-index: 20; } html[data-cr-variant="2"] [id$="__numbers"] { order: 30; z-index: 30; } html[data-cr-variant="2"] [id$="__deal"] { order: 40; z-index: 40; } html[data-cr-variant="2"] [id$="__newin"] { order: 50; z-index: 50; } html[data-cr-variant="2"] [id$="__reviews"] { order: 60; z-index: 60; }
+html[data-cr-variant="2"] .cr-numbers, html[data-cr-variant="2"] .cr-reviews { --tear-poly: var(--cr-poly-tilt); }
+html[data-cr-variant="2"] [id$="__trending"] .cr-carousel { position: relative; z-index: 3; margin-top: -7rem; }
+html[data-cr-variant="2"] [id$="__trending"] .cr-section { padding-top: 9rem; }
+html[data-cr-variant="2"] [id$="__trending"] .cr-section__head { position: relative; z-index: 3; }
+/* 3 — hero, numbers⤴tilt, mosaic+overlap, trending+straddle, deal+straddle, newin, reviews+straddle */
+html[data-cr-variant="3"] [id$="__numbers"] { order: 10; z-index: 10; } html[data-cr-variant="3"] [id$="__mosaic"] { order: 20; z-index: 20; } html[data-cr-variant="3"] [id$="__trending"] { order: 30; z-index: 30; } html[data-cr-variant="3"] [id$="__deal"] { order: 40; z-index: 40; } html[data-cr-variant="3"] [id$="__newin"] { order: 50; z-index: 50; } html[data-cr-variant="3"] [id$="__reviews"] { order: 60; z-index: 60; }
+html[data-cr-variant="3"] .cr-numbers { --tear-poly: var(--cr-poly-tilt); }
+html[data-cr-variant="3"] .cr-mosaic { position: relative; z-index: 3; margin-top: -6rem; }
+html[data-cr-variant="3"] .cr-mosaic-wrap { padding-top: 8rem; }
+html[data-cr-variant="3"] .cr-mosaic-wrap .cr-section__head { position: relative; z-index: 3; }
+html[data-cr-variant="3"] [id$="__trending"] .cr-section__head .cr-eyebrow, html[data-cr-variant="3"] .cr-reviews .cr-section__head .cr-eyebrow { position: absolute; top: 0; left: 50%; z-index: 4; transform: translate(-50%, -50%) rotate(-3deg); font-size: 1.7rem; padding: 0.8rem 1.8rem 0.5rem; margin: 0; box-shadow: 0.4rem 0.4rem 0 var(--cr-ink); }
+/* 4 — hero, mosaic+overlap, trending, deal+straddle, numbers⤴tilt, newin, reviews+straddle */
+html[data-cr-variant="4"] [id$="__mosaic"] { order: 10; z-index: 10; } html[data-cr-variant="4"] [id$="__trending"] { order: 20; z-index: 20; } html[data-cr-variant="4"] [id$="__deal"] { order: 30; z-index: 30; } html[data-cr-variant="4"] [id$="__numbers"] { order: 40; z-index: 40; } html[data-cr-variant="4"] [id$="__newin"] { order: 50; z-index: 50; } html[data-cr-variant="4"] [id$="__reviews"] { order: 60; z-index: 60; }
+html[data-cr-variant="4"] .cr-numbers { --tear-poly: var(--cr-poly-tilt); }
+html[data-cr-variant="4"] .cr-mosaic { position: relative; z-index: 3; margin-top: -6rem; }
+html[data-cr-variant="4"] .cr-mosaic-wrap { padding-top: 8rem; }
+html[data-cr-variant="4"] .cr-mosaic-wrap .cr-section__head { position: relative; z-index: 3; }
+html[data-cr-variant="4"] .cr-deal { margin-bottom: -2rem; }
+html[data-cr-variant="4"] .cr-reviews .cr-section__head .cr-eyebrow { position: absolute; top: 0; left: 50%; z-index: 4; transform: translate(-50%, -50%) rotate(-3deg); font-size: 1.7rem; padding: 0.8rem 1.8rem 0.5rem; margin: 0; box-shadow: 0.4rem 0.4rem 0 var(--cr-ink); }
+/* 5 — hero, trending+straddle, deal+straddle, mosaic⤴tilt, numbers, newin+overlap, reviews */
+html[data-cr-variant="5"] [id$="__trending"] { order: 10; z-index: 10; } html[data-cr-variant="5"] [id$="__deal"] { order: 20; z-index: 20; } html[data-cr-variant="5"] [id$="__mosaic"] { order: 30; z-index: 30; } html[data-cr-variant="5"] [id$="__numbers"] { order: 40; z-index: 40; } html[data-cr-variant="5"] [id$="__newin"] { order: 50; z-index: 50; } html[data-cr-variant="5"] [id$="__reviews"] { order: 60; z-index: 60; }
+html[data-cr-variant="5"] .cr-mosaic-wrap { --tear-poly: var(--cr-poly-tilt); }
+html[data-cr-variant="5"] .cr-deal { margin-bottom: -2rem; }
+html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { position: absolute; top: 0; left: 50%; z-index: 4; transform: translate(-50%, -50%) rotate(-3deg); font-size: 1.7rem; padding: 0.8rem 1.8rem 0.5rem; margin: 0; box-shadow: 0.4rem 0.4rem 0 var(--cr-ink); }
+html[data-cr-variant="5"] [id$="__newin"] .cr-cards { position: relative; z-index: 3; margin-top: -6rem; }
+html[data-cr-variant="5"] [id$="__newin"] .cr-section { padding-top: 8rem; }
+html[data-cr-variant="5"] [id$="__newin"] .cr-section__head { position: relative; z-index: 3; }
+/* a straddled eyebrow needs its band to be the positioning context */
+.cr-band { position: relative; }
+.cr-section__head { position: static; }
+
+/* ===== 3. Footer: wide, not long ========================================= */
+.cr-footer { padding: 4.4rem 0 2rem; }
+@media screen and (min-width: 990px) {
+  .cr-footer__grid { grid-template-columns: 1.1fr 0.9fr 2.2fr 1.4fr; gap: 3.2rem; align-items: start; }
+  .cr-footer__depts .cr-footer__menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem 1.6rem; }
+}
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .cr-footer__grid { grid-template-columns: 1fr 1fr; }
+  .cr-footer__depts .cr-footer__menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.4rem; }
+}
+.cr-footer__bottom { margin-top: 3.2rem; padding-top: 1.6rem; }
+
+@media screen and (max-width: 749px) {
+  .cr-band { padding-top: 4.6rem; padding-bottom: 4.6rem; }
+  .cr-seam-straddle .cr-section__head .cr-eyebrow, html[data-cr-variant] .cr-section__head .cr-eyebrow { font-size: 1.3rem; padding: 0.6rem 1.2rem 0.4rem; white-space: nowrap; }
+  html[data-cr-variant] .cr-mosaic, html[data-cr-variant] .cr-cards, html[data-cr-variant] .cr-carousel { margin-top: 0 !important; }
+}
