@@ -40,9 +40,6 @@
           {%- liquid
             assign col = l.object
             assign img = col.image
-            if img == blank and col.products.first.featured_media != blank
-              assign img = col.products.first.featured_media
-            endif
           -%}
           <a href="{{ l.url }}" class="cr-sticker cr-dept">
             <span class="cr-dept__media">
@@ -63,9 +60,6 @@
           {%- if col.handle == "frontpage" or col.handle == section.settings.exclude_handle -%}{%- continue -%}{%- endif -%}
           {%- liquid
             assign img = col.image
-            if img == blank and col.products.first.featured_media != blank
-              assign img = col.products.first.featured_media
-            endif
           -%}
           <a href="{{ col.url }}" class="cr-sticker cr-dept">
             <span class="cr-dept__media">
@@ -85,9 +79,6 @@
           assign img = block.settings.image
           if img == blank
             assign img = col.image
-          endif
-          if img == blank and col.products.first.featured_media != blank
-            assign img = col.products.first.featured_media
           endif
           assign label = block.settings.label
           if label == blank
