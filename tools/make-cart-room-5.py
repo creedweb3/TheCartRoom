@@ -18,6 +18,14 @@ def poly_right(inset=''):
     pts = [f'calc(100% - {d}px{inset}) {y:.1f}%' for y, d in jag()]
     return 'polygon(0 0, ' + ', '.join(pts) + ', 0 100%)'
 
+def poly_all(steps_x=44, steps_y=60):
+    """Ripped on all four edges (a sheet torn out of a pad). Fine jag: 44 steps across, 60 down."""
+    top = [f'{i / steps_x * 100:.1f}% {random.choice([2, 5, 9, 13, 7, 11, 4, 14])}px' for i in range(steps_x + 1)]
+    right = [f'calc(100% - {random.choice([2, 5, 9, 13, 7, 11, 4, 14])}px) {j / steps_y * 100:.1f}%' for j in range(steps_y + 1)]
+    bottom = [f'{k / steps_x * 100:.1f}% calc(100% - {random.choice([2, 5, 9, 13, 7, 11, 4, 14])}px)' for k in range(steps_x, -1, -1)]
+    left = [f'{random.choice([2, 5, 9, 13, 7, 11, 4, 14])}px {m / steps_y * 100:.1f}%' for m in range(steps_y, -1, -1)]
+    return 'polygon(' + ', '.join(top + right + bottom + left) + ')'
+
 def order(v, seq):
     """seq: visual order of the six movable sections; order == z-index so each band lies over the one above it"""
     return ' '.join(f'html[data-cr-variant="{v}"] [id$="__{name}"] {{ order: {i * 10}; z-index: {i * 10}; }}' for i, name in enumerate(seq, start=1))
@@ -50,8 +58,7 @@ css = f"""/* The Cart Room — round 5: no straight seams, five rotating home la
   --cr-poly-top: {poly()};
   --cr-poly-tilt: {poly(1.6)};
   --cr-poly-rect: inset(0);
-  --cr-poly-right: {poly_right()};
-  --cr-poly-right-in: {poly_right(' - 0.5rem')};
+  --cr-poly-sheet: {poly_all()};
   --cr-dots: radial-gradient(rgba(17, 17, 17, 0.16) 1px, transparent 1.3px);
   --cr-band-pad: 7.2rem;      /* inner space above and below every band's content */
   --cr-lap: 2rem;             /* how far a band reaches up under the one above (rip depth 1.4rem + ink) */
@@ -228,51 +235,67 @@ main > .shopify-section {{ position: relative; order: 50; z-index: 50; }}
   .cr-header:has(.menu-drawer-container[open]) .cr-depts {{ display: none; }}
   .cr-header .menu-drawer__menu, .cr-header .menu-drawer__menu li {{ list-style: none; }}
 
-  /* ---- Phone menu: a torn side panel with the departments stuck on it like the hero's stickers ---- */
-  /* the header must sit above every band (they carry z-index 1..90 for the layout variants) or the panel slides under them */
+  /* ---- Phone menu: a sheet torn out of a pad, dropped over the page, with the departments stuck on it ---- */
+  /* the header must sit above every band (they carry z-index 1..90 for the layout variants) or the sheet drops under them */
   .section-header.shopify-section-group-header-group {{ position: relative; z-index: 120; }} /* outranks base.css's (0,2,0) z-index: 3 */
-  .cr-header:has(.menu-drawer-container.menu-opening)::after {{ content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 100vh; background: rgba(17, 17, 17, 0.45); z-index: 2; }}
-  /* panel: 88% wide; the drawer is the ink layer, the inner container the cream sheet 0.5rem inside it, both cut with the same rip */
-  .cr-header .menu-drawer {{ width: 88%; background: var(--cr-ink); overflow: visible; clip-path: var(--cr-poly-right); }}
-  .cr-header .menu-drawer__inner-container {{ height: 100%; overflow-y: auto; overflow-x: hidden; background-color: var(--cr-cream); background-image: var(--cr-dots); background-size: 2.2rem 2.2rem; clip-path: var(--cr-poly-right-in); }}
-  .cr-header .menu-drawer__navigation {{ padding: 1.6rem 0 2rem; }}
-  .cr-header .menu-drawer__navigation::before {{ content: 'pick a room'; display: block; padding: 0 2rem 0.6rem; font-family: var(--cr-hand); font-size: 2.2rem; line-height: 1; color: var(--cr-ink); transform: rotate(-2deg); transform-origin: left; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu {{ display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 1rem; padding: 0.6rem 2.4rem 1rem 1.8rem; }}
+  /* while open: the header's own bottom edge is torn (ink line, dark page below), then a gap, then the sheet */
+  .cr-header:has(.menu-drawer-container.menu-opening) .cr-header__row {{ padding-bottom: 2.2rem; }}
+  .cr-header:has(.menu-drawer-container.menu-opening)::before {{ content: ''; position: absolute; top: calc(100% - 1.8rem); left: 0; width: 100%; height: 2.4rem; background: var(--cr-ink); clip-path: var(--cr-poly-top); z-index: 2; pointer-events: none; }}
+  .cr-header:has(.menu-drawer-container.menu-opening)::after {{ content: ''; position: absolute; top: calc(100% - 1.4rem); left: 0; width: 100%; height: 100vh; background: rgba(17, 17, 17, 0.5); clip-path: var(--cr-poly-top); z-index: 2; }}
+  /* the sheet: full width, a gap below the header's rip, ripped on all four sides. The drawer carries the ink outline
+     (four drop-shadows follow the rip exactly); the inner container is the cream sheet cut with the rip */
+  .cr-header .menu-drawer {{ width: 100%; top: calc(100% + 1.2rem); height: calc(var(--viewport-height, 100vh) - var(--header-bottom-position, 100%) + 3rem); background: transparent; overflow: visible; clip-path: none;
+    filter: drop-shadow(0.3rem 0 0 var(--cr-ink)) drop-shadow(-0.3rem 0 0 var(--cr-ink)) drop-shadow(0 0.3rem 0 var(--cr-ink)) drop-shadow(0 -0.3rem 0 var(--cr-ink));
+    transform: translateY(-115%) rotate(-3deg); transform-origin: 30% 0; transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1), visibility 0.5s; }}
+  .cr-header .menu-drawer-container.menu-opening .menu-drawer {{ transform: none; }}
+  .cr-header .menu-drawer__inner-container {{ height: 100%; overflow-y: auto; overflow-x: hidden; background-color: var(--cr-cream); background-image: var(--cr-dots); background-size: 2.2rem 2.2rem; clip-path: var(--cr-poly-sheet); }}
+  .cr-header .menu-drawer__navigation {{ padding: 2.4rem 0 3rem; }}
+  .cr-header .menu-drawer__navigation::before {{ content: 'pick a room'; display: block; padding: 0 2.4rem 0.4rem; font-family: var(--cr-hand); font-size: 2.2rem; line-height: 1; color: var(--cr-ink); transform: rotate(-2deg); transform-origin: left; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu {{ display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem 1rem; padding: 0.8rem 2.4rem 1rem 2rem; }}
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li {{ margin: 0; width: auto; }} /* the header's own `li {{ width: 100% }}` is for the sub-panels */
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li > details > summary,
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li > a {{
     display: inline-block; width: auto; padding: 0.9rem 1.3rem 0.55rem; margin: 0;
     border: 0.25rem solid var(--cr-ink); border-radius: 999px; background: var(--cr-paper); box-shadow: 0.3rem 0.3rem 0 var(--cr-ink);
     font-family: var(--cr-display); font-size: 1.4rem; letter-spacing: 0.03em; line-height: 1; color: var(--cr-ink); text-decoration: none; white-space: nowrap;
-    transform: rotate(var(--r, 0deg)) translateY(var(--y, 0));
+    transform: rotate(var(--r, 0deg)) translate(var(--x, 0), var(--y, 0));
+    /* stickers land one after another once the sheet is down */
+    opacity: 0; translate: 0 1rem;
   }}
+  .cr-header .menu-drawer-container.menu-opening .menu-drawer__navigation > .menu-drawer__menu > li > details > summary,
+  .cr-header .menu-drawer-container.menu-opening .menu-drawer__navigation > .menu-drawer__menu > li > a {{ opacity: 1; translate: 0 0; transition: opacity 0.25s ease calc(0.2s + var(--i, 0) * 28ms), translate 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.1) calc(0.2s + var(--i, 0) * 28ms); }}
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li > details > summary .svg-wrapper {{ display: none; }}
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li > details > summary:active,
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li > a:active {{ transform: rotate(var(--r, 0deg)) translate(0.2rem, 0.2rem); box-shadow: 0.1rem 0.1rem 0 var(--cr-ink); }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li > a:active {{ transform: rotate(var(--r, 0deg)) translate(calc(var(--x, 0px) + 0.2rem), calc(var(--y, 0px) + 0.2rem)); box-shadow: 0.1rem 0.1rem 0 var(--cr-ink); }}
   /* each sticker has its own tilt, nudge, size and colour — fixed per position so nothing moves under a thumb.
      Menu order: Tech · Home · Garden · Fashion · Beauty · Kids · Pets · Sport · Car · Office · Anime · Deals · Seasonal · All */
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(1) {{ --r: -6deg; --y: 0.2rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(2) {{ --r: 4deg; --y: -0.3rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(3) {{ --r: 2deg; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(4) {{ --r: -3deg; --y: 0.4rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(5) {{ --r: -2deg; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(6) {{ --r: 5deg; --y: -0.2rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(7) {{ --r: 3deg; --y: 0.3rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(8) {{ --r: -4deg; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(9) {{ --r: -1deg; --y: 0.3rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(10) {{ --r: 3deg; --y: -0.3rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(11) {{ --r: -5deg; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(12) {{ --r: 4deg; --y: 0.2rem; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(13) {{ --r: -2deg; }}
-  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(14) {{ --r: -2deg; --y: 0.6rem; flex-basis: 100%; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(1) {{ --i: 0; --r: -6deg; --y: 0.2rem; --x: 0.4rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(2) {{ --i: 1; --r: 4deg; --y: -0.5rem; --x: 1rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(3) {{ --i: 2; --r: 2deg; --y: 0.6rem; --x: -0.4rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(4) {{ --i: 3; --r: -3deg; --y: -0.4rem; --x: 1.4rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(5) {{ --i: 4; --r: -2deg; --x: 1.8rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(6) {{ --i: 5; --r: 5deg; --y: -0.6rem; --x: -0.6rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(7) {{ --i: 6; --r: 3deg; --y: 0.5rem; --x: 0.8rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(8) {{ --i: 7; --r: -4deg; --y: -0.3rem; --x: 2.2rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(9) {{ --i: 8; --r: -1deg; --y: 0.6rem; --x: -0.8rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(10) {{ --i: 9; --r: 3deg; --y: -0.5rem; --x: 0.6rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(11) {{ --i: 10; --r: -5deg; --y: 0.4rem; --x: 1.6rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(12) {{ --i: 11; --r: 4deg; --y: 0.2rem; --x: 0.2rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(13) {{ --i: 12; --r: -2deg; --y: -0.6rem; --x: 2rem; }}
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(14) {{ --i: 13; --r: -2deg; --y: 0.8rem; --x: 1rem; flex-basis: 100%; }}
   /* the busy rooms are bigger; a few are yellow; deals is red; "all departments" is ink */
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:is(:nth-child(1), :nth-child(4), :nth-child(7), :nth-child(12)) > details > summary {{ font-size: 1.9rem; padding: 1.1rem 1.6rem 0.7rem; }}
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:is(:nth-child(1), :nth-child(5), :nth-child(10)) > details > summary {{ background: var(--cr-yellow); }}
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(12) > details > summary {{ background: var(--cr-red); color: var(--cr-paper); }}
   .cr-header .menu-drawer__navigation > .menu-drawer__menu > li:nth-child(14) > a {{ background: var(--cr-ink); color: var(--cr-yellow); box-shadow: 0.3rem 0.3rem 0 var(--cr-red); }}
-  /* the slide-in sub-panel of one room stays a plain list, on the same cream sheet */
-  .cr-header .menu-drawer__submenu {{ background-color: var(--cr-cream); background-image: var(--cr-dots); background-size: 2.2rem 2.2rem; }}
+  /* the slide-in sub-panel of one room stays a plain list, on the same cream sheet (it lives inside the clipped container) */
+  .cr-header .menu-drawer__submenu {{ background-color: var(--cr-cream); background-image: var(--cr-dots); background-size: 2.2rem 2.2rem; padding-top: 1.6rem; }}
   .cr-header .menu-drawer__utility-links:empty {{ display: none; }}
+  @media (prefers-reduced-motion: reduce) {{
+    .cr-header .menu-drawer {{ transition: none; }}
+    .cr-header .menu-drawer-container.menu-opening .menu-drawer__navigation > .menu-drawer__menu > li > details > summary,
+    .cr-header .menu-drawer-container.menu-opening .menu-drawer__navigation > .menu-drawer__menu > li > a {{ transition: none; }}
+  }}
 
   /* deal of the day: image beside the words instead of a tall stack; timer and button run full width underneath */
   .cr-deal {{ grid-template-columns: 11rem minmax(0, 1fr); grid-template-areas: 'media title' 'media prices' 'media text' 'timer timer' 'cta cta'; gap: 0.6rem 1.4rem; align-items: start; padding: 1.6rem; }}
