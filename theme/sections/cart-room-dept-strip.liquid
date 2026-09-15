@@ -11,15 +11,19 @@
             {%- liquid
               assign col = link.object
               assign img = blank
+              assign icon_handle = link.handle
               if link.type == 'collection_link' and col != blank
                 assign img = col.image
+                assign icon_handle = col.handle
               endif
             -%}
             <a href="{{ link.url }}" class="cr-strip__item{% if forloop.last %} cr-strip__item--all{% endif %}"{% if i == 2 %} tabindex="-1"{% endif %}>
               {%- if forloop.last -%}
-                <span class="cr-strip__thumb" style="background: var(--cr-ink);"></span>
+                <span class="cr-strip__thumb cr-strip__thumb--all">{% render 'cart-room-mark' %}</span>
+              {%- elsif img != blank -%}
+                <span class="cr-strip__thumb">{{ img | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}</span>
               {%- else -%}
-                <span class="cr-strip__thumb">{%- if img != blank -%}{{ img | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+                <span class="cr-strip__thumb cr-strip__thumb--icon">{% render 'cart-room-dept-icon', handle: icon_handle %}</span>
               {%- endif -%}
               <span>{{ link.title | escape }}</span>
             </a>

@@ -1,0 +1,82 @@
+{% doc %}
+  Sticker-style department icon as inline SVG. Thick ink outline (currentColor),
+  yellow / paper fills via .cr-icon__y and .cr-icon__p. Falls back to the cart mark
+  for handles it does not know.
+
+  @param {string} handle - collection handle, e.g. "garden-diy"
+
+  @example
+  {% render "cart-room-dept-icon", handle: collection.handle %}
+{% enddoc %}
+{%- liquid
+  assign h = handle | default: '' | downcase
+-%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="cr-icon cr-icon--{{ h }}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+{%- case h -%}
+{%- when 'tech' -%}
+  <rect x="14" y="5" width="20" height="38" rx="4" class="cr-icon__y"/>
+  <path d="M27 13 L20 25 H26 L23 35 L31 22 H25 Z" class="cr-icon__p"/>
+{%- when 'home' -%}
+  <path d="M8 22 L24 8 L40 22 V41 H8 Z" class="cr-icon__y"/>
+  <path d="M19 41 V29 H29 V41" class="cr-icon__p"/>
+{%- when 'garden-diy' or 'garden' or 'diy' -%}
+  <path d="M24 7 V21"/>
+  <path d="M19 7 H29"/>
+  <path d="M15 21 H33 V30 A9 9 0 0 1 24 42 A9 9 0 0 1 15 30 Z" class="cr-icon__y"/>
+  <path d="M24 26 V34" stroke-width="2.6"/>
+{%- when 'fashion' -%}
+  <path d="M17 6 L24 10 L31 6 L42 12 L38 20 L33 18 V42 H15 V18 L10 20 L6 12 Z" class="cr-icon__y"/>
+{%- when 'beauty-wellbeing' or 'beauty' or 'wellbeing' -%}
+  <path d="M24 41 L9 26 A8 8 0 0 1 24 14 A8 8 0 0 1 39 26 Z" class="cr-icon__y"/>
+  <path d="M38 4 C38.5 8 39.5 9 43 9.5 C39.5 10 38.5 11 38 15 C37.5 11 36.5 10 33 9.5 C36.5 9 37.5 8 38 4 Z" class="cr-icon__p" stroke-width="2.4"/>
+{%- when 'kids-baby' or 'kids' or 'baby' -%}
+  <circle cx="11" cy="14" r="6" class="cr-icon__y"/>
+  <circle cx="37" cy="14" r="6" class="cr-icon__y"/>
+  <circle cx="24" cy="26" r="15" class="cr-icon__y"/>
+  <ellipse cx="24" cy="31" rx="5.5" ry="4" class="cr-icon__p" stroke-width="2.4"/>
+  <circle cx="18" cy="23" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="30" cy="23" r="2" fill="currentColor" stroke="none"/>
+  <circle cx="24" cy="30" r="1.8" fill="currentColor" stroke="none"/>
+{%- when 'pets' or 'pet' -%}
+  <ellipse cx="10" cy="21" rx="4.5" ry="6" class="cr-icon__y"/>
+  <ellipse cx="38" cy="21" rx="4.5" ry="6" class="cr-icon__y"/>
+  <ellipse cx="18" cy="11" rx="4.5" ry="6" class="cr-icon__y"/>
+  <ellipse cx="30" cy="11" rx="4.5" ry="6" class="cr-icon__y"/>
+  <path d="M24 22 C31 22 38 29 38 34 C38 39 33 42 28 40 L24 38 L20 40 C15 42 10 39 10 34 C10 29 17 22 24 22 Z" class="cr-icon__y"/>
+{%- when 'sport-outdoors' or 'sport' or 'sports' or 'outdoors' -%}
+  <path d="M18 24 H30" stroke-width="4"/>
+  <rect x="4" y="18" width="7" height="12" rx="2" class="cr-icon__y"/>
+  <rect x="37" y="18" width="7" height="12" rx="2" class="cr-icon__y"/>
+  <rect x="11" y="14" width="7" height="20" rx="2" class="cr-icon__y"/>
+  <rect x="30" y="14" width="7" height="20" rx="2" class="cr-icon__y"/>
+{%- when 'car-bike' or 'car' or 'bike' or 'automotive' -%}
+  <path d="M6 30 L11 19 Q12 16 15 16 H33 Q36 16 37 19 L42 30 V37 H6 Z" class="cr-icon__y"/>
+  <path d="M12 27 H36" stroke-width="2.6"/>
+  <circle cx="14" cy="37" r="4.5" class="cr-icon__p"/>
+  <circle cx="34" cy="37" r="4.5" class="cr-icon__p"/>
+{%- when 'office-stationery' or 'office' or 'stationery' -%}
+  <path d="M13 33 L32 8 L40 14 L21 39 Z" class="cr-icon__y"/>
+  <path d="M13 33 L21 39 L9 43 Z" class="cr-icon__p"/>
+  <path d="M29 12 L37 18" stroke-width="2.6"/>
+{%- when 'anime' -%}
+  <path d="M19 5 C20 15 23 18 33 19 C23 20 20 23 19 33 C18 23 15 20 5 19 C15 18 18 15 19 5 Z" class="cr-icon__y"/>
+  <path d="M36 26 C36.5 31 38 32.5 43 33 C38 33.5 36.5 35 36 40 C35.5 35 34 33.5 29 33 C34 32.5 35.5 31 36 26 Z" class="cr-icon__p" stroke-width="2.6"/>
+{%- when 'deals-gifts' or 'deals' or 'gifts' -%}
+  <rect x="8" y="19" width="32" height="23" rx="3" class="cr-icon__y"/>
+  <rect x="5" y="12" width="38" height="8" rx="2" class="cr-icon__y"/>
+  <path d="M24 12 V42"/>
+  <path d="M24 12 C18 12 13 8 16 5 C19 3 23 8 24 12 C25 8 29 3 32 5 C35 8 30 12 24 12 Z" class="cr-icon__p" stroke-width="2.6"/>
+{%- when 'seasonal' -%}
+  <rect x="7" y="10" width="34" height="32" rx="4" class="cr-icon__y"/>
+  <path d="M7 19 H41"/>
+  <path d="M15 6 V13 M33 6 V13"/>
+  <path d="M24 22 L26.5 27.5 L32.5 28 L28 32 L29.5 38 L24 35 L18.5 38 L20 32 L15.5 28 L21.5 27.5 Z" class="cr-icon__p" stroke-width="2.4"/>
+{%- else -%}
+  <g transform="translate(4 -1) scale(0.15)" stroke="none" fill="currentColor" fill-rule="evenodd">
+    <path d="M74 100 L46 60 H14" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 100 H250 Q262 100 259 112 L236 214 Q233 226 220 226 H100 Q88 226 85 214 L62 112 Q59 100 70 100 Z M112 148 L158 168 V190 L112 176 Z M208 148 L162 168 V190 L208 176 Z"/>
+    <path d="M90 262 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 M105 262 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/>
+    <path d="M186 262 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 M201 262 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0"/>
+  </g>
+{%- endcase -%}
+</svg>

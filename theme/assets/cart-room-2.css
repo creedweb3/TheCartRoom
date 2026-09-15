@@ -259,6 +259,17 @@
 .cr-subcat__n { font-family: var(--cr-body); font-size: 1.2rem; font-weight: 700; background: var(--cr-yellow); color: var(--cr-ink); border-radius: 999px; padding: 0.1rem 0.6rem 0; }
 /* department tiles with no photo yet */
 .cr-dept__media { display: flex; align-items: center; justify-content: center; }
-.cr-dept__placeholder { width: 46%; opacity: 0.25; color: var(--cr-ink); }
+.cr-dept__placeholder { width: 52%; color: var(--cr-ink); }
+.cr-dept:hover .cr-dept__placeholder { transform: rotate(-6deg) scale(1.08); }
+.cr-dept__placeholder { transition: transform 0.2s ease; }
+
+/* Department icons (snippets/cart-room-dept-icon.liquid): ink outline, yellow + paper fills */
+.cr-icon { display: block; width: 100%; height: 100%; }
+.cr-icon__y { fill: var(--cr-yellow); }
+.cr-icon__p { fill: var(--cr-paper); }
+.cr-strip__thumb--icon { display: flex; align-items: center; justify-content: center; padding: 0.4rem; box-sizing: border-box; color: var(--cr-ink); }
+.cr-strip__thumb--all { display: flex; align-items: center; justify-content: center; padding: 0.6rem; box-sizing: border-box; background: var(--cr-ink); border-color: var(--cr-yellow); color: var(--cr-yellow); }
+.cr-strip__item:hover .cr-icon { transform: rotate(-8deg) scale(1.1); }
+.cr-icon { transition: transform 0.2s ease; }
 .cr-dept__subs { display: block; margin-top: 0.3rem; font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cr-muted); font-family: var(--cr-body); }
 .cr-colhead__title .cr-count { display: inline-block; vertical-align: 0.4em; margin-left: 0.4em; font-size: 0.42em; background: var(--cr-yellow); border: var(--cr-line) solid var(--cr-ink); border-radius: 999px; padding: 0.2em 0.6em 0.1em; transform: rotate(-6deg); }
