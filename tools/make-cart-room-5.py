@@ -84,20 +84,42 @@ css = f"""/* The Cart Room — round 5: no straight seams, five rotating home la
 .cr-numbers.cr-band {{ --tear-bg: var(--cr-red); }}
 .cr-numbers__stat:nth-child(even) {{ box-shadow: 0.4rem 0.4rem 0 var(--cr-yellow); }} /* a red shadow would vanish into the band */
 
-/* ===== Numbers band treatments (demo switch: ?numbers=ink|receipt|tags) ===== */
+/* ===== Numbers band treatments (demo switch: ?numbers=ink|receipt|tags|redtill|stamped|inkstrip|inkcards) ===== */
 /* 1 — Ink: black band, the same tilted white cards, yellow/red shadows */
 html[data-cr-numbers="ink"] .cr-numbers.cr-band {{ --tear-bg: var(--cr-ink); --tear-tx: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.3px); }}
 html[data-cr-numbers="ink"] .cr-numbers__stat {{ box-shadow: 0.5rem 0.5rem 0 var(--cr-yellow); }}
 html[data-cr-numbers="ink"] .cr-numbers__stat:nth-child(even) {{ box-shadow: 0.5rem 0.5rem 0 var(--cr-red); }}
-/* 2 — Till receipt: one strip on cream, the stats are tear-off stubs with punched perforations between them */
-html[data-cr-numbers="receipt"] .cr-numbers.cr-band, html[data-cr-numbers="tags"] .cr-numbers.cr-band {{ --tear-bg: var(--cr-cream); }}
-html[data-cr-numbers="receipt"] .cr-numbers__grid {{ gap: 0; background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); box-shadow: 0.6rem 0.6rem 0 var(--cr-ink); transform: rotate(-0.6deg); padding: 0; }}
-html[data-cr-numbers="receipt"] .cr-numbers__stat {{ border: 0; border-radius: 0; box-shadow: none; transform: none; padding: 2.4rem 1.2rem 2rem; }}
-html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat {{ border-left: var(--cr-line) dashed var(--cr-ink); }}
-html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::after {{ content: ''; position: absolute; left: -1.3rem; width: 2.2rem; height: 2.2rem; box-sizing: border-box; border-radius: 50%; background: var(--cr-cream); border: var(--cr-line) solid var(--cr-ink); }}
-html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::before {{ top: -1.3rem; }}
-html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::after {{ bottom: -1.3rem; }}
-html[data-cr-numbers="receipt"] .cr-numbers__s {{ font-family: var(--cr-body); font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; }}
+/* 2 — Till receipt: one strip on cream, the stats are tear-off stubs with punched perforations between them.
+   The same strip carries the hybrids: redtill (strip on the red band), stamped (cream, one red stub + a rubber stamp),
+   inkstrip (the strip itself is ink, on cream) */
+html[data-cr-numbers="receipt"] .cr-numbers.cr-band, html[data-cr-numbers="tags"] .cr-numbers.cr-band, html[data-cr-numbers="stamped"] .cr-numbers.cr-band, html[data-cr-numbers="inkstrip"] .cr-numbers.cr-band, html[data-cr-numbers="inkcards"] .cr-numbers.cr-band {{ --tear-bg: var(--cr-cream); --cr-perf: var(--cr-cream); }}
+html[data-cr-numbers="redtill"] .cr-numbers.cr-band {{ --cr-perf: var(--cr-red); }}
+html[data-cr-numbers="receipt"] .cr-numbers__grid, html[data-cr-numbers="redtill"] .cr-numbers__grid, html[data-cr-numbers="stamped"] .cr-numbers__grid, html[data-cr-numbers="inkstrip"] .cr-numbers__grid {{ position: relative; gap: 0; background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); box-shadow: 0.6rem 0.6rem 0 var(--cr-ink); transform: rotate(-0.6deg); padding: 0; }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat, html[data-cr-numbers="redtill"] .cr-numbers__stat, html[data-cr-numbers="stamped"] .cr-numbers__stat, html[data-cr-numbers="inkstrip"] .cr-numbers__stat {{ border: 0; border-radius: 0; box-shadow: none; transform: none; padding: 2.4rem 1.2rem 2rem; background: transparent; }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat, html[data-cr-numbers="redtill"] .cr-numbers__stat + .cr-numbers__stat, html[data-cr-numbers="stamped"] .cr-numbers__stat + .cr-numbers__stat, html[data-cr-numbers="inkstrip"] .cr-numbers__stat + .cr-numbers__stat {{ border-left: var(--cr-line) dashed var(--cr-ink); }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="redtill"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="stamped"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="inkstrip"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::after, html[data-cr-numbers="redtill"] .cr-numbers__stat + .cr-numbers__stat::after, html[data-cr-numbers="stamped"] .cr-numbers__stat + .cr-numbers__stat::after, html[data-cr-numbers="inkstrip"] .cr-numbers__stat + .cr-numbers__stat::after {{ content: ''; position: absolute; left: -1.3rem; width: 2.2rem; height: 2.2rem; box-sizing: border-box; border-radius: 50%; background: var(--cr-perf); border: var(--cr-line) solid var(--cr-ink); z-index: 1; }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="redtill"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="stamped"] .cr-numbers__stat + .cr-numbers__stat::before, html[data-cr-numbers="inkstrip"] .cr-numbers__stat + .cr-numbers__stat::before {{ top: -1.3rem; }}
+html[data-cr-numbers="receipt"] .cr-numbers__stat + .cr-numbers__stat::after, html[data-cr-numbers="redtill"] .cr-numbers__stat + .cr-numbers__stat::after, html[data-cr-numbers="stamped"] .cr-numbers__stat + .cr-numbers__stat::after, html[data-cr-numbers="inkstrip"] .cr-numbers__stat + .cr-numbers__stat::after {{ bottom: -1.3rem; }}
+html[data-cr-numbers="receipt"] .cr-numbers__s, html[data-cr-numbers="redtill"] .cr-numbers__s, html[data-cr-numbers="stamped"] .cr-numbers__s, html[data-cr-numbers="inkstrip"] .cr-numbers__s {{ font-family: var(--cr-body); font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; }}
+/* stamped: the "100%" stub is filled red, and a rubber stamp is slapped across the strip's corner */
+html[data-cr-numbers="stamped"] .cr-numbers__stat:nth-child(2) {{ background: var(--cr-red); }}
+html[data-cr-numbers="stamped"] .cr-numbers__stat:nth-child(2) .cr-numbers__n, html[data-cr-numbers="stamped"] .cr-numbers__stat:nth-child(2) .cr-numbers__l {{ color: var(--cr-paper); }}
+html[data-cr-numbers="stamped"] .cr-numbers__stat:nth-child(2) .cr-numbers__s {{ color: rgba(255, 255, 255, 0.8); }}
+html[data-cr-numbers="stamped"] .cr-numbers__grid {{ overflow: visible; }}
+html[data-cr-numbers="stamped"] .cr-numbers__grid::after {{ content: 'no quibbles'; position: absolute; right: -3.2rem; top: -3.6rem; z-index: 2; font-family: var(--cr-display); font-size: 2.6rem; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cr-red); border: 0.4rem solid var(--cr-red); border-radius: 0.6rem; padding: 0.9rem 1.4rem 0.5rem; transform: rotate(-11deg); opacity: 0.92; mix-blend-mode: multiply; pointer-events: none; }}
+/* inkstrip: the object is ink, the band stays cream — ink in a dose, not a wall */
+html[data-cr-numbers="inkstrip"] .cr-numbers__grid {{ background: var(--cr-ink); box-shadow: 0.6rem 0.6rem 0 var(--cr-red); }}
+html[data-cr-numbers="inkstrip"] .cr-numbers__stat + .cr-numbers__stat {{ border-left-color: rgba(255, 255, 255, 0.55); }}
+html[data-cr-numbers="inkstrip"] .cr-numbers__n {{ color: var(--cr-yellow); }}
+html[data-cr-numbers="inkstrip"] .cr-numbers__l {{ color: var(--cr-paper); }}
+html[data-cr-numbers="inkstrip"] .cr-numbers__s {{ color: rgba(255, 255, 255, 0.7); }}
+/* inkcards: option 1 turned inside out — cream band, ink cards, yellow numerals */
+html[data-cr-numbers="inkcards"] .cr-numbers.cr-band {{ --tear-tx: var(--cr-dots); }}
+html[data-cr-numbers="inkcards"] .cr-numbers__stat {{ background: var(--cr-ink); box-shadow: 0.5rem 0.5rem 0 var(--cr-red); }}
+html[data-cr-numbers="inkcards"] .cr-numbers__stat:nth-child(even) {{ box-shadow: 0.5rem 0.5rem 0 var(--cr-yellow); }}
+html[data-cr-numbers="inkcards"] .cr-numbers__n {{ color: var(--cr-yellow); }}
+html[data-cr-numbers="inkcards"] .cr-numbers__l {{ color: var(--cr-paper); }}
+html[data-cr-numbers="inkcards"] .cr-numbers__s {{ color: rgba(255, 255, 255, 0.7); }}
 /* 4 — Swing tags: white tags hung on strings over cream; hole punched through to the band */
 html[data-cr-numbers="tags"] .cr-numbers__grid {{ align-items: start; padding-top: 3rem; }}
 html[data-cr-numbers="tags"] .cr-numbers__stat {{ padding: 3.4rem 1.4rem 2rem; border-radius: 1.4rem 1.4rem 1rem 1rem; box-shadow: 0.5rem 0.5rem 0 var(--cr-ink); transform-origin: 50% -2rem; }}
@@ -109,8 +131,9 @@ html[data-cr-numbers="tags"] .cr-numbers__stat:nth-child(3) {{ transform: rotate
 html[data-cr-numbers="tags"] .cr-numbers__stat:nth-child(4) {{ transform: rotate(4deg); }}
 @media screen and (max-width: 749px) {{
   /* two-up on phones: the third stub starts a new row, so its perforation runs along the top instead */
-  html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3) {{ border-left: 0; border-top: var(--cr-line) dashed var(--cr-ink); }}
-  html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3)::before, html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3)::after {{ display: none; }}
+  html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3), html[data-cr-numbers="redtill"] .cr-numbers__stat:nth-child(3), html[data-cr-numbers="stamped"] .cr-numbers__stat:nth-child(3), html[data-cr-numbers="inkstrip"] .cr-numbers__stat:nth-child(3) {{ border-left: 0; border-top: var(--cr-line) dashed var(--cr-ink); }}
+  html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3)::before, html[data-cr-numbers="receipt"] .cr-numbers__stat:nth-child(3)::after, html[data-cr-numbers="redtill"] .cr-numbers__stat:nth-child(3)::before, html[data-cr-numbers="redtill"] .cr-numbers__stat:nth-child(3)::after, html[data-cr-numbers="stamped"] .cr-numbers__stat:nth-child(3)::before, html[data-cr-numbers="stamped"] .cr-numbers__stat:nth-child(3)::after, html[data-cr-numbers="inkstrip"] .cr-numbers__stat:nth-child(3)::before, html[data-cr-numbers="inkstrip"] .cr-numbers__stat:nth-child(3)::after {{ display: none; }}
+  html[data-cr-numbers="stamped"] .cr-numbers__grid::after {{ font-size: 1.8rem; right: -0.6rem; top: -2rem; }}
   html[data-cr-numbers="tags"] .cr-numbers__grid {{ row-gap: 3.6rem; }}
 }}
 

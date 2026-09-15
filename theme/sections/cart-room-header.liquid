@@ -28,10 +28,10 @@
     if (!v || v < 1 || v > 5) v = 1 + Math.floor(Math.random() * 5);
     try { sessionStorage.setItem('cr_variant', v); } catch (e) {}
     document.documentElement.setAttribute('data-cr-variant', v);
-    // Numbers band treatment under review: ?numbers=ink|receipt|tags (nothing set = the default)
+    // Numbers band treatment under review: ?numbers=ink|receipt|tags|redtill|stamped|inkstrip|inkcards (nothing set = the default)
     try {
       var n = new URLSearchParams(location.search).get('numbers');
-      if (n && /^(ink|receipt|tags)$/.test(n)) document.documentElement.setAttribute('data-cr-numbers', n);
+      if (n && /^(ink|receipt|tags|redtill|stamped|inkstrip|inkcards)$/.test(n)) document.documentElement.setAttribute('data-cr-numbers', n);
     } catch (e) {}
   })();
 </script>
