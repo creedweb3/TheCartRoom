@@ -10,19 +10,29 @@
     var mascot = document.querySelector('.cr-hero__mascot');
     if (!mascot) return;
     var look = mascot.querySelector('.cr-hero__look');
+    var browL = mascot.querySelector('.cr-hero__brow--l'), browR = mascot.querySelector('.cr-hero__brow--r');
     if (look && canHover && !reduceMotion) {
-      var raf = null, target = { x: 0, y: 0 };
-      window.addEventListener('mousemove', function (e) {
+      var raf = null, mx = 0, my = 0;
+      function paint() {
+        raf = null;
         var r = mascot.getBoundingClientRect();
         var cx = r.left + r.width / 2, cy = r.top + r.height * 0.45;
-        var dx = (e.clientX - cx) / (window.innerWidth / 2);
-        var dy = (e.clientY - cy) / (window.innerHeight / 2);
-        target.x = Math.max(-1, Math.min(1, dx)) * 9;
-        target.y = Math.max(-1, Math.min(1, dy)) * 6;
-        if (!raf) raf = requestAnimationFrame(function () {
-          look.setAttribute('transform', 'translate(' + target.x.toFixed(1) + ' ' + target.y.toFixed(1) + ')');
-          raf = null;
-        });
+        // normalise against a short radius so small moves near the cart read as a sharp glance
+        var dx = Math.max(-1, Math.min(1, (mx - cx) / 320));
+        var dy = Math.max(-1, Math.min(1, (my - cy) / 260));
+        look.setAttribute('transform', 'translate(' + (dx * 20).toFixed(1) + ' ' + (dy * 13).toFixed(1) + ')');
+        if (browL && browR) {
+          // cursor above: brows lift (surprised); below: brows drop (frown); to the side: one brow cocked
+          var lift = -dy * 12;
+          var tiltL = (-dy * 10) + (dx * 6), tiltR = (dy * 10) + (dx * 6);
+          var yL = lift + dx * 5, yR = lift - dx * 5;
+          browL.setAttribute('transform', 'translate(' + (dx * 6).toFixed(1) + ' ' + yL.toFixed(1) + ') rotate(' + tiltL.toFixed(1) + ' 132 134)');
+          browR.setAttribute('transform', 'translate(' + (dx * 6).toFixed(1) + ' ' + yR.toFixed(1) + ') rotate(' + tiltR.toFixed(1) + ' 188 134)');
+        }
+      }
+      window.addEventListener('mousemove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(paint);
       }, { passive: true });
     }
     mascot.addEventListener('click', function () {

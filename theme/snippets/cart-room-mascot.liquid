@@ -1,7 +1,8 @@
 {% doc %}
-  Animated hero mascot: the same cart as the logo, but the eye slits are separate shapes
-  so they can move. Basket fills with currentColor; slits fill with --cr-bg (the ground colour).
-  cart-room.js translates .cr-hero__look; CSS blinks .cr-hero__pupils and squints .cr-hero__squint.
+  Animated hero mascot: the same cart as the logo, but the eye slits and eyebrows are
+  separate shapes so they can move. Basket fills with currentColor; slits and brows fill
+  with --cr-bg (the ground colour). cart-room.js drives .cr-hero__look and .cr-hero__brow;
+  CSS blinks .cr-hero__pupils and squints/furrows on hover.
 
   @example
   {% render 'cart-room-mascot' %}
@@ -13,6 +14,8 @@
     <circle cx="112" cy="262" r="22"/><circle cx="112" cy="262" r="7" fill="var(--cr-bg, #ffce1b)"/>
     <circle cx="208" cy="262" r="22"/><circle cx="208" cy="262" r="7" fill="var(--cr-bg, #ffce1b)"/>
   </g>
+  <g class="cr-hero__brow cr-hero__brow--l"><path class="cr-hero__browline" d="M108 130 L156 138" fill="none" stroke="var(--cr-bg, #ffce1b)" stroke-width="10" stroke-linecap="round"/></g>
+  <g class="cr-hero__brow cr-hero__brow--r"><path class="cr-hero__browline" d="M212 130 L164 138" fill="none" stroke="var(--cr-bg, #ffce1b)" stroke-width="10" stroke-linecap="round"/></g>
   <g class="cr-hero__look">
     <g class="cr-hero__squint">
       <g class="cr-hero__pupils" fill="var(--cr-bg, #ffce1b)">

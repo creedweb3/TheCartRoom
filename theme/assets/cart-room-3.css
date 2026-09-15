@@ -77,7 +77,17 @@ img { max-width: 100%; }
 .cr-hero__pupils { transform-box: fill-box; transform-origin: center; animation: cr-blink-eyes 5.2s ease-in-out infinite; }
 .cr-hero__squint { transform-box: fill-box; transform-origin: center; transition: transform 0.25s cubic-bezier(.2,.8,.2,1); }
 .cr-hero__mascot:hover .cr-hero__squint { transform: scaleY(0.55) rotate(-3deg); }
-.cr-hero__look { transition: transform 0.12s ease-out; }
+.cr-hero__look { transition: transform 0.05s linear; }
+.cr-hero__brow { transition: transform 0.08s linear; }
+.cr-hero__browline { transform-box: fill-box; transform-origin: center; transition: transform 0.25s cubic-bezier(.2,.8,.2,1); }
+.cr-hero__mascot:hover .cr-hero__brow--l .cr-hero__browline { transform: translate(6px, 9px) rotate(14deg); }
+.cr-hero__mascot:hover .cr-hero__brow--r .cr-hero__browline { transform: translate(-6px, 9px) rotate(-14deg); }
+@media (hover: none) {
+  .cr-hero__brow--l .cr-hero__browline { animation: cr-brow-l 7s ease-in-out infinite; }
+  .cr-hero__brow--r .cr-hero__browline { animation: cr-brow-r 7s ease-in-out infinite; }
+}
+@keyframes cr-brow-l { 0%, 100% { transform: none; } 20% { transform: translateY(-8px) rotate(-6deg); } 45% { transform: translateY(2px) rotate(4deg); } 70% { transform: translateY(-4px) rotate(-10deg); } }
+@keyframes cr-brow-r { 0%, 100% { transform: none; } 20% { transform: translateY(-8px) rotate(6deg); } 45% { transform: translateY(-6px) rotate(-8deg); } 70% { transform: translateY(2px) rotate(4deg); } }
 @keyframes cr-blink-eyes { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
 @media (hover: none) {
   /* no cursor to follow: let the eyes wander on their own */
@@ -85,9 +95,9 @@ img { max-width: 100%; }
 }
 @keyframes cr-look {
   0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(10px, -3px); }
-  45% { transform: translate(-9px, 2px); }
-  70% { transform: translate(5px, 5px); }
+  20% { transform: translate(16px, -6px); }
+  45% { transform: translate(-15px, 4px); }
+  70% { transform: translate(8px, 9px); }
 }
 @media screen and (max-width: 749px) {
   .cr-hero__grid { gap: 2rem; padding-top: 3.2rem; padding-bottom: 4rem; }
@@ -219,7 +229,7 @@ img { max-width: 100%; }
   .cr-join__roller, .cr-join__roller .cr-svg, .cr-join__dust { animation: none; }
   .cr-join__roller { left: auto; right: 3rem; }
   .cr-join__dust { display: none; }
-  .cr-hero__pupils, .cr-hero__look, .cr-hero__mascot.is-wiggling, .cr-header__basket.is-bumping, .cr-timer__num.is-tick { animation: none; }
+  .cr-hero__pupils, .cr-hero__look, .cr-hero__browline, .cr-hero__mascot.is-wiggling, .cr-header__basket.is-bumping, .cr-timer__num.is-tick { animation: none; }
   .cr-stamp, .cr-stamp:not(.is-in) { transform: none; transition: none; }
 }
 
