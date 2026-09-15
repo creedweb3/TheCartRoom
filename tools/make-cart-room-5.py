@@ -75,7 +75,8 @@ css = f"""/* The Cart Room — round 5: no straight seams, five rotating home la
 .cr-band::after {{ top: 0; background-color: var(--tear-bg, var(--cr-paper)); background-image: var(--tear-tx, none); background-size: var(--tear-sz, 2.2rem 2.2rem); }}
 .cr-hero.cr-band {{ --tear-poly: var(--cr-poly-rect); --tear-bg: var(--cr-yellow); margin-top: 0; padding-top: 0; padding-bottom: calc(2.4rem + var(--cr-lap-below, 2rem)); }}
 .cr-hero.cr-band::before {{ display: none; }}
-.cr-join.cr-band {{ padding-bottom: 12rem; }}
+/* the cart mascot rolls along the bottom 12rem (11rem tall + bob); the receipt must never dip into that lane */
+.cr-join.cr-band {{ padding-bottom: 15.5rem; }}
 .cr-mosaic-wrap.cr-band, .cr-section.cr-band, .cr-receipt-wrap.cr-band {{ --tear-bg: var(--cr-paper); --tear-tx: var(--cr-dots); }}
 .cr-deal-wrap.cr-band, .cr-reviews.cr-band {{ --tear-bg: var(--cr-cream); --tear-tx: var(--cr-ghost); --tear-sz: 26rem 26rem; }}
 .cr-numbers.cr-band, .cr-join.cr-band {{ --tear-bg: var(--cr-yellow); }}
@@ -155,7 +156,7 @@ main > .shopify-section {{ position: relative; order: 50; z-index: 50; }}
 @media screen and (max-width: 989px) {{
   :root {{ --cr-band-pad: 5.6rem; }}
   .cr-hero.cr-band {{ padding-bottom: 1.6rem; }}
-  .cr-join.cr-band {{ padding-bottom: 12rem; }}
+  .cr-join.cr-band {{ padding-bottom: 13.5rem; }}
 }}
 /* tablet header: one row must actually fit — the search pill shrinks instead of pushing the basket off-screen */
 @media screen and (min-width: 750px) and (max-width: 989px) {{
@@ -168,7 +169,7 @@ main > .shopify-section {{ position: relative; order: 50; z-index: 50; }}
 @media screen and (max-width: 749px) {{
   :root {{ --cr-band-pad: 4.8rem; }}
   .cr-hero.cr-band {{ padding-bottom: 1.2rem; }}
-  .cr-join.cr-band {{ padding-bottom: 10rem; }}
+  .cr-join.cr-band {{ padding-bottom: 12.5rem; }}
   /* a tilt reads as a slope on a narrow screen: every rip is level on phones */
   html[data-cr-variant] .cr-band:not(.cr-hero) {{ --tear-poly: var(--cr-poly-top); --cr-lap: 2rem; --cr-straddle-top: 0.8rem; --cr-pt: var(--cr-band-pad); }}
   html[data-cr-variant] .cr-band {{ --cr-lap-below: 2rem; }}
