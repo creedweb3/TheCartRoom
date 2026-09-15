@@ -42,7 +42,7 @@ body { font-family: var(--cr-body); letter-spacing: 0; }
   line-height: 0.95;
   margin: 0;
 }
-.cr-section { padding: 4.8rem 0; }
+.cr-section { padding: 4.8rem 0; border-bottom: var(--cr-line) solid var(--cr-ink); }
 @media screen and (min-width: 990px) { .cr-section { padding: 6.4rem 0; } }
 .cr-section__head {
   display: flex;
@@ -464,7 +464,7 @@ body { font-family: var(--cr-body); letter-spacing: 0; }
 .cr-card--placeholder .cr-card__media { background: repeating-linear-gradient(45deg, var(--cr-cream) 0 1rem, #fff 1rem 2rem); }
 
 /* Receipt strip ======================================================= */
-.cr-receipt-wrap { background: var(--cr-yellow); border-top: var(--cr-line) solid var(--cr-ink); border-bottom: var(--cr-line) solid var(--cr-ink); }
+.cr-receipt-wrap { background: var(--cr-paper); }
 .cr-receipt {
   position: relative;
   max-width: 62rem;

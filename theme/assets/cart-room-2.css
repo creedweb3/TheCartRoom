@@ -57,7 +57,7 @@
 }
 
 /* Department strip (marquee of stickers) */
-.cr-strip { border-bottom: var(--cr-line) solid var(--cr-ink); background: var(--cr-paper); overflow: hidden; padding: 1.6rem 0; }
+.cr-strip { border-bottom: var(--cr-line) solid var(--cr-ink); background: var(--cr-cream); overflow: hidden; padding: 1.6rem 0; }
 .cr-strip__track { display: flex; width: max-content; animation: cr-marquee 60s linear infinite; }
 .cr-strip:hover .cr-strip__track { animation-play-state: paused; }
 .cr-strip__group { display: flex; gap: 1.2rem; padding-right: 1.2rem; flex: none; }
@@ -137,7 +137,9 @@
 .cr-card--soon .cr-card__price { background: var(--cr-paper); color: var(--cr-muted); }
 
 /* Deal of the day */
-.cr-deal-wrap { background: var(--cr-ink); border-top: var(--cr-line) solid var(--cr-ink); border-bottom: var(--cr-line) solid var(--cr-ink); }
+/* Band rhythm down the home page: ink only at ticker and footer; yellow bookends (hero, join);
+   paper and cream alternate between, one ink rule between every band (border-bottom on each). */
+.cr-deal-wrap { background: var(--cr-cream); }
 .cr-deal {
   display: grid; grid-template-columns: 1fr; gap: 2.4rem; align-items: center;
   background: var(--cr-yellow);
