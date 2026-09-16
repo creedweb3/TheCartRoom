@@ -143,8 +143,12 @@
         });
       }
 
-      var wasOpening = false;
-      new MutationObserver(function () {
+      var wasOpening = false, drawer = details.querySelector('.menu-drawer');
+      new MutationObserver(function (muts) {
+        // Origin sets `open` and adds `menu-opening` inside the same frame, so the drawer's first style is already the
+        // open one and nothing transitions. Flushing style once here, while `open` is set but the class isn't, gives
+        // the slam (and the stickers' stamp-in) a starting value.
+        if (muts.some(function (m) { return m.attributeName === 'open'; }) && details.open && drawer && !details.classList.contains('menu-opening')) { void drawer.getBoundingClientRect(); void getComputedStyle(drawer).opacity; }
         var opening = details.classList.contains('menu-opening');
         if (opening === wasOpening) return;
         wasOpening = opening;
@@ -158,7 +162,7 @@
           html.classList.add('cr-menu-closing');
           closingTimer = setTimeout(function () { closingTimer = null; html.classList.remove('cr-menu-closing'); strip.style.removeProperty('--cr-sl'); strip.scrollLeft = savedScroll; }, T);
         } else { strip.style.removeProperty('--cr-sl'); strip.scrollLeft = savedScroll; }
-      }).observe(details, { attributes: true, attributeFilter: ['class'] });
+      }).observe(details, { attributes: true, attributeFilter: ['class', 'open'] });
     });
   })();
 </script>

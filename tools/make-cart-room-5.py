@@ -232,8 +232,6 @@ main > .shopify-section {{ position: relative; order: 50; z-index: 50; }}
   /* ---- Phone fixes ---- */
   /* header: the base ≤989 rule hides every span in a util, which took the cart mark with it and left an empty pill */
   .cr-header .cr-header__basket .cr-mark {{ display: block; }}
-  /* the drawer lists every department, so the pill strip is redundant while it is open */
-  .cr-header:has(.menu-drawer-container[open]) .cr-depts {{ display: none; }}
   .cr-header .menu-drawer__menu, .cr-header .menu-drawer__menu li {{ list-style: none; }}
 
   /* ---- Phone menu: cart clears the shelf, the torn sheet slams on, stickers stamp in; closing is the rewind ----
