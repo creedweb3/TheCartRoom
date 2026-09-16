@@ -268,6 +268,11 @@
        page opened in the background still gets its opening when the reader arrives. */
     var h1 = document.querySelector('.cr-colhead__title .cr-flip--scene');
     if (h1) {
+      /* size the box to the visible word; both children are absolute so they never reserve width */
+      var sizeH1 = function () { var el = h1.classList.contains('is-b') ? h1.querySelector('.cr-flip__b') : h1.querySelector('.cr-flip__a'); h1.style.setProperty('--cr-w', el.getBoundingClientRect().width + 'px'); };
+      sizeH1(); window.addEventListener('resize', sizeH1);
+      new MutationObserver(sizeH1).observe(h1, { attributes: true, attributeFilter: ['class'] });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeH1);
       var playIntro = function () {
         h1.classList.add('cr-curtain-set');
         setTimeout(function () {

@@ -5,7 +5,7 @@
    and runs one switch — shake & pop (CSS, below), typewriter or scramble (JS text edits). The box is
    as wide as the longer word, so nothing reflows when the short one is showing. */
 .cr-flip { display: inline-grid; grid-template-areas: "w"; vertical-align: baseline; position: relative; }
-.cr-flip > .cr-flip__a, .cr-flip > .cr-flip__b { grid-area: w; justify-self: center; white-space: nowrap; }
+.cr-flip > .cr-flip__a, .cr-flip > .cr-flip__b { grid-area: w; justify-self: center; align-self: center; white-space: nowrap; }
 .cr-flip > .cr-flip__b { opacity: 0; }
 .cr-flip.is-b > .cr-flip__a { opacity: 0; }
 .cr-flip.is-b > .cr-flip__b { opacity: 1; }
@@ -15,11 +15,13 @@
 .cr-depts__link .cr-flip { max-width: none; }
 
 /* ---- stickers -------------------------------------------------------------- */
-.cr-sk { color: var(--cr-ink); display: inline-block; line-height: 1.15; }
+/* the display face sits high in its line box (the theme pads its pills 0.45rem top / 0.3rem bottom for the
+   same reason), so the stickers take more padding above the word than below to centre the ink */
+.cr-sk { color: var(--cr-ink); display: inline-block; line-height: 1; }
 /* torn paper: the theme's own edge, on a scrap of sticker yellow */
-.cr-sk--torn { background: var(--cr-yellow); padding: 0.1em 0.5em; transform: rotate(-2deg); clip-path: polygon(0 8%, 6% 0, 14% 10%, 24% 0, 33% 9%, 45% 0, 56% 8%, 66% 0, 77% 10%, 88% 0, 100% 7%, 97% 30%, 100% 50%, 96% 72%, 100% 92%, 90% 100%, 80% 91%, 70% 100%, 58% 90%, 47% 100%, 36% 91%, 25% 100%, 14% 90%, 4% 100%, 0 80%, 3% 55%, 0 32%); }
+.cr-sk--torn { background: var(--cr-yellow); padding: 0.32em 0.55em 0.14em; transform: rotate(-2deg); clip-path: polygon(0 8%, 6% 0, 14% 10%, 24% 0, 33% 9%, 45% 0, 56% 8%, 66% 0, 77% 10%, 88% 0, 100% 7%, 97% 30%, 100% 50%, 96% 72%, 100% 92%, 90% 100%, 80% 91%, 70% 100%, 58% 90%, 47% 100%, 36% 91%, 25% 100%, 14% 90%, 4% 100%, 0 80%, 3% 55%, 0 32%); }
 /* price tag: pointed end and a punched hole — only Deals & Gifts and Seasonal wear it */
-.cr-sk--tag { background: var(--cr-yellow); padding: 0.1em 0.5em 0.1em 0.9em; transform: rotate(-4deg); clip-path: polygon(0.5em 0, 100% 0, 100% 100%, 0.5em 100%, 0 50%); position: relative; }
+.cr-sk--tag { background: var(--cr-yellow); padding: 0.32em 0.55em 0.14em 0.95em; transform: rotate(-4deg); clip-path: polygon(0.5em 0, 100% 0, 100% 100%, 0.5em 100%, 0 50%); position: relative; }
 .cr-sk--tag::before { content: ""; position: absolute; left: 0.42em; top: 50%; width: 0.26em; height: 0.26em; margin-top: -0.13em; border-radius: 50%; background: var(--cr-ink); }
 .cr-depts__link.is-current .cr-sk { background: var(--cr-paper); }
 
@@ -38,12 +40,19 @@
 .cr-flip .cr-caret { opacity: 0.7; font-weight: 400; }
 
 /* ---- collection title scenes ---------------------------------------------- */
+/* The H1 flip sizes itself to the word on show (cart-room.js sets --cr-w from the measured child) so the
+   product-count badge sits right after whichever word is visible instead of after the longer one. Children
+   are absolute so neither reserves width; the box keeps the H1 line-height for the row. */
+.cr-flip--scene { display: inline-block; position: relative; width: var(--cr-w, auto); height: 1em; line-height: 1; vertical-align: baseline; transition: width 0.45s cubic-bezier(0.6, 0, 0.3, 1); overflow: visible; }
+.cr-flip--scene > .cr-flip__a, .cr-flip--scene > .cr-flip__b { position: absolute; left: 0; top: 50%; translate: 0 -50%; }
+.cr-flip--scene > .cr-flip__b { font-size: 0.72em; }
+.cr-colhead__title .cr-sk--torn { padding: 0.28em 0.5em 0.12em; }
+.cr-colhead__title .cr-sk--tag { padding: 0.28em 0.5em 0.12em 0.9em; }
 /* props only exist inside .cr-flip--scene (the H1). They are laid over the flip's own box. */
-.cr-flip--scene { overflow: visible; }
 .cr-cur, .cr-flash, .cr-gun { position: absolute; pointer-events: none; opacity: 0; }
-.cr-cur { top: -14%; bottom: -14%; width: 58%; background: var(--cr-yellow); border: var(--cr-line) solid var(--cr-ink); z-index: 3; }
-.cr-cur--l { left: -6%; clip-path: polygon(0 0, 100% 0, 96% 10%, 100% 20%, 95% 30%, 100% 40%, 96% 50%, 100% 60%, 95% 70%, 100% 80%, 96% 90%, 100% 100%, 0 100%); }
-.cr-cur--r { right: -6%; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 4% 90%, 0 80%, 5% 70%, 0 60%, 4% 50%, 0 40%, 5% 30%, 0 20%, 4% 10%); }
+.cr-cur { top: -4%; bottom: -4%; width: 52%; background: var(--cr-yellow); border: var(--cr-line) solid var(--cr-ink); z-index: 3; }
+.cr-cur--l { left: 0; clip-path: polygon(0 0, 100% 0, 96% 10%, 100% 20%, 95% 30%, 100% 40%, 96% 50%, 100% 60%, 95% 70%, 100% 80%, 96% 90%, 100% 100%, 0 100%); }
+.cr-cur--r { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 4% 90%, 0 80%, 5% 70%, 0 60%, 4% 50%, 0 40%, 5% 30%, 0 20%, 4% 10%); }
 /* curtains: start closed the moment JS arrives (.cr-curtain-set), then part (.cr-curtain-open) */
 .cr-curtain-set .cr-cur { opacity: 1; }
 .cr-curtain-open .cr-cur--l { animation: cr-cur-l 0.9s cubic-bezier(0.5, 0, 0.2, 1) forwards; }
@@ -51,12 +60,12 @@
 @keyframes cr-cur-l { 0% { transform: none; opacity: 1; } 100% { transform: translateX(-125%); opacity: 1; } }
 @keyframes cr-cur-r { 0% { transform: none; opacity: 1; } 100% { transform: translateX(125%); opacity: 1; } }
 /* price gun: drops in from above, clicks, lifts away. JS swaps the word at the click (0.86s). */
-.cr-flash { inset: -14% -6%; background: var(--cr-yellow); z-index: 2; }
-.cr-gun { left: 45%; top: -160%; width: 0.9em; height: 0.9em; color: var(--cr-ink); z-index: 4; }
+.cr-flash { inset: -4% 0; background: var(--cr-yellow); z-index: 2; }
+.cr-gun { left: 40%; top: -110%; width: 0.75em; height: 0.75em; color: var(--cr-ink); z-index: 4; }
 .cr-gun__body { fill: var(--cr-red); } .cr-gun__foot { fill: var(--cr-yellow); } .cr-gun__eye { fill: var(--cr-paper); }
 .cr-run-gun .cr-gun { animation: cr-gun 1.8s cubic-bezier(0.5, 0, 0.3, 1) forwards; }
 .cr-run-gun .cr-flash { animation: cr-flash 1.8s linear forwards; }
-@keyframes cr-gun { 0% { opacity: 1; transform: translateY(0) rotate(-8deg); } 35% { transform: translateY(105%) rotate(-8deg); } 48% { transform: translateY(135%) rotate(-4deg); } 58% { transform: translateY(110%) rotate(-8deg); } 100% { opacity: 1; transform: translateY(-20%) rotate(-8deg); } }
+@keyframes cr-gun { 0% { opacity: 1; transform: translateY(0) rotate(-8deg); } 35% { transform: translateY(70%) rotate(-8deg); } 48% { transform: translateY(96%) rotate(-4deg); } 58% { transform: translateY(74%) rotate(-8deg); } 100% { opacity: 1; transform: translateY(-20%) rotate(-8deg); } }
 @keyframes cr-flash { 0%, 46% { opacity: 0; } 49% { opacity: 0.9; } 58%, 100% { opacity: 0; } }
 .cr-run-gun > .cr-flip__a { animation: cr-gun-a 1.8s linear forwards; }
 .cr-run-gun > .cr-flip__b { animation: cr-gun-b 1.8s cubic-bezier(0.5, 0, 0.3, 1) forwards; }
