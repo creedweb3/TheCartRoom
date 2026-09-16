@@ -30,6 +30,138 @@
     document.documentElement.setAttribute('data-cr-variant', v);
   })();
 </script>
+<script>
+  // Phone menu choreography. The motion itself is CSS (cart-room-5.css, "Phone menu"), keyed off Origin's
+  // .menu-opening state and an html.cr-menu-closing class this adds for the 1.9s rewind. This script:
+  //  1. lays the stickers out on every open — packed rows by real widths, spare space handed out at random, so
+  //     they never overlap; Deals in the middle row; no two neighbours the same colour; "All" pinned at the bottom;
+  //  2. times each pill's return to the moment the reversing cart is over its slot;
+  //  3. holds Origin's drawer open for 1.25s on close (it drops the open attribute at 0.4s) so the sheet can lift.
+  (function () {
+    var mq = window.matchMedia('(max-width: 749px)'), rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var T = 1900, closingTimer = null, savedScroll = 0;
+    function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
+    ready(function () {
+      var details = document.getElementById('Details-menu-drawer-container'); if (!details) return;
+      var header = details.closest('.cr-header'), strip = header && header.querySelector('.cr-depts__list');
+      var wall = details.querySelector('.menu-drawer__navigation > .menu-drawer__menu');
+      var html = document.documentElement;
+      if (!header || !strip || !wall) return;
+
+      customElements.whenDefined('header-drawer').then(function () {
+        var proto = customElements.get('header-drawer').prototype, orig = proto.closeAnimation;
+        if (typeof orig !== 'function') return;
+        proto.closeAnimation = function (el) {
+          if (el === details && mq.matches && !rm.matches) setTimeout(function () { el.removeAttribute('open'); }, 1250);
+          else orig.call(this, el);
+        };
+      });
+
+      function item(li) { return li.querySelector(':scope > details > summary, :scope > a'); }
+
+      function layoutWall() {
+        for (var attempt = 0; attempt < 8; attempt++) if (layoutOnce() === 0) return;
+      }
+      function layoutOnce() {
+        var lis = Array.prototype.filter.call(wall.children, function (li) { return item(li); });
+        if (lis.length < 3) return 0;
+        var W = wall.clientWidth, H = wall.clientHeight, inset = 30, gap = 12, top = 0;
+        var allLi = lis[lis.length - 1], allEl = item(allLi), allW = allEl.offsetWidth, allH = allEl.offsetHeight;
+        allLi.style.setProperty('--x', ((W - allW) / 2) + 'px'); allLi.style.setProperty('--y', (H - inset - allH) + 'px'); allLi.style.setProperty('--i', lis.length - 1);
+        var floor = H - inset - allH - 12;
+        var items = lis.slice(0, -1).map(function (li, i) {
+          var el = item(li), w = el.offsetWidth, h = el.offsetHeight, a = Math.abs(parseFloat(getComputedStyle(li).getPropertyValue('--r')) || 0) * Math.PI / 180;
+          return { li: li, w: w, h: h, bw: w * Math.cos(a) + h * Math.sin(a) + 4, bh: w * Math.sin(a) + h * Math.cos(a) + 4, deals: i === 11 };
+        });
+        for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[j]; items[j] = t; }
+        var deals = null; items = items.filter(function (it) { if (it.deals) { deals = it; return false; } return true; });
+        var usableW = W - 2 * inset, rows = [];
+        var wsum = function (r) { return r.reduce(function (a, it) { return a + it.bw; }, 0) + gap * (r.length - 1); };
+        // first-fit: each sticker (in shuffled order) goes on the first row with room, so rows fill up and there are fewer of them
+        items.forEach(function (it) {
+          for (var r = 0; r < rows.length; r++) if (wsum(rows[r]) + gap + it.bw <= usableW) { rows[r].push(it); return; }
+          rows.push([it]);
+        });
+        if (deals) {
+          var mid = Math.floor(rows.length / 2), row = rows[mid];
+          row.splice(Math.floor(row.length / 2), 0, deals);
+          while (wsum(row) > usableW) { var widest = 0; row.forEach(function (it, k) { if (it !== deals && (row[widest] === deals || it.bw > row[widest].bw)) widest = k; }); rows.splice(mid + 1, 0, [row.splice(widest, 1)[0]]); }
+          for (var r = rows.length - 1; r > 0; r--) if (rows[r].length === 1 && r - 1 !== mid && wsum(rows[r - 1]) + gap + rows[r][0].bw <= usableW) { rows[r - 1].push(rows[r][0]); rows.splice(r, 1); }
+        }
+        var rowH = rows.map(function (r) { return Math.max.apply(null, r.map(function (it) { return it.bh; })); });
+        var used = rowH.reduce(function (a, h) { return a + h; }, 0), rowGap = gap, need = top + used + rowGap * (rows.length - 1) + 12 + allH + inset;
+        if (need > H && rows.length > 1) { rowGap = Math.max(6, Math.floor((H - top - used - 12 - allH - inset) / (rows.length - 1))); need = top + used + rowGap * (rows.length - 1) + 12 + allH + inset; }
+        if (need > H) { // a short phone: the wall grows and the sheet scrolls; the button stays at the bottom of the content
+          wall.style.height = need + 'px'; wall.style.flex = 'none'; H = need; floor = H - inset - allH - 12;
+          allLi.style.setProperty('--y', (H - inset - allH) + 'px');
+        } else { wall.style.height = ''; wall.style.flex = ''; }
+        var spareY = Math.max(0, (floor - top) - used - rowGap * (rows.length - 1));
+        var cutsY = rows.map(function () { return Math.random(); }); cutsY.push(Math.random()); var sumY = cutsY.reduce(function (a, v) { return a + v; }, 0);
+        var y = top + spareY * cutsY[0] / sumY, placed = [], n = 0;
+        rows.forEach(function (row, ri) {
+          var spareX = usableW - wsum(row), cutsX = row.map(function () { return Math.random(); }); cutsX.push(Math.random()); var sumX = cutsX.reduce(function (a, v) { return a + v; }, 0);
+          var x = inset + spareX * cutsX[0] / sumX;
+          row.forEach(function (it, k) {
+            var yy = y + Math.random() * (rowH[ri] - it.bh);
+            placed.push({ it: it, x: x, y: yy, col: it.deals ? 'r' : null });
+            it.li.style.setProperty('--x', (x + (it.bw - it.w) / 2) + 'px');
+            it.li.style.setProperty('--y', (yy + (it.bh - it.h) / 2) + 'px');
+            it.li.style.setProperty('--i', n++); // stamp-in order follows the rows, top-left to bottom-right
+            x += it.bw + gap + spareX * cutsX[k + 1] / sumX;
+          });
+          y += rowH[ri] + rowGap + spareY * cutsY[ri + 1] / sumY;
+        });
+        // colours: white or yellow. Side-by-side neighbours in a row must never match (a hard rule; alternating always
+        // satisfies it), and pairs above/below each other differ wherever the layout allows (weighted, minimised).
+        // Only 12 stickers to colour, so every combination (4096) is tried and the cheapest kept.
+        var cols = placed.filter(function (r) { return r.col !== 'r'; }), n = cols.length;
+        var edges = [];
+        for (var ei = 0; ei < n; ei++) for (var ej = ei + 1; ej < n; ej++) {
+          var A = cols[ei], B = cols[ej];
+          var xNear = A.x < B.x + B.it.bw + 26 && B.x < A.x + A.it.bw + 26, yNear = A.y < B.y + B.it.bh + 26 && B.y < A.y + A.it.bh + 26;
+          if (!xNear || !yNear) continue;
+          var sameRow = Math.abs((A.y + A.it.bh / 2) - (B.y + B.it.bh / 2)) < Math.min(A.it.bh, B.it.bh) * 0.6;
+          edges.push([ei, ej, sameRow ? 100 : 1]);
+        }
+        var best = -1, bestScore = Infinity, half = n / 2;
+        for (var mask = 0; mask < (1 << n); mask++) {
+          var cost = 0; for (var e = 0; e < edges.length; e++) if (((mask >> edges[e][0]) & 1) === ((mask >> edges[e][1]) & 1)) { cost += edges[e][2]; if (cost >= bestScore) break; }
+          if (cost >= bestScore) continue;
+          var ones = 0; for (var bit = 0; bit < n; bit++) ones += (mask >> bit) & 1;
+          var score = cost + Math.abs(ones - half) * 0.1 + Math.random() * 0.01; // clashes first, then an even split, then luck
+          if (score < bestScore) { bestScore = score; best = mask; }
+        }
+        cols.forEach(function (rec, k) { if ((best >> k) & 1) rec.it.li.setAttribute('data-c', 'y'); else rec.it.li.removeAttribute('data-c'); });
+        return Math.floor(bestScore); // weighted clashes in the best colouring; the caller re-rolls the layout while it isn't zero
+      }
+
+      function timeReturns() {
+        var start = window.innerWidth + 80, sl = savedScroll;
+        Array.prototype.forEach.call(strip.children, function (li) {
+          var cx = li.offsetLeft + li.offsetWidth / 2 - sl, p = 1 - (cx + 36) / start;
+          li.style.setProperty('--cr-unload', (1.3 + 0.6 * Math.max(0, Math.min(1, p))).toFixed(3) + 's');
+        });
+      }
+
+      var wasOpening = false;
+      new MutationObserver(function () {
+        var opening = details.classList.contains('menu-opening');
+        if (opening === wasOpening) return;
+        wasOpening = opening;
+        if (!mq.matches) return;
+        if (opening) {
+          if (closingTimer) { clearTimeout(closingTimer); closingTimer = null; html.classList.remove('cr-menu-closing'); }
+          savedScroll = strip.scrollLeft; strip.style.setProperty('--cr-sl', (-savedScroll) + 'px');
+          layoutWall();
+        } else if (!rm.matches) {
+          timeReturns();
+          html.classList.add('cr-menu-closing');
+          closingTimer = setTimeout(function () { closingTimer = null; html.classList.remove('cr-menu-closing'); strip.style.removeProperty('--cr-sl'); strip.scrollLeft = savedScroll; }, T);
+        } else { strip.style.removeProperty('--cr-sl'); strip.scrollLeft = savedScroll; }
+      }).observe(details, { attributes: true, attributeFilter: ['class'] });
+    });
+  })();
+</script>
 <div class="header-wrapper">
   <header class="cr-header">
     <div class="cr-header__row page-width">
@@ -87,6 +219,7 @@
             </li>
           {%- endfor -%}
         </ul>
+        <span class="cr-depts__cart" aria-hidden="true">{% render 'cart-room-mark' %}<span class="cr-depts__load"><i></i><i></i><i></i></span></span>
       </nav>
     {%- endif -%}
   </header>
