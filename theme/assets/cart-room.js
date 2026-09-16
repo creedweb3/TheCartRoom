@@ -150,6 +150,143 @@
     });
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); }
+
+  /* 5. Nicknames. Every department label is a .cr-flip (snippets/cart-room-dept-name.liquid):
+     the real title and an aria-hidden nickname sticker in one grid cell. This schedules the
+     swaps so the page feels alive without blinking in unison:
+     - each group (header strip, departments grid, scrolling strip, phone menu) flips at most
+       a couple of labels at once, picked at random, held 2.5–4s, then put back, then rested 9s;
+     - the switch is weighted: shake & pop (CSS) most of the time, typewriter and scramble
+       (JS text edits) now and then, and never two text-churn effects at the same moment;
+     - the collection H1 plays its scenes once — curtains part on load, the price gun clicks
+       the nickname on at ~5s, then three quiet pops ten seconds apart — and settles. */
+  function initNicknames() {
+    if (reduceMotion) return;
+    var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&!?#';
+    var textBusy = 0;
+    function rnd(lo, hi) { return lo + Math.random() * (hi - lo); }
+    function caret() { var c = document.createElement('span'); c.className = 'cr-caret'; c.textContent = '|'; return c; }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    function runPop(f, toB) {
+      return new Promise(function (res) {
+        f.classList.remove('is-b'); f.classList.add(toB ? 'cr-go-pop' : 'cr-back-pop');
+        setTimeout(function () { f.classList.remove('cr-go-pop', 'cr-back-pop'); f.classList.toggle('is-b', toB); res(); }, 720);
+      });
+    }
+    function runType(f, toB) {
+      var fa = f.querySelector('.cr-flip__a'), fb = f.querySelector('.cr-flip__b');
+      var from = toB ? fa : fb, to = toB ? fb : fa, src = from.textContent, dst = to.textContent;
+      textBusy++;
+      return new Promise(function (res) {
+        var i = src.length; from.style.opacity = 1; to.style.opacity = 0;
+        var del = setInterval(function () {
+          i--; from.textContent = src.slice(0, i); if (i > 0) from.appendChild(caret());
+          if (i <= 0) {
+            clearInterval(del); from.textContent = ''; from.style.opacity = 0; to.style.opacity = 1; to.textContent = '';
+            var j = 0; var typ = setInterval(function () {
+              j++; to.textContent = dst.slice(0, j); if (j < dst.length) to.appendChild(caret());
+              if (j >= dst.length) { clearInterval(typ); to.textContent = dst; from.textContent = src; done(); }
+            }, 55);
+          }
+        }, 40);
+        function done() { fa.style.opacity = ''; fb.style.opacity = ''; f.classList.toggle('is-b', toB); textBusy--; res(); }
+      });
+    }
+    function runScramble(f, toB) {
+      var fa = f.querySelector('.cr-flip__a'), fb = f.querySelector('.cr-flip__b');
+      var from = toB ? fa : fb, to = toB ? fb : fa, dst = to.textContent, n = dst.length, t = 0;
+      textBusy++;
+      return new Promise(function (res) {
+        from.style.opacity = 0; to.style.opacity = 1;
+        var iv = setInterval(function () {
+          t++; var out = '';
+          for (var k = 0; k < n; k++) out += (k < t - 3) ? dst[k] : (dst[k] === ' ' ? ' ' : CHARS[Math.floor(Math.random() * CHARS.length)]);
+          to.textContent = out;
+          if (t - 3 >= n) { clearInterval(iv); to.textContent = dst; fa.style.opacity = ''; fb.style.opacity = ''; f.classList.toggle('is-b', toB); textBusy--; res(); }
+        }, 45);
+      });
+    }
+    function pickSwitch() {
+      if (textBusy > 0) return runPop;
+      var r = Math.random();
+      return r < 0.6 ? runPop : r < 0.85 ? runType : runScramble;
+    }
+
+    /* one scheduler per group */
+    function schedule(flips, maxOn, pace) {
+      if (!flips.length) return;
+      var busy = 0, cooldown = new Map();
+      function tick() {
+        if (document.visibilityState === 'visible' && busy < maxOn) {
+          var now = Date.now(), pool = flips.filter(function (f) { return !f._crBusy && (cooldown.get(f) || 0) < now; });
+          if (pool.length) {
+            var f = pool[Math.floor(Math.random() * pool.length)], go = pickSwitch(), back = pickSwitch();
+            f._crBusy = true; busy++;
+            go(f, true)
+              .then(function () { return wait(rnd(2500, 4000)); })
+              .then(function () { return back(f, false); })
+              .then(function () { f._crBusy = false; busy--; cooldown.set(f, Date.now() + 9000); });
+          }
+        }
+        setTimeout(tick, rnd(pace[0], pace[1]));
+      }
+      setTimeout(tick, rnd(600, 1800));
+    }
+    var phone = window.matchMedia('(max-width: 749px)').matches;
+    var flipsIn = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+    schedule(flipsIn('.cr-depts__list .cr-flip'), phone ? 1 : 2, [1600, 3600]);
+    schedule(flipsIn('.cr-depts-grid .cr-flip'), 1, [2400, 5000]);
+    schedule(flipsIn('.cr-strip__group:not([aria-hidden]) .cr-flip'), 1, [2400, 5000]);
+
+    /* phone menu: Origin's drawer prints plain link titles, so wrap them here from the JSON map */
+    var mapEl = document.getElementById('cr-nicknames'), map = null;
+    try { map = mapEl && JSON.parse(mapEl.textContent); } catch (e) { map = null; }
+    if (map) {
+      var wallFlips = [];
+      var handleOf = function (href) { var m = href && href.match(/collections\/([^/?#]+)/); return m ? m[1] : null; };
+      document.querySelectorAll('.menu-drawer__menu a[href*="collections/"], .menu-drawer__menu summary').forEach(function (el) {
+        var a = el.tagName === 'A' ? el : el.parentElement.querySelector('.menu-drawer__submenu a[href*="collections/"]');
+        var h = a && handleOf(a.getAttribute('href')); if (!h) return;
+        /* a summary's first child link is a subcategory (dept-sub); walk back to the department key */
+        if (!map[h]) { h = Object.keys(map).filter(function (k) { return h.indexOf(k + '-') === 0; })[0]; if (!h) return; }
+        var textNode = null;
+        for (var i = 0; i < el.childNodes.length; i++) { var n = el.childNodes[i]; if (n.nodeType === 3 && n.textContent.trim()) textNode = n; }
+        var host = textNode || el.querySelector('span:not([class*="icon"])'); if (!host) return;
+        var title = host.textContent.trim(); if (!title) return;
+        var f = document.createElement('span'); f.className = 'cr-flip'; f.setAttribute('data-alt', map[h].alt);
+        var sa = document.createElement('span'); sa.className = 'cr-flip__a'; sa.textContent = title;
+        var sb = document.createElement('span'); sb.className = 'cr-flip__b cr-sk cr-sk--' + map[h].sk; sb.setAttribute('aria-hidden', 'true'); sb.textContent = map[h].alt;
+        f.appendChild(sa); f.appendChild(sb);
+        if (textNode) { el.replaceChild(f, textNode); } else { host.textContent = ''; host.appendChild(f); }
+        wallFlips.push(f);
+      });
+      schedule(wallFlips, 1, [1800, 3800]);
+    }
+
+    /* collection H1: curtains, price gun, three pops, done. Waits for the tab to be visible so a
+       page opened in the background still gets its opening when the reader arrives. */
+    var h1 = document.querySelector('.cr-colhead__title .cr-flip--scene');
+    if (h1) {
+      var playIntro = function () {
+        h1.classList.add('cr-curtain-set');
+        setTimeout(function () {
+          h1.classList.add('cr-curtain-open');
+          setTimeout(function () { h1.classList.remove('cr-curtain-set', 'cr-curtain-open'); }, 1000);
+        }, 40);
+        setTimeout(function () {
+          h1.classList.add('cr-run-gun');
+          setTimeout(function () { h1.classList.add('is-b'); }, 860);
+          setTimeout(function () { h1.classList.remove('cr-run-gun'); }, 1850);
+          var left = 3, toB = false;
+          (function later() { setTimeout(function () { if (document.visibilityState === 'visible') runPop(h1, toB); toB = !toB; if (--left > 0) later(); }, 10000); })();
+        }, 5000);
+      };
+      if (document.visibilityState === 'visible') playIntro();
+      else document.addEventListener('visibilitychange', function once() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', once); playIntro(); } });
+    }
+  }
+
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

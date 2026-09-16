@@ -7,6 +7,7 @@
 {{ "cart-room-4.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-5.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-6.css" | asset_url | stylesheet_tag }}
+{% render 'cart-room-nicknames-json' %}
 <script src="{{ "cart-room.js" | asset_url }}" defer="defer"></script>
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
 {{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
