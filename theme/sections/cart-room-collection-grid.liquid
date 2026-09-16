@@ -1,0 +1,82 @@
+{%- comment -%}
+  Collection product grid in Cart Room stickers (replaces Origin's main-collection-product-grid).
+  Cards come from snippets/cart-room-card so they match the homepage shelves; sorting is the
+  plain sort_by query so it needs no JS; pagination is hand-drawn from paginate.parts.
+{%- endcomment -%}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- paginate collection.products by section.settings.per_page -%}
+<section class="cr-colgrid" id="cr-colgrid">
+  <div class="page-width">
+    <div class="cr-colgrid__bar">
+      <span class="cr-colgrid__count">
+        {%- if collection.products_count == 0 -%}Nothing on this shelf yet
+        {%- elsif collection.products_count == 1 -%}1 thing
+        {%- else -%}{{ collection.products_count }} things{%- endif -%}
+      </span>
+      {%- if collection.products_count > 1 -%}
+        <form class="cr-colgrid__sort" method="get" action="{{ collection.url }}">
+          <label for="cr-sort">Sort</label>
+          <select id="cr-sort" name="sort_by" onchange="this.form.submit()">
+            {%- for opt in collection.sort_options -%}
+              <option value="{{ opt.value | escape }}"{% if opt.value == collection.sort_by %} selected{% endif %}>{{ opt.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+          <noscript><button type="submit" class="cr-btn cr-btn--paper">Go</button></noscript>
+        </form>
+      {%- endif -%}
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+      <div class="cr-cards" style="--cols: {{ section.settings.columns }};">
+        {%- for product in collection.products -%}
+          {% render 'cart-room-card', card_product: product, section_id: section.id %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="cr-sticker cr-colgrid__empty">
+        <span class="cr-colgrid__empty-mark" aria-hidden="true">{% render 'cart-room-mark' %}</span>
+        <p class="cr-display">Nothing here yet.</p>
+        <p>We're still stocking this shelf. Try another department, or come back in a few days.</p>
+        <a href="{{ routes.collections_url }}" class="cr-btn cr-btn--yellow">Browse departments</a>
+      </div>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="cr-pages" aria-label="Pages">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="cr-pages__btn">&larr; Back</a>
+        {%- endif -%}
+        <ul class="cr-pages__list list-unstyled">
+          {%- for part in paginate.parts -%}
+            <li>
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}" class="cr-pages__n">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="cr-pages__n is-current" aria-current="page">{{ part.title }}</span>
+              {%- else -%}
+                <span class="cr-pages__gap">{{ part.title }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="cr-pages__btn">More &rarr;</a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Cart Room collection grid",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "per_page", "min": 12, "max": 48, "step": 4, "default": 24, "label": "Products per page" },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "default": 4, "label": "Columns on desktop" }
+  ]
+}
+{% endschema %}

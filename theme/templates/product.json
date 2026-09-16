@@ -1,31 +1,19 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
-        "text": {
-          "type": "text",
+        "dept": {
+          "type": "custom_liquid",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "custom_liquid": "{%- liquid\n  assign dept_handle = ''\n  for tag in product.tags\n    if tag contains 'dept:'\n      assign dept_handle = tag | remove: 'dept:'\n      break\n    endif\n  endfor\n  assign dept = collections[dept_handle]\n-%}\n<div class=\"cr-pdp__eyebrow\">\n  {%- if dept != blank -%}\n    <a class=\"cr-eyebrow cr-pdp__dept\" href=\"{{ dept.url }}\">{% render 'cart-room-dept-name', handle: dept.handle, title: dept.title %}</a>\n  {%- endif -%}\n  {%- if product.vendor != blank and product.vendor != shop.name -%}\n    <span class=\"cr-pdp__vendor\">{{ product.vendor | escape }}</span>\n  {%- endif -%}\n</div>"
           }
         },
         "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "rating": {
-          "type": "rating",
-          "settings": {}
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<h1 class=\"cr-pdp__title cr-display\">{{ product.metafields.custom.display_title | default: product.title | escape }}</h1>"
+          }
         },
         "price": {
           "type": "price",
@@ -34,7 +22,7 @@
         "highlights": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- assign hl = product.metafields.custom.highlights.value -%}\n{%- if hl != blank -%}\n  <ul class=\"orvane-highlights\">\n    {%- assign lines = hl | newline_to_br | split: '<br />' -%}\n    {%- for line in lines -%}\n      {%- assign l = line | strip -%}\n      {%- if l != blank -%}<li>{{ l | escape }}</li>{%- endif -%}\n    {%- endfor -%}\n  </ul>\n{%- endif -%}"
+            "custom_liquid": "{%- assign hl = product.metafields.custom.highlights.value -%}\n{%- if hl != blank -%}\n  <ul class=\"cr-pdp-highlights\">\n    {%- assign lines = hl | newline_to_br | split: '<br />' -%}\n    {%- for line in lines limit: 4 -%}\n      {%- assign l = line | strip -%}\n      {%- if l != blank -%}<li>{{ l | escape }}</li>{%- endif -%}\n    {%- endfor -%}\n  </ul>\n{%- endif -%}"
           }
         },
         "variant_picker": {
@@ -47,7 +35,7 @@
         "sizelink": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- if product.options contains 'Size' -%}\n  <a href=\"#orvane-ptabs\" class=\"orvane-sizelink\" data-open-tab=\"sizing\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9h18v6H3z\"/><path d=\"M7 9v3M11 9v2M15 9v3M19 9v2\"/></svg>\n    Size guide\n  </a>\n{%- endif -%}"
+            "custom_liquid": "{%- if product.metafields.custom.size_chart.value != blank -%}\n  <a href=\"#cr-size-chart\" class=\"cr-pdp__sizelink\">Size chart &darr;</a>\n{%- endif -%}"
           }
         },
         "quantity_selector": {
@@ -64,13 +52,13 @@
         "dispatch": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{%- if localization.market.handle == 'gb' -%}\n<div class=\"orvane-dispatch\" data-cutoff-hour=\"14\" data-cutoff-minute=\"0\">\n  <span class=\"orvane-dispatch__dot\" aria-hidden=\"true\"></span>\n  <span class=\"orvane-dispatch__text\">Order by 2 pm for dispatch today</span>\n</div>\n<script>\n  (function () {\n    var el = document.currentScript.previousElementSibling;\n    if (!el) return;\n    var out = el.querySelector('.orvane-dispatch__text');\n    var cutH = parseInt(el.dataset.cutoffHour, 10), cutM = parseInt(el.dataset.cutoffMinute, 10);\n    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false });\n    var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\n    function tick() {\n      var parts = {};\n      fmt.formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });\n      var day = days.indexOf(parts.weekday), h = parseInt(parts.hour, 10) % 24, m = parseInt(parts.minute, 10);\n      var mins = (cutH * 60 + cutM) - (h * 60 + m);\n      var text;\n      if (day <= 4 && mins > 0) {\n        var hh = Math.floor(mins / 60), mm = mins % 60;\n        text = 'Order in the next ' + (hh ? hh + 'h ' : '') + mm + 'm for dispatch today';\n      } else if (day === 4 || day === 5 || day === 6) {\n        text = 'Order now for dispatch on Monday';\n      } else {\n        text = 'Order now for dispatch tomorrow';\n      }\n      out.textContent = text;\n    }\n    tick();\n    setInterval(tick, 30000);\n  })();\n</script>\n{%- endif -%}\n"
+            "custom_liquid": "{%- if localization.market.handle == 'gb' -%}\n<div class=\"cr-dispatch\" data-cutoff-hour=\"14\" data-cutoff-minute=\"0\">\n  <span class=\"cr-dispatch__dot\" aria-hidden=\"true\"></span>\n  <span class=\"cr-dispatch__text\">Order by 2 pm for dispatch today</span>\n</div>\n<script>\n  (function () {\n    var el = document.currentScript.previousElementSibling;\n    if (!el) return;\n    var out = el.querySelector('.cr-dispatch__text');\n    var cutH = parseInt(el.dataset.cutoffHour, 10), cutM = parseInt(el.dataset.cutoffMinute, 10);\n    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false });\n    var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\n    function tick() {\n      var parts = {};\n      fmt.formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });\n      var day = days.indexOf(parts.weekday), h = parseInt(parts.hour, 10) % 24, m = parseInt(parts.minute, 10);\n      var mins = (cutH * 60 + cutM) - (h * 60 + m);\n      var text;\n      if (day <= 4 && mins > 0) {\n        var hh = Math.floor(mins / 60), mm = mins % 60;\n        text = 'Order in the next ' + (hh ? hh + 'h ' : '') + mm + 'm for dispatch today';\n      } else if (day === 4 || day === 5 || day === 6) {\n        text = 'Order now for dispatch on Monday';\n      } else {\n        text = 'Order now for dispatch tomorrow';\n      }\n      out.textContent = text;\n    }\n    tick();\n    setInterval(tick, 30000);\n  })();\n</script>\n{%- endif -%}"
           }
         },
         "delivery": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<ul class=\"cr-pdp-notes\">\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13 H29 V34 H3 Z\" class=\"cr-icon__y\"/><path d=\"M29 20 H37 L45 28 V34 H29 Z\" class=\"cr-icon__y\"/><circle cx=\"12\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/><circle cx=\"36\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/></svg>\n    {%- if localization.market.handle == 'gb' -%}Tracked delivery, 2–3 working days. Free over £25{%- else -%}Tracked delivery to {{ localization.country.name }}, priced in {{ localization.country.currency.iso_code }} at checkout{%- endif -%}</li>\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 22 A14 14 0 1 1 15 33\" stroke-width=\"3.6\"/><path d=\"M9 12 V22 H19\" stroke-width=\"3.6\"/><circle cx=\"24\" cy=\"24\" r=\"5\" class=\"cr-icon__y\"/></svg>\n    30-day returns, refund within 5 working days</li>\n</ul>\n"
+            "custom_liquid": "<ul class=\"cr-pdp-notes\">\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13 H29 V34 H3 Z\" class=\"cr-icon__y\"/><path d=\"M29 20 H37 L45 28 V34 H29 Z\" class=\"cr-icon__y\"/><circle cx=\"12\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/><circle cx=\"36\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/></svg>\n    {%- if localization.market.handle == 'gb' -%}Tracked delivery, 2–3 working days. Free over £25{%- else -%}Tracked delivery to {{ localization.country.name }}, priced in {{ localization.country.currency.iso_code }} at checkout{%- endif -%}</li>\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 22 A14 14 0 1 1 15 33\" stroke-width=\"3.6\"/><path d=\"M9 12 V22 H19\" stroke-width=\"3.6\"/><circle cx=\"24\" cy=\"24\" r=\"5\" class=\"cr-icon__y\"/></svg>\n    30-day returns, refund within 5 working days</li>\n</ul>"
           }
         },
         "share": {
@@ -81,9 +69,8 @@
         }
       },
       "block_order": [
-        "text",
+        "dept",
         "title",
-        "rating",
         "price",
         "highlights",
         "variant_picker",
@@ -110,13 +97,14 @@
         "padding_bottom": 8
       }
     },
-    "tabs": {
-      "type": "orvane-product-tabs",
+    "details": {
+      "type": "cart-room-product-details",
       "settings": {
+        "eyebrow": "Read the label",
+        "title": "Everything you'd ask us in the shop",
         "delivery_page": "delivery",
         "returns_page": "returns",
-        "color_scheme": "scheme-1",
-        "sizing_fallback": "<p>Measurements are in centimetres. If you are between sizes, take the larger one. Wrong size? Return it within 30 days, unused, and we will swap it.</p>"
+        "sizing_note": "<p>Measurements are in centimetres. Between sizes? Take the larger one — wrong size, return it within 30 days and we swap it.</p>"
       }
     },
     "trust": {
@@ -126,8 +114,8 @@
           "type": "item",
           "settings": {
             "icon": "check",
-            "title": "Tested by us",
-            "text": "Every product is used before it is listed",
+            "title": "Picked by people",
+            "text": "Chosen by us, not by an algorithm",
             "show": "all"
           }
         },
@@ -135,8 +123,8 @@
           "type": "item",
           "settings": {
             "icon": "pin",
-            "title": "Posted from London",
-            "text": "Dispatched within 1 working day",
+            "title": "Sent from the UK",
+            "text": "Usually dispatched within 1 working day",
             "show": "uk"
           }
         },
@@ -190,38 +178,19 @@
         "payment_label": "Secure checkout"
       }
     },
-    "related-products": {
-      "type": "related-products",
+    "related": {
+      "type": "cart-room-related",
       "settings": {
-        "heading": "Goes with",
-        "heading_size": "h1",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": true,
-        "columns_mobile": "2",
-        "padding_top": 40,
-        "padding_bottom": 24
-      }
-    },
-    "recent": {
-      "type": "orvane-recently-viewed",
-      "settings": {
-        "title": "Recently viewed",
-        "limit": 4,
-        "color_scheme": "scheme-1"
+        "eyebrow": "Same basket",
+        "title": "Goes with",
+        "limit": 4
       }
     }
   },
   "order": [
     "main",
-    "tabs",
+    "details",
     "trust",
-    "related-products",
-    "recent"
+    "related"
   ]
 }

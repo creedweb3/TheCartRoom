@@ -20,23 +20,10 @@
       }
     },
     "main-collection-product-grid": {
-      "type": "main-collection-product-grid",
+      "type": "cart-room-collection-grid",
       "settings": {
-        "products_per_page": 24,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "enable_filtering": true,
-        "filter_type": "horizontal",
-        "enable_sorting": true,
-        "columns_mobile": "2",
-        "padding_top": 16,
-        "padding_bottom": 48
+        "per_page": 24,
+        "columns": 4
       }
     }
   },

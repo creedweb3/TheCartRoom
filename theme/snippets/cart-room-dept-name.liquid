@@ -8,8 +8,8 @@
 
   @param {string} handle - collection handle, e.g. "pets"
   @param {string} title - the real title to print, e.g. link.title
-  @param {boolean} [scene] - true on the collection H1: adds the curtain and
-    price-gun props so the title can play its opening scene
+  @param {boolean} [fit] - true on the collection H1: the box follows the word on
+    show (cart-room.js measures it) so the count badge sits right after it
 
   @example
   {% render 'cart-room-dept-name', handle: col.handle, title: link.title %}
@@ -61,11 +61,7 @@
   endcase
 -%}
 {%- if alt != '' -%}
-<span class="cr-flip{% if scene %} cr-flip--scene{% endif %}" data-alt="{{ alt | escape }}" data-sk="{{ sk }}"><span class="cr-flip__a">{{ title | escape }}</span><span class="cr-flip__b cr-sk cr-sk--{{ sk }}" aria-hidden="true">{{ alt | escape }}</span>
-{%- if scene -%}
-<span class="cr-cur cr-cur--l" aria-hidden="true"></span><span class="cr-cur cr-cur--r" aria-hidden="true"></span><span class="cr-flash" aria-hidden="true"></span><span class="cr-gun" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><g stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="18" y="12" width="84" height="40" rx="10" class="cr-gun__body"/><rect x="40" y="48" width="30" height="50" rx="8" fill="currentColor"/><rect x="24" y="92" width="62" height="18" rx="4" class="cr-gun__foot"/><path d="M30 70 h-14 v14 h14" fill="none"/></g><circle cx="88" cy="32" r="8" class="cr-gun__eye" stroke="currentColor" stroke-width="4"/></svg></span>
-{%- endif -%}
-</span>
+<span class="cr-flip{% if fit %} cr-flip--fit{% endif %}" data-alt="{{ alt | escape }}" data-sk="{{ sk }}"><span class="cr-flip__a">{{ title | escape }}</span><span class="cr-flip__b cr-sk cr-sk--{{ sk }}" aria-hidden="true">{{ alt | escape }}</span></span>
 {%- else -%}
 {{ title | escape }}
 {%- endif -%}

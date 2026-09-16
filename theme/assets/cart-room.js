@@ -158,8 +158,7 @@
        a couple of labels at once, picked at random, held 2.5–4s, then put back, then rested 9s;
      - the switch is weighted: shake & pop (CSS) most of the time, typewriter and scramble
        (JS text edits) now and then, and never two text-churn effects at the same moment;
-     - the collection H1 plays its scenes once — curtains part on load, the price gun clicks
-       the nickname on at ~5s, then three quiet pops ten seconds apart — and settles. */
+     - the collection H1 is in the same rotation, just on a slower clock. */
   function initNicknames() {
     if (reduceMotion) return;
     var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ&!?#';
@@ -264,31 +263,15 @@
       schedule(wallFlips, 1, [1800, 3800]);
     }
 
-    /* collection H1: curtains, price gun, three pops, done. Waits for the tab to be visible so a
-       page opened in the background still gets its opening when the reader arrives. */
-    var h1 = document.querySelector('.cr-colhead__title .cr-flip--scene');
+    /* collection H1: same flip as the nav pills, on a slower clock. The box is sized to the visible word
+       (both children are absolute) so the product-count badge stays put beside whichever word is showing. */
+    var h1 = document.querySelector('.cr-colhead__title .cr-flip--fit');
     if (h1) {
-      /* size the box to the visible word; both children are absolute so they never reserve width */
       var sizeH1 = function () { var el = h1.classList.contains('is-b') ? h1.querySelector('.cr-flip__b') : h1.querySelector('.cr-flip__a'); h1.style.setProperty('--cr-w', el.getBoundingClientRect().width + 'px'); };
       sizeH1(); window.addEventListener('resize', sizeH1);
       new MutationObserver(sizeH1).observe(h1, { attributes: true, attributeFilter: ['class'] });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeH1);
-      var playIntro = function () {
-        h1.classList.add('cr-curtain-set');
-        setTimeout(function () {
-          h1.classList.add('cr-curtain-open');
-          setTimeout(function () { h1.classList.remove('cr-curtain-set', 'cr-curtain-open'); }, 1000);
-        }, 40);
-        setTimeout(function () {
-          h1.classList.add('cr-run-gun');
-          setTimeout(function () { h1.classList.add('is-b'); }, 860);
-          setTimeout(function () { h1.classList.remove('cr-run-gun'); }, 1850);
-          var left = 3, toB = false;
-          (function later() { setTimeout(function () { if (document.visibilityState === 'visible') runPop(h1, toB); toB = !toB; if (--left > 0) later(); }, 10000); })();
-        }, 5000);
-      };
-      if (document.visibilityState === 'visible') playIntro();
-      else document.addEventListener('visibilitychange', function once() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', once); playIntro(); } });
+      schedule([h1], 1, [7000, 14000]);
     }
   }
 
