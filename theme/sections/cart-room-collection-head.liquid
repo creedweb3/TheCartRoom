@@ -43,12 +43,12 @@
     <div class="cr-colhead__row">
       <div>
         {%- if is_sub -%}
-          <span class="cr-eyebrow">{{ dept_link.title | escape }}</span>
+          <span class="cr-eyebrow">{% render 'cart-room-dept-name', handle: dept_link.object.handle, title: dept_link.title %}</span>
         {%- elsif dept_link != blank -%}
           <span class="cr-eyebrow">Department</span>
         {%- endif -%}
         <h1 class="cr-display cr-colhead__title">
-          {{ collection.title | escape }}
+          {%- render 'cart-room-dept-name', handle: collection.handle, title: collection.title -%}
           {%- if section.settings.show_count -%}
             <span class="cr-count">{{ collection.products_count }}</span>
           {%- endif -%}

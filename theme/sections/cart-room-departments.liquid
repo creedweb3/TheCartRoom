@@ -49,7 +49,7 @@
                 <span class="cr-dept__placeholder">{% render "cart-room-dept-icon", handle: col.handle %}</span>
               {%- endif -%}
             </span>
-            <span class="cr-dept__label">{{ l.title | escape }}</span>
+            <span class="cr-dept__label">{% render 'cart-room-dept-name', handle: col.handle, title: l.title, index: forloop.index0 %}</span>
             {%- if l.links.size > 0 -%}
               <span class="cr-dept__subs">{{ l.links.size }} types</span>
             {%- endif -%}

@@ -25,7 +25,7 @@
               {%- else -%}
                 <span class="cr-strip__thumb cr-strip__thumb--icon">{% render 'cart-room-dept-icon', handle: icon_handle %}</span>
               {%- endif -%}
-              <span>{{ link.title | escape }}</span>
+              <span>{% render 'cart-room-dept-name', handle: icon_handle, title: link.title, index: forloop.index0 %}</span>
             </a>
           {%- endfor -%}
         </div>

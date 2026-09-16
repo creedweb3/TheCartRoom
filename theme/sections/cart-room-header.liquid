@@ -6,6 +6,7 @@
 {{ "cart-room-3.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-4.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-5.css" | asset_url | stylesheet_tag }}
+{{ "cart-room-6.css" | asset_url | stylesheet_tag }}
 <script src="{{ "cart-room.js" | asset_url }}" defer="defer"></script>
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
 {{ 'component-menu-drawer.css' | asset_url | stylesheet_tag }}
@@ -218,7 +219,13 @@
                 class="cr-depts__link{% if forloop.last %} cr-depts__link--all{% endif %}{% if link.current %} is-current{% endif %}"
                 {% if link.current %}aria-current="page"{% endif %}
               >
-                {{- link.title | escape -}}
+                {%- liquid
+                  assign dn_handle = link.handle
+                  if link.type == 'collection_link' and link.object != blank
+                    assign dn_handle = link.object.handle
+                  endif
+                -%}
+                {%- render 'cart-room-dept-name', handle: dn_handle, title: link.title, index: forloop.index0 -%}
               </a>
             </li>
           {%- endfor -%}

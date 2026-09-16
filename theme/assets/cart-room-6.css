@@ -1,0 +1,30 @@
+/* Cart Room round 6 — department nicknames.
+   Every department label (header strip, departments grid, scrolling strip, collection H1) is a
+   .cr-flip: the real title (.cr-flip__a) and its nickname (.cr-flip__b, aria-hidden) share one
+   grid cell and take turns. Same 7s rhythm as the icon swap in cart-room-2.css so a sticker's word
+   and picture turn over together. --i (list position) staggers neighbours so a row never blinks in
+   unison. The box is as wide as the longer word, so nothing reflows when the short one is showing. */
+.cr-flip { display: inline-grid; grid-template-areas: "w"; vertical-align: baseline; perspective: 40rem; }
+.cr-flip > span { grid-area: w; justify-self: center; white-space: nowrap; backface-visibility: hidden; transform-origin: 50% 100%; animation: cr-flip-a 7s cubic-bezier(0.6, 0, 0.3, 1) infinite; animation-delay: calc(var(--i, 0) * -0.9s); }
+.cr-flip > .cr-flip__b { animation-name: cr-flip-b; }
+.cr-colhead__title .cr-flip > span, .cr-eyebrow .cr-flip > span { justify-self: start; }
+/* the header pill clips overflow; give the flip room so the padded nickname is never cut to an ellipsis */
+.cr-depts__link { text-overflow: clip; }
+.cr-depts__link .cr-flip { max-width: none; }
+@keyframes cr-flip-a {
+  0%, 44% { opacity: 1; transform: none; }
+  50%, 94% { opacity: 0; transform: rotateX(-90deg) translateY(0.15em); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes cr-flip-b {
+  0%, 44% { opacity: 0; transform: rotateX(90deg) translateY(-0.15em); }
+  50%, 94% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: rotateX(90deg) translateY(-0.15em); }
+}
+/* the nickname is drawn in the sticker yellow so it reads as a label stuck over the real one */
+.cr-flip > .cr-flip__b { color: var(--cr-ink); background: var(--cr-yellow); padding: 0 0.3em; border-radius: 0.15em; box-shadow: 0.08em 0.08em 0 var(--cr-ink); transform-origin: 50% 0; }
+.cr-depts__link.is-current .cr-flip__b { background: var(--cr-paper); }
+@media (prefers-reduced-motion: reduce) {
+  .cr-flip > span { animation: none; }
+  .cr-flip__b { display: none; }
+}

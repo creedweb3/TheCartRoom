@@ -1,9 +1,10 @@
 {
-  "_note": "Source of truth for the store taxonomy. Department = smart collection on tag dept:<handle>; subcategory = smart collection on tag dept:<dept> AND sub:<sub>. Products need both tags.",
+  "_note": "Source of truth for the store taxonomy. Department = smart collection on tag dept:<handle>; subcategory = smart collection on tag dept:<dept> AND sub:<sub>. Products need both tags. Each department also carries `alt`: a one-word playful nickname the theme flips in and out beside the real title (the real title stays the H1 / page title).",
   "departments": [
     {
       "handle": "tech",
       "title": "Tech",
+      "alt": "Gadgets",
       "blurb": "Phones, sound, power and the little gadgets that make a day easier.",
       "subs": [
         {
@@ -35,6 +36,7 @@
     {
       "handle": "home",
       "title": "Home",
+      "alt": "Decor",
       "blurb": "Kitchen, storage, bedding and the things that make a flat feel sorted.",
       "subs": [
         {
@@ -62,6 +64,7 @@
     {
       "handle": "garden-diy",
       "title": "Garden & DIY",
+      "alt": "Shed",
       "blurb": "Tools, fixings and outdoor bits for jobs big and small.",
       "subs": [
         {
@@ -89,6 +92,7 @@
     {
       "handle": "fashion",
       "title": "Fashion",
+      "alt": "Drip",
       "blurb": "Clothes, shoes, bags and the finishing touches.",
       "subs": [
         {
@@ -120,6 +124,7 @@
     {
       "handle": "beauty-wellbeing",
       "title": "Beauty & Wellbeing",
+      "alt": "Glow",
       "blurb": "Skin, hair, nails and a bit of looking after yourself.",
       "subs": [
         {
@@ -147,6 +152,7 @@
     {
       "handle": "kids-baby",
       "title": "Kids & Baby",
+      "alt": "Little Wolf",
       "blurb": "Toys, baby essentials and school stuff, tested by actual small people.",
       "subs": [
         {
@@ -174,6 +180,7 @@
     {
       "handle": "pets",
       "title": "Pets",
+      "alt": "Paws",
       "blurb": "For dogs, cats and the small ones. Walk, feed, play.",
       "subs": [
         {
@@ -201,6 +208,7 @@
     {
       "handle": "sport-outdoors",
       "title": "Sport & Outdoors",
+      "alt": "Runners",
       "blurb": "Gym, bike, tent, beach. Kit for getting out there.",
       "subs": [
         {
@@ -227,7 +235,8 @@
     },
     {
       "handle": "car-bike",
-      "title": "Car & Bike",
+      "title": "Motor Vehicle",
+      "alt": "Zoomies",
       "blurb": "Interior, care and accessories for whatever you drive or ride.",
       "subs": [
         {
@@ -251,6 +260,7 @@
     {
       "handle": "office-stationery",
       "title": "Office & Stationery",
+      "alt": "School",
       "blurb": "Desk, pens, files. Work and study, properly set up.",
       "subs": [
         {
@@ -274,6 +284,7 @@
     {
       "handle": "anime",
       "title": "Anime",
+      "alt": "Namikaze",
       "blurb": "Figures, plushies, cosplay and wall art from the shows you actually watch.",
       "subs": [
         {
@@ -305,6 +316,7 @@
     {
       "handle": "deals-gifts",
       "title": "Deals & Gifts",
+      "alt": "Loot",
       "blurb": "Under a tenner, gift sets, party bits and the clearance shelf.",
       "subs": [
         {
@@ -328,6 +340,7 @@
     {
       "handle": "seasonal",
       "title": "Seasonal",
+      "alt": "Event",
       "blurb": "Here for the season, then gone. Christmas to summer and everything in between.",
       "subs": [
         {
