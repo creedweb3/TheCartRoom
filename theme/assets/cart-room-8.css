@@ -336,3 +336,49 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   html[data-pdp-buy="compact"] .product__info-container variant-selects script { display: none; }
   html[data-pdp-buy="compact"] .product__info-container > div:has(> product-form) { padding-top: 2.2rem; }
 }
+
+/* ===== Footer on tablets and phones (desktop untouched) ================================================
+   Tablets used to get the desktop footer squeezed into two columns: the stacked mark, then a tall
+   four-stack of blocks. Now it is the phone's wordmark row and two rows of two: brand | newsletter,
+   help | departments (three-up). Phones keep the one-column stack but the bottom bar is put in order:
+   country pill and stamp on one line, small payment icons, legal last. */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .cr-footer { padding: 4.8rem 0 1.6rem; }
+  .cr-footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.8rem 3.2rem; align-items: start; }
+  .cr-footer__brand--stacked { display: none; }
+  .cr-footer__brand--row { display: block; max-width: 20rem; }
+  .cr-footer__tagline { margin-top: 1rem; font-size: 1.4rem; }
+  .cr-footer__grid > :first-child { grid-column: 1; grid-row: 1; }
+  .cr-footer__news { grid-column: 2; grid-row: 1; }
+  .cr-footer__help { grid-column: 1; grid-row: 2; }
+  .cr-footer__depts { grid-column: 2; grid-row: 2; }
+  .cr-footer__depts .cr-footer__menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem 1.6rem; }
+  .cr-footer__heading { margin-bottom: 1rem; }
+  .cr-footer__menu { gap: 0.6rem; }
+  .cr-footer__menu a { font-size: 1.4rem; }
+  .cr-footer__news p { font-size: 1.4rem; margin-bottom: 1rem; }
+  .cr-footer__form { max-width: 40rem; }
+  .cr-footer__form input { height: 4.2rem; }
+  /* bottom bar: legal | stamp on the first line, payment icons | country pill on the second */
+  .cr-footer__bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.2rem 2rem; margin-top: 2.4rem; padding-top: 1.4rem; }
+  .cr-footer__legal { grid-column: 1; grid-row: 1; }
+  .cr-footer__stamp { grid-column: 2; grid-row: 1; }
+  .cr-footer__payment { grid-column: 1; grid-row: 2; gap: 0.5rem; }
+  .cr-footer__payment svg { height: 2rem; }
+  .cr-footer .cr-loc { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+@media screen and (max-width: 749px) {
+  .cr-footer { padding: 4rem 0 1.6rem; }
+  .cr-footer__grid { gap: 2rem; }
+  .cr-footer__tagline { max-width: 30ch; }
+  /* help links flow in a line instead of a two-column grid with an orphan at the bottom */
+  .cr-footer__help .cr-footer__menu { display: flex; flex-wrap: wrap; gap: 0.8rem 2rem; }
+  .cr-footer__news .cr-footer__heading { margin-bottom: 1rem; }
+  /* bottom bar: country pill | stamp, then the payment icons small in one block, then the legal line */
+  .cr-footer__bottom { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.2rem 1.6rem; margin-top: 2rem; padding-top: 1.2rem; }
+  .cr-footer .cr-loc { grid-column: 1; grid-row: 1; }
+  .cr-footer__stamp { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; font-size: 1.2rem; letter-spacing: 0.1em; line-height: 1.4; }
+  .cr-footer__payment { grid-column: 1 / -1; grid-row: 2; gap: 0.5rem; }
+  .cr-footer__payment svg { height: 2rem; }
+  .cr-footer__legal { grid-column: 1 / -1; grid-row: 3; font-size: 1.1rem; }
+}

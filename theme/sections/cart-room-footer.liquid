@@ -21,7 +21,7 @@
       </div>
 
       {%- if section.settings.help_menu != blank -%}
-        <div>
+        <div class="cr-footer__help">
           <h3 class="cr-display cr-footer__heading">{{ section.settings.help_heading | escape }}</h3>
           <ul class="cr-footer__menu">
             {%- for link in section.settings.help_menu.links -%}
