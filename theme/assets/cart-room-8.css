@@ -662,6 +662,10 @@ html[data-deal] .cr-deal__stock { justify-self: center; }
 html[data-deal] .cr-deal__prices { justify-content: center; }
 html[data-deal] .cr-deal .cr-timer { justify-content: center; }
 html[data-deal] .cr-deal__hit { display: block; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+/* phones always wear the postage stamp: the sticker's tape and shadow crowd a narrow card */
+html[data-deal-frame="sticker"] .cr-deal__media { background: radial-gradient(circle, transparent 0 0.5rem, var(--cr-paper) 0.55rem) -0.8rem -0.8rem / 1.6rem 1.6rem; padding: 1.4rem; border: 0; border-radius: 0; box-shadow: none; transform: rotate(-2deg); }
+html[data-deal-frame="sticker"] .cr-deal__media > a { border: var(--cr-line) solid var(--cr-ink); border-radius: 0; overflow: visible; }
+html[data-deal-frame="sticker"] .cr-deal__media::before, html[data-deal-frame="sticker"] .cr-deal__media::after { content: none; }
 html[data-deal="a"] .cr-deal { grid-template-columns: 1fr; grid-template-areas: 'title' 'stock' 'media' 'receipt'; }
 html[data-deal="a"] .cr-deal__media { grid-area: media; display: flex; }
 html[data-deal="a"] .cr-deal__title { grid-area: title; display: block; }
@@ -693,6 +697,10 @@ html[data-deal="b"] .cr-deal { justify-items: center; text-align: center; }
 html[data-deal="b"] .cr-deal__media { width: 100%; max-width: none; aspect-ratio: 4 / 3; align-self: start; }
 html[data-deal="b"] .cr-deal__title { font-size: 2.6rem; line-height: 1.05; }
 html[data-deal="b"] .cr-deal__prices { justify-content: center; }
+html[data-deal="b"] .cr-deal__prices { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; align-items: baseline; gap: 0.6rem 1rem; }
+html[data-deal="b"] .cr-deal__prices .cr-deal__now { grid-column: 1 / -1; }
+html[data-deal="b"] .cr-deal__prices .cr-deal__was { grid-column: 1; justify-self: end; }
+html[data-deal="b"] .cr-deal__prices .cr-deal__save { grid-column: 2; justify-self: start; }
 html[data-deal="b"] .cr-deal__now { font-size: 3.2rem; }
 html[data-deal="b"] .cr-deal__actions { width: 100%; }
 html[data-deal="b"] .cr-deal__more { display: none; }
