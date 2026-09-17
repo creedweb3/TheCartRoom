@@ -530,6 +530,179 @@
     if (!last.classList.contains('cr-detail--wide') && inRow === 1) last.classList.add('is-lone');
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); }
+  /* 9. Search page. Shopify's storefront search index still lists the ~77k products deleted on 16 Sep 2026,
+     so search.results is useless (783 "polo" hits on a 331-product store, none of them live). This searches the
+     live catalogue instead: /products.json is read from the product database, not the index. The catalogue is
+     slimmed to what a card needs and kept in sessionStorage for 15 minutes; results are the same sticker cards
+     as the collection grid. */
+  function initSearch() {
+    var root = document.querySelector('[data-cr-search]');
+    if (!root) return;
+    var results = root.querySelector('[data-cr-search-results]'), status = root.querySelector('[data-cr-search-status]');
+    var empty = root.querySelector('[data-cr-search-empty]'), emptyTitle = root.querySelector('[data-cr-search-empty-title]');
+    var more = root.querySelector('[data-cr-search-more]'), moreBtn = more && more.querySelector('button');
+    var sortForm = root.querySelector('[data-cr-search-sortform]'), sortSel = root.querySelector('[data-cr-search-sort]');
+    var title = document.querySelector('[data-cr-search-title]'), count = document.querySelector('[data-cr-search-count]');
+    var form = document.querySelector('[data-cr-search-form]'), input = form && form.querySelector('input[name="q"]');
+    var money = root.dataset.money || '£1.00', shopName = root.dataset.shop || '', pageSize = parseInt(root.dataset.limit, 10) || 24;
+    var KEY = 'cr_catalogue_v1', TTL = 15 * 60 * 1000, PAGE = 250, MAX_PAGES = 40;
+    var catalogue = null, matches = [], shown = 0, sort = 'relevance', q = root.dataset.q || '';
+
+    function fmt(n) { var v = Number(n).toFixed(2); return money.replace('1.00', v).replace('1,00', v.replace('.', ',')); }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function img(src, w) { return src ? src + (src.indexOf('?') > -1 ? '&' : '?') + 'width=' + w : ''; }
+    function text(html) { return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim(); }
+
+    // one product → the little it takes to search it and draw a card
+    function slim(p) {
+      var vs = p.variants || [], avail = vs.filter(function (v) { return v.available; });
+      var prices = vs.map(function (v) { return parseFloat(v.price); }).filter(function (n) { return !isNaN(n); });
+      var first = avail[0] || vs[0] || {};
+      var cmp = parseFloat(first.compare_at_price) || 0, price = parseFloat(first.price) || Math.min.apply(null, prices) || 0;
+      return {
+        id: p.id, t: p.title || '', h: p.handle, v: p.vendor || '', ty: p.product_type || '',
+        tg: (p.tags || []).join(' '), b: text(p.body_html).slice(0, 400),
+        p: price, from: prices.length > 1 && Math.min.apply(null, prices) < Math.max.apply(null, prices), c: cmp > price ? cmp : 0,
+        a: avail.length > 0, one: vs.length === 1, vid: first.id, img: p.images && p.images[0] ? p.images[0].src : '', img2: p.images && p.images[1] ? p.images[1].src : '',
+        d: Date.parse(p.created_at || 0) || 0
+      };
+    }
+
+    function load() {
+      try {
+        var c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        if (c && c.t && Date.now() - c.t < TTL && c.items && c.items.length) return Promise.resolve(c.items);
+      } catch (e) {}
+      var items = [];
+      function page(n) {
+        return fetch('/products.json?limit=' + PAGE + '&page=' + n, { credentials: 'same-origin' }).then(function (r) {
+          if (!r.ok) throw new Error('products.json ' + r.status);
+          return r.json();
+        }).then(function (j) {
+          var got = (j && j.products) || [];
+          got.forEach(function (p) { items.push(slim(p)); });
+          if (got.length < PAGE || n >= MAX_PAGES) return items;
+          return page(n + 1);
+        });
+      }
+      return page(1).then(function (list) {
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), items: list })); } catch (e) {}
+        return list;
+      });
+    }
+
+    // every term must land somewhere; where it lands sets the score (title first, then tags, type and maker, then the blurb)
+    function score(item, terms) {
+      var t = item.t.toLowerCase(), tg = item.tg.toLowerCase(), ty = (item.ty + ' ' + item.v).toLowerCase(), b = item.b.toLowerCase();
+      var s = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var w = terms[i], hit = 0, at = t.indexOf(w);
+        if (at > -1) { hit += 6; if (at === 0 || /[^a-z0-9]/.test(t.charAt(at - 1))) hit += 2; if (at === 0) hit += 1; }
+        if (tg.indexOf(w) > -1) hit += 3;
+        if (ty.indexOf(w) > -1) hit += 2;
+        if (b.indexOf(w) > -1) hit += 1;
+        if (!hit) return 0;
+        s += hit;
+      }
+      if (terms.length > 1 && t.indexOf(terms.join(' ')) > -1) s += 4; // the whole phrase in the title
+      if (!item.a) s -= 3; // sold out sinks a little
+      return s;
+    }
+
+    function run() {
+      var terms = q.toLowerCase().replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/).filter(function (w) { return w.length > 1 || /\p{N}/u.test(w); });
+      if (!terms.length) { matches = []; render(true); return; }
+      matches = catalogue.map(function (it) { return { it: it, s: score(it, terms) }; }).filter(function (m) { return m.s > 0; });
+      applySort();
+      render(false);
+    }
+
+    function applySort() {
+      var by = {
+        'relevance': function (a, b) { return b.s - a.s || (b.it.a - a.it.a) || b.it.d - a.it.d; },
+        'price-ascending': function (a, b) { return a.it.p - b.it.p; },
+        'price-descending': function (a, b) { return b.it.p - a.it.p; },
+        'created-descending': function (a, b) { return b.it.d - a.it.d; },
+        'title-ascending': function (a, b) { return a.it.t.localeCompare(b.it.t); }
+      }[sort] || function () { return 0; };
+      matches.sort(by);
+    }
+
+    function card(it) {
+      var url = '/products/' + it.h, sale = it.c > 0 ? Math.round((it.c - it.p) * 100 / it.c) : 0, fresh = Date.now() - it.d < 30 * 86400000;
+      var badge = !it.a ? '<span class="cr-card__badge cr-card__badge--out">Sold out</span>' : sale > 0 ? '<span class="cr-card__badge">Save ' + sale + '%</span>' : '';
+      var stamp = it.tg.toLowerCase().split(' ').indexOf('tested') > -1 ? '<span class="cr-card__stamp" aria-hidden="true">Tested</span>' : (fresh && !sale && it.a ? '<span class="cr-card__stamp cr-card__stamp--new" aria-hidden="true">New</span>' : '');
+      var price = it.c > 0
+        ? '<div class="price price--on-sale"><div class="price__container"><div class="price__regular"><span class="price-item price-item--regular">' + fmt(it.c) + '</span></div><div class="price__sale"><span class="price-item price-item--sale price-item--last">' + fmt(it.p) + '</span></div></div></div>'
+        : '<div class="price"><div class="price__container"><div class="price__regular"><span class="price-item price-item--regular">' + (it.from ? 'From ' : '') + fmt(it.p) + '</span></div></div></div>';
+      var buy = it.one
+        ? '<product-form><form method="post" action="/cart/add" class="cr-card__form" data-type="add-to-cart-form" novalidate="novalidate"><input type="hidden" name="id" value="' + it.vid + '"><button type="submit" name="add" class="cr-btn cr-btn--yellow product-form__submit cr-card__btn"' + (it.a ? '' : ' disabled') + '><span>' + (it.a ? 'Add to basket' : 'Sold out') + '</span><div class="loading__spinner hidden"><svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg"><circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg></div></button><input type="hidden" name="product-id" value="' + it.id + '"></form></product-form>'
+        : '<div class="cr-card__form"><a href="' + url + '" class="cr-btn cr-btn--yellow cr-card__btn">Choose options</a></div>';
+      return '<div class="cr-sticker cr-card" data-price="' + Math.round(it.p * 100) + '" data-variant="' + it.vid + '"' + (it.a && it.one ? '' : ' data-nobundle') + '>' +
+        '<span class="cr-card__tape" aria-hidden="true"></span>' +
+        '<a href="' + url + '" class="cr-card__media" aria-label="' + esc(it.t) + '">' +
+          (it.img ? '<img src="' + esc(img(it.img, 600)) + '" srcset="' + esc(img(it.img, 300)) + ' 300w, ' + esc(img(it.img, 450)) + ' 450w, ' + esc(img(it.img, 600)) + ' 600w" sizes="(min-width: 990px) 280px, 45vw" loading="lazy" alt="' + esc(it.t) + '">' : '') +
+          (it.img2 ? '<img src="' + esc(img(it.img2, 600)) + '" loading="lazy" alt="" class="cr-card__img--alt">' : '') +
+          badge + stamp +
+        '</a>' +
+        '<div class="cr-card__info">' +
+          (it.v && it.v !== shopName ? '<div class="cr-card__dept">' + esc(it.v) + '</div>' : '') +
+          '<h3 class="cr-card__title"><a href="' + url + '">' + esc(it.t) + '</a></h3>' +
+          '<div class="cr-card__price">' + price + '</div>' +
+          buy +
+        '</div>' +
+      '</div>';
+    }
+
+    function render(blank) {
+      var n = matches.length, label = q ? '“' + q + '”' : '';
+      if (title) title.innerHTML = q ? '&ldquo;' + esc(q) + '&rdquo;' : esc(title.getAttribute('data-default') || 'Search the room');
+      if (count) { count.textContent = n; count.hidden = !q; }
+      if (blank) {
+        status.textContent = 'Type something up there';
+        results.innerHTML = ''; empty.hidden = true; more.hidden = true; sortForm.hidden = true;
+        return;
+      }
+      status.textContent = n === 0 ? 'Nothing on the shelf for ' + label : n === 1 ? '1 thing for ' + label : n + ' things for ' + label;
+      sortForm.hidden = n < 2;
+      if (!n) {
+        results.innerHTML = ''; more.hidden = true;
+        if (emptyTitle) emptyTitle.textContent = 'Nothing for ' + label + '.';
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      shown = Math.min(pageSize, n);
+      results.innerHTML = matches.slice(0, shown).map(function (m) { return card(m.it); }).join('');
+      more.hidden = shown >= n;
+      document.title = label + ' – ' + n + ' things';
+    }
+
+    if (moreBtn) moreBtn.addEventListener('click', function () {
+      var next = Math.min(shown + pageSize, matches.length);
+      results.insertAdjacentHTML('beforeend', matches.slice(shown, next).map(function (m) { return card(m.it); }).join(''));
+      shown = next; more.hidden = shown >= matches.length;
+    });
+    if (sortSel) sortSel.addEventListener('change', function () { sort = sortSel.value; applySort(); render(false); });
+    if (form) form.addEventListener('submit', function (e) {
+      if (!catalogue) return; // not loaded yet: let the page reload do it
+      e.preventDefault();
+      q = (input.value || '').trim();
+      try { history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname); } catch (err) {}
+      run();
+    });
+    if (title) title.setAttribute('data-default', title.textContent);
+
+    load().then(function (list) {
+      catalogue = list;
+      run();
+    }).catch(function () {
+      status.textContent = 'Search is having a moment';
+      if (emptyTitle) emptyTitle.textContent = 'Could not load the shelves.';
+      empty.hidden = false; more.hidden = true;
+    });
+  }
+
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); initSearch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

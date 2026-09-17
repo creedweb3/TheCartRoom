@@ -1,0 +1,76 @@
+{%- comment -%}
+  Search results, Cart Room style, searched in the browser.
+  Shopify's storefront search index still carries the ~77k products deleted on 16 Sep 2026: "polo"
+  reports 783 hits on a 331-product store and renders none of them. So this page does not use
+  search.results at all. cart-room.js (initSearch) loads the live catalogue from /products.json
+  (read from the product database, not the index), scores it against the query and draws the
+  same sticker cards as the collection grid. When the index is clean again this still works; it
+  is simply a faster search with no page reloads.
+{%- endcomment -%}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+<section class="cr-colhead cr-searchhead">
+  <div class="page-width">
+    <span class="cr-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+    <h1 class="cr-display cr-colhead__title">
+      <span data-cr-search-title>{%- if search.terms != blank -%}&ldquo;{{ search.terms | escape }}&rdquo;{%- else -%}{{ section.settings.title | escape }}{%- endif -%}</span>
+      <span class="cr-count" data-cr-search-count hidden>0</span>
+    </h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="cr-join__form cr-searchform" data-cr-search-form>
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.placeholder | escape }}" aria-label="{{ section.settings.placeholder | escape }}" autocomplete="off">
+      <button type="submit">Go</button>
+    </form>
+  </div>
+</section>
+
+<section class="cr-colgrid" data-cr-search data-money="{{ 100 | money }}" data-shop="{{ shop.name | escape }}" data-limit="{{ section.settings.per_page }}" data-q="{{ search.terms | escape }}">
+  <div class="page-width">
+    <div class="cr-colgrid__bar">
+      <span class="cr-colgrid__count" data-cr-search-status aria-live="polite">{%- if search.terms != blank -%}Looking&hellip;{%- else -%}Type something up there{%- endif -%}</span>
+      <form class="cr-colgrid__sort" data-cr-search-sortform hidden>
+        <label for="cr-sort">Sort</label>
+        <select id="cr-sort" data-cr-search-sort>
+          <option value="relevance">Best match</option>
+          <option value="price-ascending">Price, low to high</option>
+          <option value="price-descending">Price, high to low</option>
+          <option value="created-descending">Newest first</option>
+          <option value="title-ascending">A to Z</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="cr-cards" data-cr-search-results style="--cols: {{ section.settings.columns }};"></div>
+
+    <div class="cr-sticker cr-colgrid__empty" data-cr-search-empty hidden>
+      <span class="cr-colgrid__empty-mark" aria-hidden="true">{% render 'cart-room-mark' %}</span>
+      <p class="cr-display" data-cr-search-empty-title>Nothing for that.</p>
+      <p>Try a shorter word, check the spelling, or pick a door instead.</p>
+      <a href="{{ routes.collections_url }}" class="cr-btn cr-btn--yellow">Browse departments</a>
+    </div>
+
+    <p class="cr-searchmore" data-cr-search-more hidden><button type="button" class="cr-btn cr-btn--paper">Show more</button></p>
+
+    <noscript>
+      <div class="cr-sticker cr-colgrid__empty">
+        <p class="cr-display">Search needs JavaScript.</p>
+        <p>Pick a department instead and browse the shelf.</p>
+        <a href="{{ routes.collections_url }}" class="cr-btn cr-btn--yellow">Browse departments</a>
+      </div>
+    </noscript>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Room search",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Search", "label": "Eyebrow" },
+    { "type": "text", "id": "title", "default": "Search the room", "label": "Heading (before a search)" },
+    { "type": "text", "id": "placeholder", "default": "Search 13 departments", "label": "Search box placeholder" },
+    { "type": "range", "id": "per_page", "min": 12, "max": 48, "step": 12, "default": 24, "label": "Results before “Show more”" },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "default": 4, "label": "Columns on desktop" }
+  ]
+}
+{% endschema %}

@@ -429,3 +429,12 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   /* product details: cart-room.js marks a card left alone on the last row of the two-column grid, and it spreads */
   .cr-details__grid > .cr-detail.is-lone { grid-column: 1 / -1; }
 }
+
+/* ===== Search page (sections/cart-room-search.liquid; results drawn by cart-room.js initSearch) ============ */
+.cr-searchhead .cr-colhead__title { margin: 0.4rem 0 1.6rem; }
+.cr-searchhead [hidden], .cr-colgrid [hidden] { display: none !important; } /* the sort pill and the empty sticker set their own display; hidden must still win */
+.cr-searchform { max-width: 56rem; margin: 0 0 1.2rem; }
+.cr-searchform input[type="search"] { -webkit-appearance: none; appearance: none; }
+.cr-searchform input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+.cr-searchmore { text-align: center; margin: 3.2rem 0 0; }
+[data-cr-search-results]:empty { display: none; }
