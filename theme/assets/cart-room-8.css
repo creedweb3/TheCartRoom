@@ -40,6 +40,10 @@ html[data-pdp-set] .product-form__input--pill .form__label, html[data-pdp-set] .
 html[data-pdp-set] .product-form__input--pill { gap: 1rem; }
 html[data-pdp-set] .product__info-container > div:has(> product-form) { padding-top: 2.4rem; border-top: 0.2rem dashed var(--cr-ink); }
 html[data-pdp-set] .product__info-container .product-form__buttons { gap: 1.2rem; }
+/* the buy box fills its column at every width: Origin caps the quantity, the buttons and the payment button at 44rem
+   and draws a grey rule over the buttons (its phone "bar"), which showed as a stray line on tablets */
+.product__info-container .product-form__quantity, .product__info-container .product-form__buttons, .product__info-container .product-form__submit, .product__info-container .shopify-payment-button, .product__info-container product-form, .product__info-container product-form form { max-width: none; }
+.product__info-container .product-form__buttons { border-top: 0; margin: 0; padding: 0; }
 html[data-pdp-set] .product__info-container .cr-pdp-notes { gap: 1rem; }
 html[data-pdp-set] .product__info-container > .cr-dispatch, html[data-pdp-set] .product__info-container > .cr-pdp__eyebrow { align-self: flex-start; }
 
