@@ -1,0 +1,153 @@
+{%- comment -%}
+  One deal card, built exactly like the layout board (scratchpad build-deal-demos-selected.py): the same nesting,
+  the same class roles, so the CSS in cart-room-8.css ("Deal cards") is the board's CSS with the site's pieces in it.
+  The section renders all eight and CSS shows the one for this session's set at this screen size.
+    layout  d10 | d4 | d9 | t8 | t9 | p5 | p9 | p10
+    product, saving (%), perks (li html or ''), qty (int, 0 = not tracked), settings (section.settings), form_id, section_id
+{%- endcomment -%}
+{%- liquid
+  assign s = settings
+  assign has_product = false
+  if product != blank
+    assign has_product = true
+  endif
+  assign stock_line = ''
+  if has_product
+    if qty > 0 and qty <= s.low_stock
+      assign stock_line = 'Only ' | append: qty | append: ' left at this price'
+    elsif product.available == false
+      assign stock_line = 'Gone for today &mdash; back tomorrow'
+    endif
+  endif
+  assign perk_spans = ''
+  if perks != ''
+    assign perk_spans = perks | replace: '<li>', '<span>' | replace: '</li>', '</span>' | split: '</span>' | slice: 0, 2 | join: '</span>'
+    assign perk_spans = perk_spans | append: '</span>'
+  endif
+-%}
+
+{%- capture media -%}
+  <div class="cr-dl__media">
+    {%- if has_product and product.featured_media -%}
+      <a href="{{ product.url }}">{{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width: 990px) 420px, 90vw', alt: product.featured_media.alt }}</a>
+    {%- else -%}
+      <span class="cr-mark">{% render 'cart-room-mark' %}</span>
+    {%- endif -%}
+  </div>
+{%- endcapture -%}
+
+{%- capture title_inner -%}
+  {%- if has_product -%}<a href="{{ product.url }}">{{ product.title | escape }}</a>{%- else -%}{{ s.placeholder_title | escape }}{%- endif -%}
+{%- endcapture -%}
+
+{%- capture tag -%}{%- if has_product -%}<span class="cr-dl__tag">{{ product.price | money }}</span>{%- endif -%}{%- endcapture -%}
+{%- capture tag_big -%}{%- if has_product -%}<span class="cr-dl__tag big">{{ product.price | money }}</span>{%- endif -%}{%- endcapture -%}
+{%- capture was -%}
+  {%- if has_product and saving > 0 -%}<span class="cr-dl__was">{{ product.compare_at_price | money }}</span><span class="cr-dl__save">Save {{ saving }}%</span>{%- endif -%}
+{%- endcapture -%}
+{%- capture prices -%}{%- if has_product -%}<div class="cr-dl__prices">{{ tag }}{{ was }}</div>{%- endif -%}{%- endcapture -%}
+{%- capture text -%}{%- if s.text != blank -%}<div class="cr-dl__text">{{ s.text }}</div>{%- endif -%}{%- endcapture -%}
+{%- capture text_lg -%}{%- if s.text != blank -%}<div class="cr-dl__text lg">{{ s.text }}</div>{%- endif -%}{%- endcapture -%}
+{%- capture perks_list -%}{%- if perks != '' -%}<ul class="cr-dl__perks">{{ perks }}</ul>{%- endif -%}{%- endcapture -%}
+{%- capture stock -%}{%- if stock_line != '' -%}<span class="cr-dl__stock">{{ stock_line }}</span>{%- endif -%}{%- endcapture -%}
+
+{%- capture timer -%}
+  <div class="cr-timer cr-dl__timer" data-cr-timer role="timer" aria-label="Time left on this deal">
+    <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-h>00</span><span class="cr-timer__lbl">hrs</span></div>
+    <span class="cr-timer__sep">:</span>
+    <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-m>00</span><span class="cr-timer__lbl">min</span></div>
+    <span class="cr-timer__sep">:</span>
+    <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-s>00</span><span class="cr-timer__lbl">sec</span></div>
+  </div>
+{%- endcapture -%}
+{%- capture timer_small -%}{{ timer | replace: 'cr-dl__timer"', 'cr-dl__timer small"' }}{%- endcapture -%}
+{%- capture timer_wide -%}{{ timer | replace: 'cr-dl__timer"', 'cr-dl__timer wide"' }}{%- endcapture -%}
+{%- capture timer_wide_small -%}{{ timer | replace: 'cr-dl__timer"', 'cr-dl__timer wide small"' }}{%- endcapture -%}
+
+{%- capture buy -%}
+  {%- if has_product -%}
+    {%- if product.has_only_default_variant or product.variants.size == 1 -%}
+      <product-form>
+        {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" name="add" class="cr-dl__btn product-form__submit" {% unless product.available %}disabled{% endunless %}>
+            <span>{% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+          <input type="hidden" name="product-id" value="{{ product.id }}">
+          <input type="hidden" name="section-id" value="{{ section_id }}">
+        {%- endform -%}
+      </product-form>
+    {%- else -%}
+      <a href="{{ product.url }}" class="cr-dl__btn">{{ 'products.product.choose_options' | t }}</a>
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture more_btn -%}
+  {%- if s.link_label != blank -%}<a href="{{ s.link_url | default: routes.all_products_collection_url }}" class="cr-dl__btn paper">{{ s.link_label | escape }}</a>{%- endif -%}
+{%- endcapture -%}
+{%- capture more_link -%}
+  {%- if s.link_label != blank -%}<a href="{{ s.link_url | default: routes.all_products_collection_url }}" class="cr-dl__link">{{ s.link_label | escape }} &rarr;</a>{%- endif -%}
+{%- endcapture -%}
+{%- capture btns -%}<div class="cr-dl__btns">{{ buy }}{{ more_btn }}</div>{%- endcapture -%}
+
+{%- capture hit -%}
+  {%- if has_product -%}<a class="cr-dl__hit" href="{{ product.url }}" aria-label="See {{ product.title | escape }}"></a>{%- endif -%}
+{%- endcapture -%}
+
+<div class="cr-dl cr-dl--{{ layout }}">
+{%- case layout -%}
+
+{%- when 'd10' -%}
+  <div class="cr-dl__mediacol">{{ media }}{{ timer_wide }}</div>
+  <div class="cr-dl__col"><h2 class="cr-dl__title">{{ title_inner }}</h2>{{ prices }}{{ text }}{{ perks_list }}{{ stock }}{{ btns }}</div>
+
+{%- when 'd4' -%}
+  {{ media }}
+  <div class="cr-dl__col"><h2 class="cr-dl__title">{{ title_inner }}</h2>{{ text }}{{ perks_list }}</div>
+  <div class="cr-dl__till">
+    {%- if has_product -%}<div class="cr-dl__prices stack">{{ tag_big }}{% if saving > 0 %}<span class="cr-dl__wasrow">{{ was }}</span>{% endif %}</div>{%- endif -%}
+    {{ timer_small }}{{ stock }}{{ buy | replace: 'class="cr-dl__btn', 'class="cr-dl__btn wide' }}{{ more_link }}
+  </div>
+
+{%- when 'd9' -%}
+  <div class="cr-dl__col">
+    <h2 class="cr-dl__title xl">{{ title_inner }}</h2>{{ text_lg }}{{ prices }}<hr class="cr-dl__rule">
+    {%- if perk_spans != '' -%}<p class="cr-dl__dots">{{ perk_spans }}</p>{%- endif -%}
+    <div class="cr-dl__clockrow">{{ timer }}{{ stock }}</div>{{ btns }}
+  </div>
+  {{ media }}
+
+{%- when 't8' -%}
+  <div class="cr-dl__col"><h2 class="cr-dl__title lg">{{ title_inner }}</h2>{{ prices }}{{ perks_list }}{{ btns }}</div>
+  <div class="cr-dl__mediacol">{{ stock }}{{ media }}{{ timer_wide_small }}</div>
+
+{%- when 't9' -%}
+  <div class="cr-dl__mediacol">{{ media }}{{ timer_wide_small }}</div>
+  <div class="cr-dl__col"><h2 class="cr-dl__title">{{ title_inner }}</h2>{{ prices }}{{ text }}{{ perks_list }}{{ stock }}{{ btns | replace: 'cr-dl__btns"', 'cr-dl__btns bottom"' }}</div>
+
+{%- when 'p5' -%}
+  <h2 class="cr-dl__title">{{ title_inner }}</h2>{{ stock }}{{ media }}
+  {%- if has_product -%}
+  <div class="cr-dl__receipt tight">
+    <div><b>Today</b><span class="cr-dl__dl"></span><span>{{ product.price | money }}{% if saving > 0 %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</span></div>
+    <div><b>Ends in</b><span class="cr-dl__dl"></span><span data-cr-hms>00:00:00</span></div>
+    {%- if s.receipt_line != blank -%}<div><b>{{ s.receipt_label | escape }}</b><span class="cr-dl__dl"></span><span>{{ s.receipt_line | escape }}</span></div>{%- endif -%}
+  </div>
+  {%- endif -%}
+  {{ hit }}
+
+{%- when 'p9' -%}
+  <h2 class="cr-dl__title">{{ title_inner }}</h2>{{ stock }}{{ media }}{{ timer_small }}
+  {%- if has_product -%}
+  <div class="cr-dl__bar torn"><span class="cr-dl__barprice">{{ product.price | money }}{% if saving > 0 %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</span><span class="cr-dl__tap">Tap to see it &rarr;</span></div>
+  {%- endif -%}
+  {{ hit }}
+
+{%- when 'p10' -%}
+  <h2 class="cr-dl__title">{{ title_inner }}</h2>{{ stock }}{{ media }}
+  {%- if has_product -%}<div class="cr-dl__prices stack mid">{{ tag }}{% if saving > 0 %}<span class="cr-dl__wasrow">{{ was }}</span>{% endif %}</div>{%- endif -%}
+  {{ timer_small }}{{ hit }}
+
+{%- endcase -%}
+</div>

@@ -12,128 +12,50 @@
 <section class="cr-section cr-deal-wrap cr-band" id="cr-deal-{{ section.id }}"{% if product != blank %} data-cr-deal-live{% endif %}>
   <span class="cr-eyebrow cr-eyebrow--red cr-deal__straddle">{{ section.settings.eyebrow | escape }}</span>
   <div class="page-width">
-    <div class="cr-deal">
-      <div class="cr-deal__media">
-        {%- if product != blank and product.featured_media -%}
-          <a href="{{ product.url }}">{{ product.featured_media | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width: 990px) 420px, 90vw', alt: product.featured_media.alt }}</a>
-        {%- else -%}
-          <span class="cr-mark">{% render 'cart-room-mark' %}</span>
-        {%- endif -%}
-      </div>
-      <div class="cr-deal__words">
-        <span class="cr-eyebrow cr-eyebrow--red">{{ section.settings.eyebrow | escape }}</span>
-        <h2 class="cr-display cr-deal__title">
-          {%- if product != blank -%}
-            <a href="{{ product.url }}">{{ product.title | escape }}</a>
-          {%- else -%}
-            {{ section.settings.placeholder_title | escape }}
-          {%- endif -%}
-        </h2>
-        {%- if product != blank -%}
-          <div class="cr-deal__prices">
-            <span class="cr-deal__now">{{ product.price | money }}</span>
-            {%- if saving > 0 -%}
-              <span class="cr-deal__was">{{ product.compare_at_price | money }}</span>
-              <span class="cr-deal__save">Save {{ saving }}%</span>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="rte">{{ section.settings.text }}</div>
-        {%- endif -%}
-
-        {%- comment -%} Why it's worth it: the product's own highlights (custom.highlights, first three lines) or the
-            section's three perks; then the stock line when the variant is tracked and running low. {%- endcomment -%}
-        {%- if product != blank -%}
-          {%- liquid
-            assign perks = ''
-            assign hl = product.metafields.custom.highlights.value
-            if hl != blank
-              assign lines = hl | newline_to_br | split: '<br />'
-              assign shown = 0
-              for line in lines
-                assign l = line | strip | escape
-                if l != blank and shown < 3
-                  assign perks = perks | append: '<li>' | append: l | append: '</li>'
-                  assign shown = shown | plus: 1
-                endif
-              endfor
+    {%- comment -%} Why it's worth it: the product's own highlights (custom.highlights, first three lines) or the
+        section's three perks; the stock count when the variant is tracked. The eight cards are the layout board's
+        eight (set a = D10 · T8 · P5, b = D4 · T9 · P10, c = D9 · T8 · P9); CSS shows one per set and screen size. {%- endcomment -%}
+    {%- liquid
+      assign perks = ''
+      assign qty = 0
+      if product != blank
+        assign hl = product.metafields.custom.highlights.value
+        if hl != blank
+          assign lines = hl | newline_to_br | split: '<br />'
+          assign shown = 0
+          for line in lines
+            assign l = line | strip | escape
+            if l != blank and shown < 3
+              assign perks = perks | append: '<li>' | append: l | append: '</li>'
+              assign shown = shown | plus: 1
             endif
-            if perks == ''
-              assign p1 = section.settings.perk_1 | escape
-              assign p2 = section.settings.perk_2 | escape
-              assign p3 = section.settings.perk_3 | escape
-              if p1 != blank
-                assign perks = perks | append: '<li>' | append: p1 | append: '</li>'
-              endif
-              if p2 != blank
-                assign perks = perks | append: '<li>' | append: p2 | append: '</li>'
-              endif
-              if p3 != blank
-                assign perks = perks | append: '<li>' | append: p3 | append: '</li>'
-              endif
-            endif
-            assign v = product.selected_or_first_available_variant
-            assign qty = 0
-            if v.inventory_management != blank and v.inventory_policy == 'deny'
-              assign qty = v.inventory_quantity
-            endif
-          -%}
-          {%- if perks != '' -%}
-            <ul class="cr-deal__perks">{{ perks }}</ul>
-          {%- endif -%}
-          {%- if qty > 0 and qty <= section.settings.low_stock -%}
-            <span class="cr-deal__stock">Only {{ qty }} left at this price</span>
-          {%- elsif product.available == false -%}
-            <span class="cr-deal__stock">Gone for today &mdash; back tomorrow</span>
-          {%- endif -%}
-          {%- comment -%} The editorial skins fold the clock and two perks into one dotted line; the phone receipt skin lists
-              price, clock and delivery as till rows. Both are hidden by the skins that do not use them. {%- endcomment -%}
-          <p class="cr-deal__dots"><span>Ends in <b data-cr-hms>00:00:00</b></span>{%- if perks != '' -%}{{ perks | replace: '<li>', '<span>' | replace: '</li>', '</span>' | split: '</span>' | slice: 0, 2 | join: '</span>' }}</span>{%- endif -%}</p>
-          <div class="cr-deal__receipt">
-            <div><b>Today</b><span class="cr-deal__dl"></span><span>{{ product.price | money }}{% if saving > 0 %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</span></div>
-            <div><b>Ends in</b><span class="cr-deal__dl"></span><span data-cr-hms>00:00:00</span></div>
-            {%- if section.settings.receipt_line != blank -%}<div><b>{{ section.settings.receipt_label | escape }}</b><span class="cr-deal__dl"></span><span>{{ section.settings.receipt_line | escape }}</span></div>{%- endif -%}
-          </div>
-        {%- endif -%}
-
-        <div class="cr-timer" data-cr-timer role="timer" aria-label="Time left on this deal">
-          <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-h>00</span><span class="cr-timer__lbl">hrs</span></div>
-          <span class="cr-timer__sep">:</span>
-          <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-m>00</span><span class="cr-timer__lbl">min</span></div>
-          <span class="cr-timer__sep">:</span>
-          <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-s>00</span><span class="cr-timer__lbl">sec</span></div>
-        </div>
-
-        <div class="cr-deal__actions">
-          {%- if product != blank -%}
-            {%- if product.has_only_default_variant or product.variants.size == 1 -%}
-              <product-form>
-                {%- form 'product', product, id: deal_form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                  <button type="submit" name="add" class="cr-btn product-form__submit cr-deal__buy" {% unless product.available %}disabled{% endunless %}>
-                    <span>{% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
-                    {%- render 'loading-spinner' -%}
-                  </button>
-                  <input type="hidden" name="product-id" value="{{ product.id }}">
-                  <input type="hidden" name="section-id" value="{{ section.id }}">
-                {%- endform -%}
-              </product-form>
-            {%- else -%}
-              <a href="{{ product.url }}" class="cr-btn cr-deal__buy">{{ 'products.product.choose_options' | t }}</a>
-            {%- endif -%}
-          {%- endif -%}
-          {%- if section.settings.link_label != blank -%}
-            <a href="{{ section.settings.link_url | default: routes.all_products_collection_url }}" class="cr-btn cr-btn--paper cr-deal__more">{{ section.settings.link_label | escape }}</a>
-          {%- endif -%}
-        </div>
-      </div>
-      <span class="cr-deal__panel" aria-hidden="true"></span>
-      {%- if product != blank -%}
-        {%- comment -%} phones: no buttons, the whole card is the tap (the photo and title are links too) {%- endcomment -%}
-        <a class="cr-deal__hit" href="{{ product.url }}" aria-label="See {{ product.title | escape }}"></a>
-      {%- endif -%}
-    </div>
+          endfor
+        endif
+        if perks == ''
+          assign p1 = section.settings.perk_1 | escape
+          assign p2 = section.settings.perk_2 | escape
+          assign p3 = section.settings.perk_3 | escape
+          if p1 != blank
+            assign perks = perks | append: '<li>' | append: p1 | append: '</li>'
+          endif
+          if p2 != blank
+            assign perks = perks | append: '<li>' | append: p2 | append: '</li>'
+          endif
+          if p3 != blank
+            assign perks = perks | append: '<li>' | append: p3 | append: '</li>'
+          endif
+        endif
+        assign v = product.selected_or_first_available_variant
+        if v.inventory_management != blank and v.inventory_policy == 'deny'
+          assign qty = v.inventory_quantity
+        endif
+      endif
+      assign layouts = 'd10,d4,d9,t8,t9,p5,p9,p10' | split: ','
+    -%}
+    {%- for layout in layouts -%}
+      {%- assign fid = deal_form_id | append: '-' | append: layout -%}
+      {%- render 'cart-room-deal-card', layout: layout, product: product, saving: saving, perks: perks, qty: qty, settings: section.settings, form_id: fid, section_id: section.id -%}
+    {%- endfor -%}
   </div>
 </section>
 
@@ -141,17 +63,15 @@
   (function () {
     var root = document.getElementById('cr-deal-{{ section.id }}');
     if (!root) return;
-    var h = root.querySelector('[data-cr-h]'), m = root.querySelector('[data-cr-m]'), s = root.querySelector('[data-cr-s]');
+    var hs = root.querySelectorAll('[data-cr-h]'), ms = root.querySelectorAll('[data-cr-m]'), ss = root.querySelectorAll('[data-cr-s]'), hmss = root.querySelectorAll('[data-cr-hms]');
     function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function set(list, v) { list.forEach(function (el) { if (el.textContent !== v) el.textContent = v; }); }
     function tick() {
       var now = new Date();
       var end = new Date(now); end.setHours(24, 0, 0, 0); // resets at local midnight
       var left = Math.max(0, Math.floor((end - now) / 1000));
-      h.textContent = pad(Math.floor(left / 3600));
-      m.textContent = pad(Math.floor(left % 3600 / 60));
-      s.textContent = pad(left % 60);
-      var hms = h.textContent + ':' + m.textContent + ':' + s.textContent;
-      root.querySelectorAll('[data-cr-hms]').forEach(function (el) { el.textContent = hms; });
+      var h = pad(Math.floor(left / 3600)), m = pad(Math.floor(left % 3600 / 60)), s = pad(left % 60);
+      set(hs, h); set(ms, m); set(ss, s); set(hmss, h + ':' + m + ':' + s);
     }
     tick(); setInterval(tick, 1000);
   })();

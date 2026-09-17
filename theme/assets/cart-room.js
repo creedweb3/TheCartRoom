@@ -118,7 +118,7 @@
 
   /* 3. Section titles and big stickers "stamp" into place as they scroll in. */
   function initStamps() {
-    var els = document.querySelectorAll('.cr-section__title, .cr-colhead__title, .cr-join__title, .cr-deal, .cr-receipt, .cr-eyebrow');
+    var els = document.querySelectorAll('.cr-section__title, .cr-colhead__title, .cr-join__title, .cr-dl, .cr-receipt, .cr-eyebrow');
     if (!els.length) return;
     if (reduceMotion || !('IntersectionObserver' in window)) {
       els.forEach(function (el) { el.classList.add('cr-stamp', 'is-in'); });
@@ -721,7 +721,7 @@
   /* Deal of the day: the product name steps its size down until it fits on two lines at most, whatever the
      layout set or screen, so a long name never pushes the card out of shape. Re-checked on resize. */
   function initDealTitleFit() {
-    var titles = document.querySelectorAll('.cr-deal__title');
+    var titles = document.querySelectorAll('.cr-dl__title');
     if (!titles.length) return;
     function lines(el) { var a = el.querySelector('a') || el, r = a.getClientRects(); return r.length || 1; }
     function fit(el) {
