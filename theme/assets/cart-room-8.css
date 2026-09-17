@@ -582,3 +582,23 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-dl--p9 .cr-dl__bar { margin: 0 -20px -20px; padding-left: 20px; padding-right: 20px; }
 .cr-dl--p5 .cr-timer__cell, .cr-dl--p9 .cr-timer__cell, .cr-dl--p10 .cr-timer__cell { min-width: 48px; }
 .cr-dl--p5 .cr-dl__hit, .cr-dl--p9 .cr-dl__hit, .cr-dl--p10 .cr-dl__hit { display: block; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+
+/* ===== Product page, tablet (750–989): the top half laid out for the screen. Desktop keeps the two columns with
+   everything down the right; a tablet's right column is too narrow for the name, so the department chip and the
+   name run across the top like a headline, then the picture (left) and the buy box (right) share the width.
+   Origin's wrappers dissolve so the blocks become grid items; the desktop rhythm's negative margins are replaced
+   by plain spacing. The :is(html[data-pdp-set], html) prefix only exists to outrank those desktop rules. ===== */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  product-info .product { display: grid !important; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: 2.8rem; row-gap: 0; align-items: start; }
+  product-info .product__info-wrapper, :is(html[data-pdp-set], html) product-info .product__info-container { display: contents !important; }
+  product-info .product__media-wrapper { grid-column: 1; grid-row: 3 / span 40; width: auto !important; max-width: none !important; padding: 0; }
+  product-info .product__media-wrapper .product__column-sticky { position: static; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > .cr-pdp__eyebrow { grid-column: 1 / -1; grid-row: 1; margin: 0 0 1.2rem !important; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > .cr-pdp__title { grid-column: 1 / -1; grid-row: 2; margin: 0 0 2.4rem !important; font-size: clamp(3.4rem, 5.6vw, 4.6rem); max-width: 22ch; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > :not(.cr-pdp__eyebrow):not(.cr-pdp__title) { grid-column: 2; margin: 0 0 1.6rem !important; width: auto; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > .product__tax.caption { margin: 0 0 0.6rem !important; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > .product__tax.caption + div { margin: 0 0 2rem !important; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > .product-form__quantity { margin-bottom: 0 !important; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > .cr-pdp-notes { margin-top: 0.6rem !important; }
+  :is(html[data-pdp-set], html) product-info .product__info-container > share-button { margin-bottom: 0 !important; }
+}
