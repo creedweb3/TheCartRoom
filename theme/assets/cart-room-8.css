@@ -52,8 +52,9 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-related__nav, .cr-related__tickbar, .cr-related__note, .cr-card__tick, .cr-related__totalbox, .cr-card--self { display: none; }
 .cr-related-wrap:has(.cr-related:empty) { display: none; }
 
-@media screen and (min-width: 750px) {
-  /* ===== MAIN: rail (demo main-02) — thumbnails down the left of the big picture ===== */
+@media screen and (min-width: 990px) {
+  /* ===== MAIN: rail (demo main-02) — thumbnails down the left of the big picture. Desktop only: on a tablet the
+     media column is ~35rem, and the rail left a 25rem picture; Origin's thumbnail slider under the picture is used there ===== */
   html[data-pdp-main="rail"] media-gallery { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: 1.4rem; align-items: start; }
   html[data-pdp-main="rail"] .thumbnail-slider { order: -1; display: block; margin: 0; }
   html[data-pdp-main="rail"] .thumbnail-slider .slider-button { display: none !important; }
@@ -281,10 +282,6 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   html[data-pdp-related="tilted"] .cr-related__cards > :nth-child(4n) { rotate: 2.5deg; translate: 0 2.4rem; }
 }
 
-@media screen and (min-width: 750px) and (max-width: 989px) {
-  html[data-pdp-details="masonry"] .cr-details__grid { display: block; columns: 2; column-gap: 2rem; padding-top: 1.4rem; }
-  html[data-pdp-details="masonry"] .cr-detail { display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 3.4rem; break-inside: avoid; vertical-align: top; rotate: none; }
-}
 
 @media screen and (min-width: 990px) {
   /* ===== PICTURE FRAME: four treatments for the product photo (demo boards frame-02/04/09/10), one per set ===== */
@@ -419,4 +416,16 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   .cr-join__grid { grid-template-columns: minmax(0, 46rem) minmax(0, max-content) minmax(36rem, 1fr); }
   .cr-join__mid { padding-left: 6rem; }
   .cr-join__ps { max-width: 28ch; }
+}
+
+/* ===== Tablets (750–989): the leftovers a tablet-width audit turned up ===================================== */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  /* the header's burger opened Origin's bare drawer (a bulleted list); the department strip is the nav here, as on desktop */
+  .cr-header__drawer { display: none; }
+  /* product rows on the home page show 4 / 8 / 12: three columns always left an orphan, two never do */
+  .cr-section > .page-width > .cr-cards:not(.cr-related__cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* department mosaic: 3 big + 10 small + "all" is 23 cells in a 4-wide grid; the "all" tile takes the last two */
+  .cr-mosaic__tile--all { grid-column: span 2; }
+  /* product details: cart-room.js marks a card left alone on the last row of the two-column grid, and it spreads */
+  .cr-details__grid > .cr-detail.is-lone { grid-column: 1 / -1; }
 }

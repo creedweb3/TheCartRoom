@@ -518,6 +518,18 @@
     window.addEventListener('load', draw);
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); initJoinArrow(); }
+  /* 8. Product details grid: a non-wide card left alone on the last row gets .is-lone, and the tablet CSS
+     spreads it across both columns. Wide cards restart the row count. */
+  function initDetailsLone() {
+    var grid = document.querySelector('.cr-details__grid');
+    var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll(':scope > .cr-detail')) : [];
+    if (!cards.length) return;
+    var inRow = 0;
+    cards.forEach(function (c) { c.classList.remove('is-lone'); inRow = c.classList.contains('cr-detail--wide') ? 0 : (inRow + 1) % 2; });
+    var last = cards[cards.length - 1];
+    if (!last.classList.contains('cr-detail--wide') && inRow === 1) last.classList.add('is-lone');
+  }
+
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
