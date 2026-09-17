@@ -499,7 +499,7 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-dl__perks li::after { content: "\2713"; position: absolute; left: 3px; top: -2px; font-family: var(--cr-display); font-size: 15px; line-height: normal; color: var(--cr-ink); }
 .cr-dl__dots { margin: 0; font-size: 15px; line-height: normal; display: flex; flex-wrap: wrap; gap: 6px 0; }
 .cr-dl__dots span + span::before { content: "\00b7"; margin: 0 10px; opacity: 0.6; }
-.cr-dl__stock { align-self: flex-start; display: inline-block; font-family: var(--cr-display); text-transform: uppercase; font-size: 13px; line-height: normal; letter-spacing: 0.04em; background: var(--cr-red); color: var(--cr-paper); border: 2px solid var(--cr-ink); border-radius: 6px; padding: 5px 10px 3px; box-shadow: 2px 2px 0 var(--cr-ink); transform: rotate(-1.5deg); margin: 0; }
+.cr-dl__stock { align-self: center; text-align: center; display: inline-block; font-family: var(--cr-display); text-transform: uppercase; font-size: 13px; line-height: normal; letter-spacing: 0.04em; background: var(--cr-red); color: var(--cr-paper); border: 2px solid var(--cr-ink); border-radius: 6px; padding: 5px 10px 3px; box-shadow: 2px 2px 0 var(--cr-ink); transform: rotate(-1.5deg); margin: 0; }
 .cr-dl__clockrow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 /* the tag's rotating lines (cart-room.js initDealLines): shake & pop out, pop in, like the department nicknames */
 .cr-dl__stock.is-out { animation: cr-dl-out 0.45s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
@@ -548,7 +548,7 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-dl--d4 { grid-template-columns: 4.8fr 4.2fr 3.2fr; align-items: stretch; } .cr-dl--d4 .cr-dl__media { align-self: center; }
 /* tablet grids */
 .cr-dl--t9 { grid-template-columns: 4fr 6fr; } .cr-dl--t9 .cr-dl__btns { flex-wrap: nowrap; } .cr-dl--t9 .cr-dl__btn { white-space: nowrap; padding: 5px 12px 3px; }
-.cr-dl--t8 { grid-template-columns: 6fr 5fr; align-items: start; } .cr-dl--t8 .cr-dl__btns { padding-top: 4px; gap: 8px; } .cr-dl--t8 .cr-dl__mediacol .cr-dl__stock { align-self: flex-start; }
+.cr-dl--t8 { grid-template-columns: 6fr 5fr; align-items: start; } .cr-dl--t8 .cr-dl__btns { padding-top: 4px; gap: 8px; } .cr-dl--t8 .cr-dl__mediacol .cr-dl__stock { align-self: center; }
 .cr-dl--t8 .cr-dl__title, .cr-dl--t9 .cr-dl__title { font-size: 32px; } .cr-dl--t8 .cr-dl__title.lg { font-size: 36px; }
 /* phones: everything centred, photo 4:3, name and stock above it (items stretch like the board's; tag and clock sit centred) */
 .cr-dl--p5, .cr-dl--p9, .cr-dl--p10 { text-align: center; align-items: center; }
