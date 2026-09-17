@@ -294,13 +294,28 @@
     /* collection H1: same flip as the nav pills, on a slower clock. The box is sized to the visible word
        (both children are absolute) so the product-count badge stays put beside whichever word is showing. */
     var h1 = document.querySelector('.cr-colhead__title .cr-flip--fit');
-    if (h1) {
-      var sizeH1 = function () { var el = h1.classList.contains('is-b') ? h1.querySelector('.cr-flip__b') : h1.querySelector('.cr-flip__a'); h1.style.setProperty('--cr-w', el.getBoundingClientRect().width + 'px'); };
-      sizeH1(); window.addEventListener('resize', sizeH1);
-      new MutationObserver(sizeH1).observe(h1, { attributes: true, attributeFilter: ['class'] });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeH1);
-      schedule([h1], 1, [7000, 14000]);
+    if (h1) schedule([h1], 1, [7000, 14000]); // the box is sized by initTitleFit, which also runs without motion
+  }
+
+  /* Collection H1. The fitted flip box is sized to the visible word (its children are absolute, so it has no
+     width of its own), and the whole title steps its font size down until the real title and the count badge
+     share one line: on phones "SPORT & OUTDOORS" filled the width and pushed the badge onto a line of its own. */
+  function initTitleFit() {
+    var h1 = document.querySelector('.cr-colhead__title'), flip = h1 && h1.querySelector('.cr-flip--fit');
+    if (!h1 || !flip) return;
+    var badge = h1.querySelector('.cr-count'), title = flip.querySelector('.cr-flip__a');
+    function fit() {
+      var word = flip.classList.contains('is-b') ? flip.querySelector('.cr-flip__b') : title;
+      h1.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(h1).fontSize), avail = h1.clientWidth;
+      var need = function () { return title.getBoundingClientRect().width + (badge ? badge.getBoundingClientRect().width + size * 0.4 : 0); };
+      while (need() > avail && size > 24) { size = Math.max(24, size - 1); h1.style.fontSize = size + 'px'; }
+      flip.style.setProperty('--cr-w', word.getBoundingClientRect().width + 'px');
     }
+    fit();
+    window.addEventListener('resize', fit);
+    new MutationObserver(fit).observe(flip, { attributes: true, attributeFilter: ['class'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   }
 
   /* 6. Product page sets (cart-room-8.css). The header script has already put the set on <html>;
@@ -703,6 +718,6 @@
     });
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); initSearch(); }
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initTitleFit(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); initSearch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
