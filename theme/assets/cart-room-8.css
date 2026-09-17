@@ -382,3 +382,40 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   .cr-footer__payment svg { height: 2rem; }
   .cr-footer__legal { grid-column: 1 / -1; grid-row: 3; font-size: 1.1rem; }
 }
+
+/* ===== Join band: one arrow on every screen, and a straighter layout on tablets and mid-size desktops ======
+   The arrow is an SVG overlay on the grid; cart-room.js (initJoinArrow) measures the P.S. and the Join button
+   and draws the curve between them, so it lands on the button at any width. Beside the button (wide desktops)
+   it crosses the gap; below it (phones, tablets, 990–1399) it climbs from the note's top into the button's
+   underside. The old fixed-offset arrow only existed at >= 1300 and drifted as the columns resized. */
+.cr-join__grid { position: relative; }
+.cr-join__arrow { display: block; position: absolute; left: 0; top: 0; bottom: auto; width: 100%; height: 100%; pointer-events: none; overflow: visible; color: var(--cr-ink); }
+.cr-join__arrow path { stroke-width: 4; vector-effect: none; }
+.cr-join__arrow-shaft { transition: stroke-dashoffset 0.7s ease 0.2s; }
+.cr-join__arrow-head { opacity: 0; transition: opacity 0.2s ease 0.85s; }
+.cr-join__arrow.is-in .cr-join__arrow-head { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cr-join__arrow-shaft, .cr-join__arrow-head { transition: none; } }
+/* tablets: one left rail — the form, then the number with the note beside it, then the receipt — instead of a
+   left-aligned form over a centred number over a centred receipt */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .cr-join__grid { grid-template-columns: 1fr; gap: 3.6rem; justify-items: start; }
+  .cr-join__inner { max-width: 62rem; }
+  .cr-join__mid { grid-template-columns: auto 1fr; align-items: center; justify-items: start; text-align: left; gap: 2.8rem; margin-top: 1.2rem; }
+  .cr-join__big { font-size: 10rem; }
+  .cr-join__ps { font-size: 2.2rem; }
+  .cr-join .cr-receipt { max-width: 62rem; justify-self: start; transform: rotate(-0.8deg); margin-top: 1.2rem; }
+}
+/* 990–1399: two columns (form and note left, receipt right); the note sits a little lower so the arrow has room to climb */
+@media screen and (min-width: 990px) and (max-width: 1399px) { .cr-join__mid { margin-top: 2.4rem; } }
+/* 1300–1399 used to get the three-column layout, which squeezed the form to ~39rem and wrapped the title: keep two columns */
+@media screen and (min-width: 1300px) and (max-width: 1399px) {
+  .cr-join__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: 'form receipt' 'mid receipt'; gap: 2.4rem 4.8rem; }
+  .cr-join__mid { grid-template-columns: auto 1fr; justify-items: start; text-align: left; gap: 2.4rem; padding-left: 0; }
+  .cr-join__big { font-size: 11rem; }
+}
+/* three columns from 1400: a shorter note and less padding in the middle leave the receipt at least 36rem, so its lines stop wrapping */
+@media screen and (min-width: 1400px) {
+  .cr-join__grid { grid-template-columns: minmax(0, 46rem) minmax(0, max-content) minmax(36rem, 1fr); }
+  .cr-join__mid { padding-left: 6rem; }
+  .cr-join__ps { max-width: 28ch; }
+}

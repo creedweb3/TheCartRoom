@@ -33,10 +33,7 @@
             <div class="cr-join__big" aria-hidden="true">{{ section.settings.big | escape }}{%- if section.settings.big_sub != blank -%}<small>{{ section.settings.big_sub | escape }}</small>{%- endif -%}</div>
           {%- endif -%}
           {%- if section.settings.ps != blank -%}
-            <p class="cr-join__ps">
-              <svg class="cr-join__arrow" viewBox="0 0 126 90" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M120 42 C 96 51, 56 45, 14 16"/><path d="M20 33 L14 16 L31 16"/></svg>
-              {{ section.settings.ps | escape }}
-            </p>
+            <p class="cr-join__ps">{{ section.settings.ps | escape }}</p>
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -68,6 +65,12 @@
           <div class="cr-receipt__barcode" aria-hidden="true"></div>
           <p class="cr-receipt__thanks">{{ section.settings.thanks | escape }}</p>
         </div>
+      {%- endif -%}
+
+      {%- comment -%} The arrow from the P.S. to the Join button. Its paths are drawn by cart-room.js (initJoinArrow) from the
+          measured positions of the two, so it lands on the button at any width; without JS nothing is drawn. {%- endcomment -%}
+      {%- if section.settings.ps != blank -%}
+        <svg class="cr-join__arrow" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="cr-join__arrow-shaft" d=""/><path class="cr-join__arrow-head" d=""/></svg>
       {%- endif -%}
     </div>
   </div>

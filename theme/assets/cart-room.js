@@ -455,6 +455,69 @@
     new MutationObserver(setupRelated).observe(recs, { childList: true });
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); }
+  /* 7. Join band: the arrow from the P.S. to the Join button is drawn from where the two actually are, so it
+     lands on the button at any width. Beside the button it crosses the gap to the button's right edge; below
+     it (phones, tablets, two-column desktops) it climbs from the note's top into the button's underside.
+     Redrawn whenever the grid or its columns change size. */
+  function initJoinArrow() {
+    var grid = document.querySelector('.cr-join__grid');
+    var arrow = grid && grid.querySelector(':scope > .cr-join__arrow');
+    var btn = grid && grid.querySelector('.cr-join__form button');
+    var ps = grid && grid.querySelector('.cr-join__ps');
+    var shaft = arrow && arrow.querySelector('.cr-join__arrow-shaft'), head = arrow && arrow.querySelector('.cr-join__arrow-head');
+    if (!grid || !arrow || !btn || !ps || !shaft || !head) return;
+    var inView = reduceMotion || !('IntersectionObserver' in window);
+    var f = function (n) { return n.toFixed(1); };
+
+    function draw() {
+      var g = grid.getBoundingClientRect();
+      if (!g.width || !g.height) return;
+      var rel = function (r) { return { l: r.left - g.left, t: r.top - g.top, r: r.right - g.left, b: r.bottom - g.top, cx: (r.left + r.right) / 2 - g.left, cy: (r.top + r.bottom) / 2 - g.top, h: r.height }; };
+      var B = rel(btn.getBoundingClientRect()), P = rel(ps.getBoundingClientRect());
+      arrow.setAttribute('viewBox', '0 0 ' + f(g.width) + ' ' + f(g.height));
+      var s, e, c1, c2;
+      if (P.l >= B.r + 40) {
+        // side: from the note's left edge across the gap, bowing down a little, into the button's right edge
+        s = { x: P.l - 4, y: P.t + P.h * 0.42 }; e = { x: B.r + 12, y: B.cy };
+        var dx = s.x - e.x;
+        c1 = { x: s.x - dx * 0.35, y: s.y + 26 }; c2 = { x: e.x + dx * 0.4, y: e.y + 30 };
+      } else {
+        // up: from the note's top, out to the right and up, hooking in under the button
+        s = { x: Math.min(P.r - 24, B.cx + 90), y: P.t - 2 }; e = { x: B.cx, y: B.b + 10 };
+        var dy = s.y - e.y;
+        c1 = { x: s.x + 30, y: s.y - dy * 0.6 }; c2 = { x: e.x + 30, y: e.y + dy * 0.6 };
+      }
+      shaft.setAttribute('d', 'M' + f(s.x) + ' ' + f(s.y) + ' C ' + f(c1.x) + ' ' + f(c1.y) + ', ' + f(c2.x) + ' ' + f(c2.y) + ', ' + f(e.x) + ' ' + f(e.y));
+      // the head follows the curve's final tangent
+      var ang = Math.atan2(e.y - c2.y, e.x - c2.x), L = 16, a = Math.PI / 6;
+      head.setAttribute('d', 'M' + f(e.x - L * Math.cos(ang - a)) + ' ' + f(e.y - L * Math.sin(ang - a)) + ' L' + f(e.x) + ' ' + f(e.y) + ' L' + f(e.x - L * Math.cos(ang + a)) + ' ' + f(e.y - L * Math.sin(ang + a)));
+      // the shaft draws itself in the first time the band scrolls into view
+      var len = shaft.getTotalLength();
+      shaft.style.strokeDasharray = len;
+      shaft.style.strokeDashoffset = inView ? 0 : len;
+      if (inView) arrow.classList.add('is-in');
+    }
+
+    // already on screen at load: draw it settled (same rule as the stamps), otherwise wait for the scroll
+    if (!inView) { var r0 = ps.getBoundingClientRect(); if (r0.top < window.innerHeight && r0.bottom > 0) inView = true; }
+    draw();
+    if (!inView) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        inView = true; draw(); io.disconnect();
+      }, { threshold: 0.3 });
+      io.observe(ps);
+    }
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(draw);
+      [grid, btn, ps].forEach(function (el) { ro.observe(el); });
+    } else {
+      window.addEventListener('resize', draw);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    window.addEventListener('load', draw);
+  }
+
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); initJoinArrow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
