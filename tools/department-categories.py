@@ -141,7 +141,8 @@ SUBCATEGORIES = {
     "deals-gifts-under-10": [],                     # price rule below
     "deals-gifts-gift-sets": ["ae-3-1", "hb-3-2-2", "hb-3-20", "bt-2"],
     "deals-gifts-party-celebrations": ["ae-3-2", "ae-3-3"],
-    "deals-gifts-clearance": [],                    # compare-at rule below
+    "deals-gifts-clearance": [],                    # tags only: Shopify's "compare-at is set" rule also matches
+                                                    # compare-at == price, which every Collective import has
     # seasonal
     "seasonal-christmas": ["hg-3-58-1", "hg-3-58-2", "hg-3-58-3", "hg-3-58-5", "hg-3-58-6", "hg-3-58-7",
                            "hg-3-58-8", "hg-3-58-9", "hg-3-58-11", "hg-3-58-12", "hg-3-58-13"],
@@ -153,7 +154,6 @@ SUBCATEGORIES = {
 EXTRA_RULES = {
     "deals-gifts": ['{ column: VARIANT_PRICE, relation: LESS_THAN, condition: "10" }'],
     "deals-gifts-under-10": ['{ column: VARIANT_PRICE, relation: LESS_THAN, condition: "10" }'],
-    "deals-gifts-clearance": ['{ column: IS_PRICE_REDUCED, relation: IS_SET, condition: "" }'],
 }
 
 
