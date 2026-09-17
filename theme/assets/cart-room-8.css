@@ -45,6 +45,9 @@ html[data-pdp-set] .product__info-container > .cr-dispatch, html[data-pdp-set] .
 
 /* skin-only furniture, off by default */
 .cr-details__nav, .cr-details__tabs, .cr-details__labelhead, .cr-details__tabbtn, .cr-detail__slim { display: none; }
+/* the label skin's two stacks exist at every width (cart-room.js builds them); below the skin they are plain columns of cards */
+.cr-details__stack { display: grid; gap: 2.4rem; align-content: start; }
+.cr-details__stack:empty { display: none; }
 /* on the product page the eyebrow sits above the title, as on the demo boards */
 html[data-pdp-set] .cr-details .cr-section__title, html[data-pdp-set] .cr-related__inner .cr-section__title { display: block; }
 html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set] .cr-related__inner .cr-section__head .cr-eyebrow { margin: 0 0 1rem; }
@@ -64,7 +67,8 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 
 }
 
-@media screen and (min-width: 990px) {
+/* the details skins want real desktop width: an iPad in landscape (1024px) keeps the two-column grid below */
+@media screen and (min-width: 1200px) {
   /* ===== DETAILS: wall — round 7's grid, pulled tighter and tilted a touch more ===== */
   html[data-pdp-details="wall"] .cr-details__grid { gap: 1.8rem 1.4rem; }
   html[data-pdp-details="wall"] .cr-detail:nth-child(odd) { rotate: 1deg; }
@@ -147,6 +151,14 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   html[data-pdp-details="bento"] .cr-detail[data-cr-card="faq"], html[data-pdp-details="bento"] .cr-detail[data-cr-card="deliv"], html[data-pdp-details="bento"] .cr-detail[data-cr-card="size"] { grid-column: span 2; }
   html[data-pdp-details="bento"] .cr-detail[data-cr-card="deliv"] .cr-detail__pair { grid-template-columns: 1fr 1fr; }
 
+}
+
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  /* details between 990 and 1199: the plain two-column grid; a card left alone on the last row spreads (cart-room.js) */
+  .cr-details__grid > .cr-detail.is-lone { grid-column: 1 / -1; }
+}
+
+@media screen and (min-width: 990px) {
   /* ===== TRUST: band colours per skin (the band itself is torn: .cr-band in cart-room-5.css) ===== */
   html[data-pdp-trust="grid"] .cr-trust, html[data-pdp-trust="slim"] .cr-trust { --tear-bg: var(--cr-paper); --tear-tx: var(--cr-dots); }
   html[data-pdp-trust="rosettes"] .cr-trust, html[data-pdp-trust="receipt"] .cr-trust { --tear-bg: var(--cr-cream); --tear-tx: var(--cr-dots); }
@@ -321,6 +333,8 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   html[data-pdp-buy="ticket"] .product__info-container variant-selects .product-form__input--pill { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1.4rem 0 1.4rem 10rem; min-height: 6.8rem; border-bottom: 0.2rem dashed var(--cr-ink); max-width: none; }
   html[data-pdp-buy="ticket"] .product__info-container variant-selects .product-form__input--pill .form__label { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 8.8rem; margin: 0; padding: 0; line-height: 1.2; }
   html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity { margin-top: -2rem !important; display: flex; align-items: center; gap: 1rem; padding: 1.4rem 2rem; border: var(--cr-line) solid var(--cr-ink); border-top: 0; border-radius: 0 0 var(--cr-radius) var(--cr-radius); background: var(--cr-cream); max-width: none; }
+  /* a single-variant product has no picker to sit under: the quantity row is the whole ticket */
+  html[data-pdp-buy="ticket"] .product__info-container:not(:has(variant-selects)) .product-form__quantity { margin-top: 0 !important; border-top: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); }
   html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity .form__label { flex: 0 0 8.8rem; margin: 0; }
   html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity .price-per-item__container { flex: 1; }
   html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity .quantity__rules { flex-basis: 100%; }
