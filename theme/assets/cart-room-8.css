@@ -446,7 +446,7 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 /* ===== Deal cards: the layout board's eight, each its own DOM (snippets/cart-room-deal-card.liquid) so the site is
    the board 1:1. Sizes are the board's, in px. One card shows per session set (html[data-deal], drawn in the header)
    and screen size: a = D10 · T8 · P5, b = D4 · T9 · P10, c = D9 · T8 · P9; no data-deal (no JS) shows set a. The
-   photo frame is the session's (html[data-deal-frame]): stamp by default, sticker with tape on tablet and desktop. */
+   photo frame is the board's for each card: sticker with tape on D4 and T9, postage stamp on the rest. */
 .cr-dl { display: none; position: relative; z-index: 2; background: var(--cr-yellow); border: 3px solid var(--cr-ink); border-radius: 14px; box-shadow: 8px 8px 0 var(--cr-red), 12px 12px 0 var(--cr-ink); padding: 32px; gap: 24px 40px; color: var(--cr-ink); font-family: var(--cr-body); font-size: 16px; line-height: normal; letter-spacing: 0; }
 .cr-dl, .cr-dl * { box-sizing: border-box; }
 .cr-dl a { text-decoration: none; } .cr-dl__title a, .cr-dl__link { color: var(--cr-ink); }
@@ -469,14 +469,12 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-dl__media > a { display: block; width: 100%; height: 100%; border: 3px solid var(--cr-ink); overflow: hidden; background: var(--cr-paper); }
 .cr-dl__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cr-dl__media .cr-mark { display: block; width: 50%; margin: 0 auto; opacity: 0.3; }
-@media screen and (min-width: 750px) {
-  /* the sticker: white mount, rounded, hard shadow, two strips of red tape */
-  html[data-deal-frame="sticker"] .cr-dl__media { background: var(--cr-paper); padding: 12px; border: 3px solid var(--cr-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--cr-ink); transform: rotate(-3deg); }
-  html[data-deal-frame="sticker"] .cr-dl__media > a { border: 0; border-radius: 12px; }
-  html[data-deal-frame="sticker"] .cr-dl__media::before, html[data-deal-frame="sticker"] .cr-dl__media::after { content: ""; position: absolute; width: 30%; max-width: 96px; height: 26px; background: rgba(230, 59, 46, 0.88); border: 1px dashed rgba(17, 17, 17, 0.45); z-index: 2; pointer-events: none; }
-  html[data-deal-frame="sticker"] .cr-dl__media::before { left: -18px; top: -10px; transform: rotate(-8deg); }
-  html[data-deal-frame="sticker"] .cr-dl__media::after { right: -18px; bottom: -10px; transform: rotate(-8deg); }
-}
+/* the sticker (D4, T9): white mount, rounded, hard shadow, two strips of red tape */
+.cr-dl--d4 .cr-dl__media, .cr-dl--t9 .cr-dl__media { background: var(--cr-paper); padding: 12px; border: 3px solid var(--cr-ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--cr-ink); transform: rotate(-3deg); }
+.cr-dl--d4 .cr-dl__media > a, .cr-dl--t9 .cr-dl__media > a { border: 0; border-radius: 12px; }
+.cr-dl--d4 .cr-dl__media::before, .cr-dl--d4 .cr-dl__media::after, .cr-dl--t9 .cr-dl__media::before, .cr-dl--t9 .cr-dl__media::after { content: ""; position: absolute; width: 30%; max-width: 96px; height: 26px; background: rgba(230, 59, 46, 0.88); border: 1px dashed rgba(17, 17, 17, 0.45); z-index: 2; pointer-events: none; }
+.cr-dl--d4 .cr-dl__media::before, .cr-dl--t9 .cr-dl__media::before { left: -18px; top: -10px; transform: rotate(-8deg); }
+.cr-dl--d4 .cr-dl__media::after, .cr-dl--t9 .cr-dl__media::after { right: -18px; bottom: -10px; transform: rotate(-8deg); }
 
 /* the pieces */
 .cr-dl__title { font-family: var(--cr-display); font-weight: 400; text-transform: uppercase; line-height: 0.95; margin: 0; font-size: 40px; letter-spacing: 0.01em; color: var(--cr-ink); }
@@ -532,7 +530,7 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-dl__barprice { font-family: var(--cr-display); font-size: 28px; line-height: normal; color: var(--cr-yellow); }
 .cr-dl__tap { font-family: var(--cr-display); font-size: 14px; line-height: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cr-yellow); }
 /* the cream till (D4) */
-.cr-dl__till { background: var(--cr-cream); border: 3px solid var(--cr-ink); border-radius: 11px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cr-dl__till { background: var(--cr-cream); border: 3px solid var(--cr-ink); border-radius: 11px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; align-self: start; }
 .cr-dl__till .cr-dl__btn.wide { margin-top: 2px; }
 /* phones: no buttons, the whole card is the tap */
 .cr-dl__hit { display: none; }
