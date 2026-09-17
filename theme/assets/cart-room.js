@@ -537,7 +537,7 @@
      spreads it across both columns. Wide cards restart the row count. */
   function initDetailsLone() {
     var grid = document.querySelector('.cr-details__grid');
-    var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll(':scope > .cr-detail')) : [];
+    var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.cr-detail')) : []; // the label skin nests them in stacks
     if (!cards.length) return;
     var inRow = 0;
     cards.forEach(function (c) { c.classList.remove('is-lone'); inRow = c.classList.contains('cr-detail--wide') ? 0 : (inRow + 1) % 2; });

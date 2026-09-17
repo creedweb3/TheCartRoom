@@ -45,9 +45,9 @@ html[data-pdp-set] .product__info-container > .cr-dispatch, html[data-pdp-set] .
 
 /* skin-only furniture, off by default */
 .cr-details__nav, .cr-details__tabs, .cr-details__labelhead, .cr-details__tabbtn, .cr-detail__slim { display: none; }
-/* the label skin's two stacks exist at every width (cart-room.js builds them); below the skin they are plain columns of cards */
-.cr-details__stack { display: grid; gap: 2.4rem; align-content: start; }
-.cr-details__stack:empty { display: none; }
+/* the label skin's two stacks exist at every width (cart-room.js builds them); below the skin they dissolve so the
+   cards sit in the grid themselves and the wide description still spans it */
+.cr-details__stack { display: contents; }
 /* on the product page the eyebrow sits above the title, as on the demo boards */
 html[data-pdp-set] .cr-details .cr-section__title, html[data-pdp-set] .cr-related__inner .cr-section__title { display: block; }
 html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set] .cr-related__inner .cr-section__head .cr-eyebrow { margin: 0 0 1rem; }
