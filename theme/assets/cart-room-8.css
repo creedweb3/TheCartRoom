@@ -501,6 +501,11 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-dl__dots span + span::before { content: "\00b7"; margin: 0 10px; opacity: 0.6; }
 .cr-dl__stock { align-self: flex-start; display: inline-block; font-family: var(--cr-display); text-transform: uppercase; font-size: 13px; line-height: normal; letter-spacing: 0.04em; background: var(--cr-red); color: var(--cr-paper); border: 2px solid var(--cr-ink); border-radius: 6px; padding: 5px 10px 3px; box-shadow: 2px 2px 0 var(--cr-ink); transform: rotate(-1.5deg); margin: 0; }
 .cr-dl__clockrow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* the tag's rotating lines (cart-room.js initDealLines): shake & pop out, pop in, like the department nicknames */
+.cr-dl__stock.is-out { animation: cr-dl-out 0.45s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.cr-dl__stock.is-in { animation: cr-dl-in 0.5s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+@keyframes cr-dl-out { 0% { transform: rotate(-1.5deg); opacity: 1; } 20% { transform: translateX(-4px) rotate(-4deg); } 40% { transform: translateX(4px) rotate(2deg); } 65% { transform: scale(1.12) rotate(-1.5deg); opacity: 1; } 100% { transform: scale(0) rotate(-1.5deg); opacity: 0; } }
+@keyframes cr-dl-in { 0% { transform: scale(0) rotate(-1.5deg); opacity: 0; } 70% { transform: scale(1.15) rotate(-1.5deg); opacity: 1; } 100% { transform: rotate(-1.5deg); opacity: 1; } }
 /* the clock tiles */
 .cr-dl .cr-timer { display: flex; align-items: center; gap: 10px; margin: 0; grid-area: auto; } /* cart-room-5 gives the old phone card's clock a named area; none here */
 .cr-dl .cr-timer__cell { min-width: 64px; text-align: center; background: var(--cr-ink); color: var(--cr-paper); border: 0; border-radius: 8px; padding: 8px 6px 6px; font-size: 16px; line-height: normal; }

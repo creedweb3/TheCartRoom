@@ -54,7 +54,7 @@
     -%}
     {%- for layout in layouts -%}
       {%- assign fid = deal_form_id | append: '-' | append: layout -%}
-      {%- render 'cart-room-deal-card', layout: layout, product: product, saving: saving, perks: perks, qty: qty, settings: section.settings, form_id: fid, section_id: section.id -%}
+      {%- render 'cart-room-deal-card', layout: layout, product: product, saving: saving, perks: perks, qty: qty, cfg: section.settings, form_id: fid, section_id: section.id -%}
     {%- endfor -%}
   </div>
 </section>
@@ -91,6 +91,7 @@
     { "type": "text", "id": "perk_2", "default": "Free UK delivery over £25, tracked", "label": "Perk 2" },
     { "type": "text", "id": "perk_3", "default": "30-day returns, refund in 5 working days", "label": "Perk 3" },
     { "type": "range", "id": "low_stock", "min": 0, "max": 50, "step": 1, "default": 12, "label": "Show “only N left” at or below" },
+    { "type": "textarea", "id": "deal_lines", "label": "Red tag lines when stock isn't low", "info": "One per line; the tag rotates through them every few seconds. Leave empty to hide the tag.", "default": "A win is a win\nGone at midnight\nOne day, one price\nStock won't last forever\nNo code needed\nTested by us first\nToday only, then it's gone\nBack tomorrow with a new one\nPriced for today\nDon't sleep on it" },
     { "type": "text", "id": "receipt_label", "default": "Delivery", "label": "Phone receipt: third row label" },
     { "type": "text", "id": "receipt_line", "default": "Free over £25, tracked", "label": "Phone receipt: third row" },
     { "type": "text", "id": "link_label", "default": "See all deals", "label": "Second button label" },

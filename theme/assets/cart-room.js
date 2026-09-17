@@ -735,6 +735,32 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initTitleFit(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); initSearch(); initDealTitleFit(); }
+  /* Deal tag lines: when there is no real stock count the red tag carries the section's lines and turns them
+     over every few seconds, shake-and-pop like the department nicknames. Only the card on screen runs. */
+  function initDealLines() {
+    var tags = document.querySelectorAll('.cr-dl__stock[data-cr-lines]');
+    if (!tags.length) return;
+    function rnd(lo, hi) { return lo + Math.random() * (hi - lo); }
+    tags.forEach(function (tag) {
+      var lines = tag.getAttribute('data-cr-lines').split('|').filter(Boolean);
+      if (lines.length < 2) return;
+      var i = 0;
+      function next() { var n; do { n = Math.floor(Math.random() * lines.length); } while (n === i); i = n; return lines[n]; }
+      function shown() { return tag.getClientRects().length > 0 && document.visibilityState === 'visible'; }
+      function turn() {
+        if (!shown()) { setTimeout(turn, 1500); return; }
+        if (reduceMotion) { tag.textContent = next(); setTimeout(turn, rnd(4000, 6000)); return; }
+        tag.classList.remove('is-in'); tag.classList.add('is-out');
+        setTimeout(function () {
+          tag.textContent = next();
+          tag.classList.remove('is-out'); tag.classList.add('is-in');
+          setTimeout(turn, rnd(3500, 5500));
+        }, 450);
+      }
+      setTimeout(turn, rnd(3000, 5000));
+    });
+  }
+
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initTitleFit(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); initSearch(); initDealTitleFit(); initDealLines(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -43,7 +43,8 @@
         "placeholder_title": "Today’s deal drops at 9 am",
         "text": "<p>One thing, one day, one silly price. Resets at midnight.</p>",
         "link_label": "See all deals",
-        "link_url": "shopify://collections/selling-now"
+        "link_url": "shopify://collections/selling-now",
+        "deal_lines": "A win is a win\nGone at midnight\nOne day, one price\nStock won't last forever\nNo code needed\nTested by us first\nToday only, then it's gone\nBack tomorrow with a new one\nPriced for today\nDon't sleep on it"
       }
     },
     "newin": {

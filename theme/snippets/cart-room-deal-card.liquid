@@ -3,20 +3,36 @@
   the same class roles, so the CSS in cart-room-8.css ("Deal cards") is the board's CSS with the site's pieces in it.
   The section renders all eight and CSS shows the one for this session's set at this screen size.
     layout  d10 | d4 | d9 | t8 | t9 | p5 | p9 | p10
-    product, saving (%), perks (li html or ''), qty (int, 0 = not tracked), settings (section.settings), form_id, section_id
+    product, saving (%), perks (li html or ''), qty (int, 0 = not tracked), cfg (section.settings; not 'settings', that name is the theme's own settings object), form_id, section_id
 {%- endcomment -%}
 {%- liquid
-  assign s = settings
+  assign s = cfg
   assign has_product = false
   if product != blank
     assign has_product = true
   endif
   assign stock_line = ''
+  assign stock_lines = ''
   if has_product
     if qty > 0 and qty <= s.low_stock
       assign stock_line = 'Only ' | append: qty | append: ' left at this price'
     elsif product.available == false
       assign stock_line = 'Gone for today &mdash; back tomorrow'
+    elsif s.deal_lines != blank
+      comment
+        no real count to show: the red tag rotates through the section's lines instead (cart-room.js initDealLines)
+      endcomment
+      assign line_list = s.deal_lines | strip | newline_to_br | split: '<br />'
+      assign stock_lines = ''
+      for line in line_list
+        assign l = line | strip | escape
+        if l != blank
+          if stock_line == ''
+            assign stock_line = l
+          endif
+          assign stock_lines = stock_lines | append: l | append: '|'
+        endif
+      endfor
     endif
   endif
   assign perk_spans = ''
@@ -49,7 +65,7 @@
 {%- capture text -%}{%- if s.text != blank -%}<div class="cr-dl__text">{{ s.text }}</div>{%- endif -%}{%- endcapture -%}
 {%- capture text_lg -%}{%- if s.text != blank -%}<div class="cr-dl__text lg">{{ s.text }}</div>{%- endif -%}{%- endcapture -%}
 {%- capture perks_list -%}{%- if perks != '' -%}<ul class="cr-dl__perks">{{ perks }}</ul>{%- endif -%}{%- endcapture -%}
-{%- capture stock -%}{%- if stock_line != '' -%}<span class="cr-dl__stock">{{ stock_line }}</span>{%- endif -%}{%- endcapture -%}
+{%- capture stock -%}{%- if stock_line != '' -%}<span class="cr-dl__stock"{% if stock_lines != '' %} data-cr-lines="{{ stock_lines }}"{% endif %}>{{ stock_line }}</span>{%- endif -%}{%- endcapture -%}
 
 {%- capture timer -%}
   <div class="cr-timer cr-dl__timer" data-cr-timer role="timer" aria-label="Time left on this deal">
