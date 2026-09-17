@@ -439,7 +439,7 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-searchmore { text-align: center; margin: 3.2rem 0 0; }
 [data-cr-search-results]:empty { display: none; }
 
-/* ===== Deal of the day: the picture fills its frame, and the words side gets the perks and a stock line ===== */
+/* ===== Deal of the day: the picture fills its frame, and on desktop the words side gets the perks and a stock line ===== */
 .cr-deal__media > a { display: block; width: 100%; height: 100%; } /* the link was shrink-wrapping the picture to its natural size */
 .cr-deal__media img { object-fit: cover; }
 .cr-deal__perks { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.7rem 2rem; font-size: 1.5rem; line-height: 1.35; color: var(--cr-ink); }
@@ -452,12 +452,8 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   .cr-deal .rte { font-size: 1.7rem; max-width: 52ch; }
   .cr-deal__title { margin-bottom: 1.4rem; }
 }
-@media screen and (max-width: 749px) {
-  /* the phone deal is a named-area grid with the words' wrapper set to display: contents (cart-room-5.css); give the new pieces a row */
-  .cr-deal { grid-template-areas: 'media title' 'media prices' 'media text' 'perks perks' 'stock stock' 'timer timer' 'cta cta'; }
-  .cr-deal__perks { grid-area: perks; margin: 0.4rem 0 0; font-size: 1.4rem; }
-  .cr-deal__stock { grid-area: stock; justify-self: start; margin: 0.4rem 0 0; }
-}
+/* desktop only: the band had the room to spare there; tablets and phones keep the deal as it was */
+@media screen and (max-width: 989px) { .cr-deal__perks, .cr-deal__stock { display: none; } }
 
 /* ===== "New" on a card is a badge now, not a faint stamp: red like Save, top-left like Sold out ===== */
 .cr-card__stamp--new { left: 0.8rem; top: 0.8rem; right: auto; bottom: auto; padding: 0.5rem 1rem 0.3rem; background: var(--cr-red); color: var(--cr-paper); border: 0.2rem solid var(--cr-ink); border-radius: 0.6rem; box-shadow: 0.2rem 0.2rem 0 var(--cr-ink); font-size: 1.3rem; letter-spacing: 0.04em; transform: rotate(-6deg); mix-blend-mode: normal; opacity: 1; }
