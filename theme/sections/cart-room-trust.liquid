@@ -9,8 +9,9 @@
     assign is_uk = true
   endif
 -%}
-<section class="cr-trust">
+<section class="cr-trust cr-band">
   <div class="page-width">
+    <div class="cr-trust__rhead" aria-hidden="true"><span class="cr-display">{{ shop.name | escape }} &middot; Receipt of trust</span></div>
     <ul class="cr-trust__grid list-unstyled" role="list">
       {%- for block in section.blocks -%}
         {%- if block.settings.show == 'uk' and is_uk == false -%}{%- continue -%}{%- endif -%}
@@ -54,6 +55,7 @@
         </li>
       {%- endfor -%}
     </ul>
+    <div class="cr-trust__rtotal" aria-hidden="true"><span class="cr-display">Total: peace of mind</span><span class="cr-display">{{ 0 | money }}</span></div>
 
     {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
       <div class="cr-trust__pay">

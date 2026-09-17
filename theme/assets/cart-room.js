@@ -303,6 +303,158 @@
     }
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); }
+  /* 6. Product page sets (cart-room-8.css). The header script has already put the set on <html>;
+     this wires the parts a skin cannot do in CSS: the details tabs, the two sideways strips, and the
+     "goes with" bundle / tick-list adds (one /cart/add.js call with several lines, then Origin's own
+     cart notification is refreshed exactly the way product-form.js does it). */
+  function initPdp() {
+    var html = document.documentElement;
+    if (!html.hasAttribute('data-pdp-set')) return;
+
+    // arrows that step a horizontal track by two cards
+    function scroller(nav, track) {
+      if (!nav || !track) return;
+      nav.querySelectorAll('[data-cr-scroll]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = track.firstElementChild;
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+          var step = card ? card.getBoundingClientRect().width + gap : 300;
+          var max = track.scrollWidth - track.clientWidth;
+          var to = Math.max(0, Math.min(max, Math.round(track.scrollLeft / step) * step + step * 2 * parseInt(btn.dataset.crScroll, 10)));
+          track.scrollTo({ left: to, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      });
+    }
+
+    // format pennies the way the shop formats the sample price next to it (symbol, separators, decimals)
+    // (the sample is the visible price text of a card: symbol, separators and decimals come from it, words like "From" do not)
+    function moneyLike(sample, cents) {
+      var m = (sample || '').match(/(\S{0,4}?)([0-9][0-9.,]*[0-9]|[0-9])(\S{0,4})/);
+      if (!m) return (cents / 100).toFixed(2);
+      var num = m[2], dec = /[.,][0-9]{2}$/.test(num) ? num.charAt(num.length - 3) : '';
+      var thou = dec === ',' ? '.' : ',';
+      var whole = String(Math.floor(cents / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, thou);
+      return m[1] + (dec ? whole + dec + ('0' + (cents % 100)).slice(-2) : whole) + m[3];
+    }
+    function priceText(card) { var el = card && card.querySelector('.price-item--last, .price-item--regular, .cr-card__price'); return el ? el.textContent.trim() : ''; }
+
+    // several lines in one go, then hand the response to Origin's cart notification / drawer
+    function addItems(items, btn) {
+      if (!items.length || btn.classList.contains('loading')) return;
+      btn.classList.add('loading'); btn.setAttribute('aria-disabled', 'true');
+      var cart = document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+      var body = { items: items };
+      if (cart && cart.getSectionsToRender) { body.sections = cart.getSectionsToRender().map(function (s) { return s.id; }); body.sections_url = location.pathname; }
+      var url = (window.routes && window.routes.cart_add_url) || '/cart/add';
+      fetch(url + (/\.js$/.test(url) ? '' : '.js'), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/javascript' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res.status) { console.error(res.description || res.message); return; }
+          if (res.items && res.items.length) res.key = res.items[0].key;
+          if (window.publish && window.PUB_SUB_EVENTS) publish(PUB_SUB_EVENTS.cartUpdate, { source: 'product-form', productVariantId: items[0].id, cartData: res });
+          if (cart && cart.renderContents) cart.renderContents(res);
+        })
+        .catch(function (e) { console.error(e); })
+        .finally(function () { btn.classList.remove('loading'); btn.removeAttribute('aria-disabled'); });
+    }
+
+    /* the square photo frame: a photo that is roughly square fills it (a 4:5 shot loses a thin band top and bottom); one that is
+       clearly wider or taller is shown whole on white instead of being cropped to a quarter of itself. Runs on
+       every photo as it loads, including the ones Origin swaps in on a variant change. Frames that already show
+       the cut-out (diecut, paper) are left alone. */
+    function fitPhoto(img) {
+      var frame = html.dataset.pdpFrame;
+      if (frame === 'diecut' || frame === 'paper') return;
+      if (!img.naturalWidth || !img.naturalHeight) return;
+      var ratio = img.naturalWidth / img.naturalHeight;
+      img.style.objectFit = ratio > 0.66 && ratio < 1.5 ? 'cover' : 'contain'; // 4:5 / 5:4 and squarer fill; panoramas and tall crops show whole
+    }
+    document.querySelectorAll('product-info .product-media-container img').forEach(function (img) { if (img.complete) fitPhoto(img); });
+    document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest && t.closest('product-info .product-media-container')) fitPhoto(t); }, true);
+
+    /* details: tabs + strip */
+    var det = document.querySelector('.cr-details');
+    if (det) {
+      var tabs = det.querySelectorAll('[data-cr-tab]'), cards = det.querySelectorAll('[data-cr-card]');
+      var show = function (key) {
+        tabs.forEach(function (b) { var on = b.dataset.crTab === key; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+        cards.forEach(function (c) { c.classList.toggle('is-on', c.dataset.crCard === key); });
+      };
+      tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.crTab); }); });
+      if (tabs.length) show(tabs[0].dataset.crTab);
+      // the size-chart link in the buy box lands on the size tab when tabs are on
+      document.querySelectorAll('a[href="#cr-size-chart"]').forEach(function (a) { a.addEventListener('click', function () { if (html.dataset.pdpDetails === 'tabs') show('size'); }); });
+      scroller(det.querySelector('.cr-details__nav'), det.querySelector('.cr-details__grid'));
+      // label skin: the words stack down the left, the data stacks down the cream right, each its own column
+      if (html.dataset.pdpDetails === 'label') {
+        var grid = det.querySelector('.cr-details__grid'), stacks = { a: ['desc', 'why', 'faq'], b: ['specs', 'inbox', 'size'] };
+        var deliv = grid.querySelector('[data-cr-card="deliv"]');
+        Object.keys(stacks).forEach(function (k) {
+          var col = document.createElement('div');
+          col.className = 'cr-details__stack cr-details__stack--' + k;
+          stacks[k].forEach(function (key) { var c = grid.querySelector('[data-cr-card="' + key + '"]'); if (c) col.appendChild(c); });
+          grid.insertBefore(col, deliv);
+        });
+        var firstQ = grid.querySelector('.cr-detail__faq details');
+        if (firstQ) firstQ.open = true;
+      }
+    }
+
+    /* goes with: recommendations arrive by fetch, so set up on every swap */
+    var wrap = document.querySelector('.cr-related-wrap'), recs = wrap && wrap.querySelector('product-recommendations');
+    if (!recs) return;
+    var skin = html.dataset.pdpRelated;
+    function setupRelated() {
+      var track = recs.querySelector('.cr-related__cards');
+      if (!track || track.dataset.crReady) return;
+      track.dataset.crReady = '1';
+      scroller(recs.querySelector('.cr-related__nav'), track);
+
+      if (skin === 'bundle') {
+        // bundle-able cards first (single variant, in stock), then this product in front and the total at the end
+        track.querySelectorAll('.cr-card[data-nobundle]').forEach(function (c) { track.appendChild(c); });
+        var selfT = wrap.querySelector('.cr-related__self'), totalT = wrap.querySelector('.cr-related__total');
+        var self = selfT && selfT.content.querySelector('.cr-card');
+        if (self) { self = self.cloneNode(true); self.classList.add('cr-card--self'); track.insertBefore(self, track.firstChild); }
+        var box = totalT && totalT.content.firstElementChild;
+        if (box) { box = box.cloneNode(true); track.appendChild(box); }
+        // this product always goes in (its variant is read from the buy box at click time), plus the first three bundle-able picks
+        var picks = (self ? [self] : []).concat(Array.prototype.slice.call(track.querySelectorAll('.cr-card:not(.cr-card--self):not([data-nobundle])'), 0, 3));
+        if (box) {
+          var sum = picks.reduce(function (t, c) { return t + (parseInt(c.dataset.price, 10) || 0); }, 0);
+          var sample = priceText(self || picks[0]);
+          box.querySelector('[data-cr-bundle-count]').textContent = picks.length;
+          box.querySelector('[data-cr-bundle-total]').textContent = moneyLike(sample, sum);
+          box.querySelector('[data-cr-add-bundle]').addEventListener('click', function () {
+            // this product goes in as whatever the buy box has selected right now
+            var chosen = document.querySelector('product-info form[data-type="add-to-cart-form"] input[name="id"]');
+            addItems(picks.map(function (c) { return { id: parseInt(c === self && chosen ? chosen.value : c.dataset.variant, 10), quantity: 1 }; }), this);
+          });
+        }
+      }
+
+      if (skin === 'ticks') {
+        var boxes = Array.prototype.slice.call(track.querySelectorAll('.cr-card__tick input:not(:disabled)'));
+        var btn = recs.querySelector('[data-cr-add-ticked]'), label = btn && btn.querySelector('[data-cr-ticked-label]');
+        boxes.slice(0, 2).forEach(function (b) { b.checked = true; });
+        var refresh = function () {
+          var on = boxes.filter(function (b) { return b.checked; });
+          var sum = on.reduce(function (t, b) { return t + (parseInt(b.closest('.cr-card').dataset.price, 10) || 0); }, 0);
+          var sample = on.length ? priceText(on[0].closest('.cr-card')) : '';
+          if (label) label.textContent = on.length ? 'Add ticked (' + on.length + ') · ' + moneyLike(sample, sum) : 'Tick something first';
+          if (btn) btn.disabled = !on.length;
+        };
+        boxes.forEach(function (b) { b.addEventListener('change', refresh); });
+        refresh();
+        if (btn) btn.addEventListener('click', function () {
+          addItems(boxes.filter(function (b) { return b.checked; }).map(function (b) { return { id: parseInt(b.closest('.cr-card').dataset.variant, 10), quantity: 1 }; }), btn);
+        });
+      }
+    }
+    setupRelated();
+    new MutationObserver(setupRelated).observe(recs, { childList: true });
+  }
+
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initNicknames(); initPdp(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

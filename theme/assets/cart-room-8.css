@@ -1,0 +1,338 @@
+/* Cart Room round 8 — product page sets.
+   Eight curated combinations of buy-box / details / goes-with / trust layouts, one drawn per browser
+   session (the picker lives in cart-room-header.liquid). Every section keeps ONE DOM; the skin is
+   chosen by html[data-pdp-main|details|related|trust] and everything a single skin needs is rendered
+   once and hidden here until that skin is on. Skins are desktop-only (>= 990px): phones keep round 7. */
+
+/* the details band tears 2rem up into the section above it: room for the gallery's bottom edge */
+html[data-pdp-set] product-info { padding-bottom: 5.6rem !important; }
+
+/* trust and goes-with are torn bands now, not ruled boxes */
+.cr-trust.cr-band { --cr-band-pad: 4.8rem; --tear-bg: var(--cr-yellow); --tear-tx: none; }
+.cr-related__inner.cr-band { --cr-band-pad: 5.6rem; }
+
+/* the picture: a framed photo, not the whole wall. Capped at 48rem tall, centred in its column, and the
+   image always fits inside the frame (Origin's base.css crops with object-fit: cover when the frame is
+   shorter than the picture). The buy box gets the other half of the width. */
+html[data-pdp-set] .product-media-container, html[data-pdp-set] .product-media-container.constrain-height.media-fit-contain { width: 100%; max-width: 100%; }
+/* one frame for every photo: a square capped at 48rem, the picture filling it edge to edge. Origin sizes the
+   frame from each image's own ratio, which is why the box used to grow and shrink as you clicked through. */
+html[data-pdp-set] .product-media-container .media, html[data-pdp-set] .product-media-container.constrain-height .media { padding-top: min(48rem, 100%); background: var(--cr-paper); }
+html[data-pdp-set] .product-media-container .media > img { object-fit: cover; }
+@media screen and (min-width: 990px) {
+  html[data-pdp-set] .product--medium:not(.product--no-media) .product__media-wrapper { max-width: 50%; width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2); }
+  html[data-pdp-set] .product--medium:not(.product--no-media) .product__info-wrapper { max-width: 50%; width: calc(50% - var(--grid-desktop-horizontal-spacing) / 2); }
+}
+
+/* buy box rhythm (demo board "A · breathing room"): 12 inside a group, 20 between groups, a dashed rule
+   before the options and another before the buttons, so price / choices / buy read as three jobs */
+/* Origin's .product__column-sticky sets display: block after round 7's flex, so the column never had a gap
+   and every block sat flush against the next: that was the cramped look */
+html[data-pdp-set] .product__info-container { display: flex !important; flex-direction: column; gap: 2rem; }
+html[data-pdp-set] .product__info-container .cr-pdp__title { margin-top: -0.8rem !important; }
+html[data-pdp-set] .product__info-container .product__tax.caption { margin-top: -1.2rem !important; }
+html[data-pdp-set] .product__info-container .product__tax.caption + div { margin-top: -1.6rem !important; }
+html[data-pdp-set] .product__info-container .installment, html[data-pdp-set] .product__info-container #shopify-installments { font-size: 1.25rem; }
+html[data-pdp-set] .cr-pdp-highlights { gap: 0.9rem; }
+html[data-pdp-set] .product__info-container variant-selects { display: flex; flex-direction: column; gap: 2.2rem; padding-top: 2.4rem; border-top: 0.2rem dashed var(--cr-ink); }
+html[data-pdp-set] .product__info-container variant-selects .product-form__input { margin: 0 !important; }
+html[data-pdp-set] .product-form__input--pill .form__label, html[data-pdp-set] .product-form__quantity .form__label, html[data-pdp-set] .quantity__label { margin-bottom: 1rem; }
+html[data-pdp-set] .product-form__input--pill { gap: 1rem; }
+html[data-pdp-set] .product__info-container > div:has(> product-form) { padding-top: 2.4rem; border-top: 0.2rem dashed var(--cr-ink); }
+html[data-pdp-set] .product__info-container .product-form__buttons { gap: 1.2rem; }
+html[data-pdp-set] .product__info-container .cr-pdp-notes { gap: 1rem; }
+html[data-pdp-set] .product__info-container > .cr-dispatch, html[data-pdp-set] .product__info-container > .cr-pdp__eyebrow { align-self: flex-start; }
+
+/* skin-only furniture, off by default */
+.cr-details__nav, .cr-details__tabs, .cr-details__labelhead, .cr-details__tabbtn, .cr-detail__slim { display: none; }
+/* on the product page the eyebrow sits above the title, as on the demo boards */
+html[data-pdp-set] .cr-details .cr-section__title, html[data-pdp-set] .cr-related__inner .cr-section__title { display: block; }
+html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set] .cr-related__inner .cr-section__head .cr-eyebrow { margin: 0 0 1rem; }
+.cr-trust__rhead, .cr-trust__rtotal { display: none; }
+.cr-related__nav, .cr-related__tickbar, .cr-related__note, .cr-card__tick, .cr-related__totalbox, .cr-card--self { display: none; }
+.cr-related-wrap:has(.cr-related:empty) { display: none; }
+
+@media screen and (min-width: 750px) {
+  /* ===== MAIN: rail (demo main-02) — thumbnails down the left of the big picture ===== */
+  html[data-pdp-main="rail"] media-gallery { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  html[data-pdp-main="rail"] .thumbnail-slider { order: -1; display: block; margin: 0; }
+  html[data-pdp-main="rail"] .thumbnail-slider .slider-button { display: none !important; }
+  html[data-pdp-main="rail"] .thumbnail-list { display: flex !important; flex-direction: column; gap: 1rem; padding: 0.4rem 0.4rem 0.4rem 0; overflow: visible; scroll-snap-type: none; }
+  html[data-pdp-main="rail"] .thumbnail-list__item.slider__slide { width: 100% !important; }
+  html[data-pdp-main="rail"] .product__media-list { margin: 0; }
+
+}
+
+@media screen and (min-width: 990px) {
+  /* ===== DETAILS: wall — round 7's grid, pulled tighter and tilted a touch more ===== */
+  html[data-pdp-details="wall"] .cr-details__grid { gap: 1.8rem 1.4rem; }
+  html[data-pdp-details="wall"] .cr-detail:nth-child(odd) { rotate: 1deg; }
+  html[data-pdp-details="wall"] .cr-detail:nth-child(even) { rotate: -1deg; }
+  html[data-pdp-details="wall"] .cr-detail--wide:nth-child(odd) { rotate: 0.5deg; }
+  html[data-pdp-details="wall"] .cr-detail--wide:nth-child(even) { rotate: -0.5deg; }
+
+  /* ===== DETAILS: masonry — three columns, cards pack where they fit ===== */
+  html[data-pdp-details="masonry"] .cr-details__grid { display: block; columns: 3; column-gap: 2rem; padding-top: 1.4rem; }
+  html[data-pdp-details="masonry"] .cr-detail { display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 3.4rem; break-inside: avoid; vertical-align: top; rotate: none; }
+  html[data-pdp-details="masonry"] .cr-detail__body { max-width: none; }
+
+  /* ===== DETAILS: tabs — a row of folder tabs, one card showing ===== */
+  html[data-pdp-details="tabs"] .cr-details__tabs { display: flex; flex-wrap: wrap; gap: 0.8rem; position: relative; z-index: 2; padding: 0 1.6rem; margin-bottom: calc(-1 * var(--cr-line)); }
+  html[data-pdp-details="tabs"] .cr-details__tabbtn { display: inline-block; font-family: var(--cr-display); font-size: 1.5rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--cr-ink); background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); border-bottom: 0; border-radius: 1.2rem 1.2rem 0 0; padding: 1rem 1.6rem 0.9rem; cursor: pointer; }
+  html[data-pdp-details="tabs"] .cr-details__tabbtn:hover { background: var(--cr-cream); }
+  html[data-pdp-details="tabs"] .cr-details__tabbtn.is-on { background: var(--cr-yellow); padding-bottom: 1.2rem; margin-bottom: -0.3rem; }
+  html[data-pdp-details="tabs"] .cr-details__grid { display: block; }
+  html[data-pdp-details="tabs"] .cr-detail { display: none; rotate: none; border-top-left-radius: 0; padding: 3.2rem 3.2rem 3rem; }
+  html[data-pdp-details="tabs"] .cr-detail.is-on { display: block; }
+  html[data-pdp-details="tabs"] .cr-details__grid:not(:has(.is-on)) .cr-detail:first-of-type { display: block; }
+  html[data-pdp-details="tabs"] .cr-detail__tab { display: none; }
+  html[data-pdp-details="tabs"] .cr-detail__body, html[data-pdp-details="tabs"] .cr-detail__faq p { max-width: 76ch; }
+
+  /* ===== DETAILS: editorial — open text in the wide column, stickers pinned in the narrow one ===== */
+  html[data-pdp-details="editorial"] .cr-details__grid { grid-template-columns: 2fr 1fr; grid-auto-flow: dense; gap: 3.2rem 4rem; }
+  html[data-pdp-details="editorial"] .cr-detail { grid-column: 1; }
+  html[data-pdp-details="editorial"] .cr-detail[data-cr-card="specs"], html[data-pdp-details="editorial"] .cr-detail[data-cr-card="inbox"], html[data-pdp-details="editorial"] .cr-detail[data-cr-card="deliv"] { grid-column: 2; }
+  html[data-pdp-details="editorial"] .cr-detail[data-cr-card="desc"], html[data-pdp-details="editorial"] .cr-detail[data-cr-card="why"], html[data-pdp-details="editorial"] .cr-detail[data-cr-card="size"], html[data-pdp-details="editorial"] .cr-detail[data-cr-card="faq"] { border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 0; rotate: none; }
+  html[data-pdp-details="editorial"] .cr-detail[data-cr-card="desc"] .cr-detail__tab, html[data-pdp-details="editorial"] .cr-detail[data-cr-card="why"] .cr-detail__tab, html[data-pdp-details="editorial"] .cr-detail[data-cr-card="size"] .cr-detail__tab, html[data-pdp-details="editorial"] .cr-detail[data-cr-card="faq"] .cr-detail__tab { position: static; display: block; border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 0; rotate: none; font-size: 2.8rem; letter-spacing: 0.01em; margin-bottom: 1.2rem; }
+  html[data-pdp-details="editorial"] .cr-detail[data-cr-card="specs"] { rotate: 1deg; }
+  html[data-pdp-details="editorial"] .cr-detail[data-cr-card="inbox"] { rotate: -1deg; }
+  html[data-pdp-details="editorial"] .cr-detail[data-cr-card="deliv"] { rotate: 1deg; }
+  html[data-pdp-details="editorial"] .cr-detail[data-cr-card="deliv"] .cr-detail__pair { grid-template-columns: 1fr; }
+
+  /* ===== DETAILS: label — one big product label, ink strip on top, cream column on the right (demo board details-07) ===== */
+  html[data-pdp-details="label"] .cr-details__grid { grid-template-columns: 1.3fr 1fr; gap: 0; background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); box-shadow: 0.6rem 0.6rem 0 var(--cr-ink); overflow: hidden; align-items: stretch; }
+  html[data-pdp-details="label"] .cr-details__labelhead { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; grid-column: 1 / -1; padding: 1.6rem 2.8rem 1.2rem; background: var(--cr-ink); color: var(--cr-paper); }
+  html[data-pdp-details="label"] .cr-details__labelhead .cr-display { font-size: 3rem; }
+  html[data-pdp-details="label"] .cr-details__labelname { font-family: var(--cr-display); font-size: 1.6rem; text-transform: uppercase; color: var(--cr-yellow); text-align: right; }
+  html[data-pdp-details="label"] .cr-details__stack { display: flex; flex-direction: column; gap: 2.2rem; padding: 2.6rem 2.8rem; }
+  html[data-pdp-details="label"] .cr-details__stack--b { background: var(--cr-cream); border-left: var(--cr-line) solid var(--cr-ink); }
+  html[data-pdp-details="label"] .cr-details__stack--b:empty { display: none; }
+  html[data-pdp-details="label"] .cr-details__grid:has(.cr-details__stack--b:empty) .cr-details__stack--a { grid-column: 1 / -1; }
+  html[data-pdp-details="label"] .cr-detail { grid-column: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; rotate: none; }
+  html[data-pdp-details="label"] .cr-detail__tab { position: static; display: block; border: 0; border-bottom: var(--cr-line) solid var(--cr-ink); border-radius: 0; box-shadow: none; background: transparent; padding: 0 0 0.6rem; rotate: none; margin-bottom: 1.2rem; font-size: 1.3rem; letter-spacing: 0.08em; }
+  html[data-pdp-details="label"] .cr-detail__body { max-width: none; font-size: 1.5rem; line-height: 1.5; }
+  html[data-pdp-details="label"] .cr-detail__body p { margin: 0 0 1rem; }
+  html[data-pdp-details="label"] .cr-detail__ticks { gap: 0.6rem; font-size: 1.5rem; }
+  html[data-pdp-details="label"] .cr-detail__specs { font-size: 1.4rem; }
+  html[data-pdp-details="label"] .cr-detail__specs > div, html[data-pdp-details="label"] .cr-detail__specs > div:last-child { padding: 0.7rem 0; border-bottom: 0.2rem dashed var(--cr-ink); }
+  html[data-pdp-details="label"] .cr-detail__specs dt { font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.4rem; color: var(--cr-muted); }
+  html[data-pdp-details="label"] .cr-detail__specs dd { font-family: var(--cr-body); font-weight: 700; font-size: 1.4rem; }
+  html[data-pdp-details="label"] .cr-detail__list { gap: 0.6rem; font-size: 1.5rem; }
+  html[data-pdp-details="label"] .cr-detail__list li { padding-left: 0; }
+  html[data-pdp-details="label"] .cr-detail__list li::before { display: none; }
+  html[data-pdp-details="label"] .cr-detail__faq details, html[data-pdp-details="label"] .cr-detail__faq details:last-child { border-bottom: 0.2rem dashed var(--cr-ink); padding: 0.9rem 0; }
+  html[data-pdp-details="label"] .cr-detail__faq summary { padding: 0; font-family: var(--cr-body); font-weight: 700; font-size: 1.5rem; text-transform: none; letter-spacing: 0; }
+  html[data-pdp-details="label"] .cr-detail__faq summary::after { display: none; }
+  html[data-pdp-details="label"] .cr-detail__faq summary::before { content: "+ "; font-family: var(--cr-display); }
+  html[data-pdp-details="label"] .cr-detail__faq p { margin: 0.4rem 0 0; font-size: 1.4rem; color: var(--cr-muted); }
+  html[data-pdp-details="label"] .cr-detail[data-cr-card="deliv"] { grid-column: 1 / -1; background: var(--cr-paper); color: var(--cr-ink); border-top: var(--cr-line) solid var(--cr-ink); padding: 1.4rem 2.8rem; }
+  html[data-pdp-details="label"] .cr-detail[data-cr-card="deliv"] .cr-detail__tab, html[data-pdp-details="label"] .cr-detail[data-cr-card="deliv"] .cr-detail__pair { display: none; }
+  html[data-pdp-details="label"] .cr-detail__slim { display: flex; justify-content: space-between; gap: 2rem; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ===== DETAILS: strip — cards in a row you scroll sideways ===== */
+  html[data-pdp-details="strip"] .cr-details__nav { display: flex; }
+  html[data-pdp-details="strip"] .cr-details__grid { display: flex; gap: 2.4rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2rem 2rem 2.4rem; margin: -2rem -2rem 0; scroll-padding-inline: 2rem; align-items: flex-start; }
+  html[data-pdp-details="strip"] .cr-details__grid::-webkit-scrollbar { display: none; }
+  html[data-pdp-details="strip"] .cr-detail { flex: 0 0 36rem; scroll-snap-align: start; rotate: none; }
+  html[data-pdp-details="strip"] .cr-detail--wide { flex-basis: 50rem; }
+  html[data-pdp-details="strip"] .cr-detail:nth-child(odd) { rotate: -0.6deg; }
+  html[data-pdp-details="strip"] .cr-detail:nth-child(even) { rotate: 0.6deg; }
+
+  /* ===== DETAILS: bento — four tracks, the description takes the big cell ===== */
+  html[data-pdp-details="bento"] .cr-details__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem 2rem; align-items: stretch; }
+  html[data-pdp-details="bento"] .cr-detail { rotate: none; grid-column: auto; }
+  html[data-pdp-details="bento"] .cr-detail[data-cr-card="desc"] { grid-column: span 2; grid-row: span 2; }
+  html[data-pdp-details="bento"] .cr-detail[data-cr-card="specs"] { grid-row: span 2; }
+  html[data-pdp-details="bento"] .cr-detail[data-cr-card="faq"], html[data-pdp-details="bento"] .cr-detail[data-cr-card="deliv"], html[data-pdp-details="bento"] .cr-detail[data-cr-card="size"] { grid-column: span 2; }
+  html[data-pdp-details="bento"] .cr-detail[data-cr-card="deliv"] .cr-detail__pair { grid-template-columns: 1fr 1fr; }
+
+  /* ===== TRUST: band colours per skin (the band itself is torn: .cr-band in cart-room-5.css) ===== */
+  html[data-pdp-trust="grid"] .cr-trust, html[data-pdp-trust="slim"] .cr-trust { --tear-bg: var(--cr-paper); --tear-tx: var(--cr-dots); }
+  html[data-pdp-trust="rosettes"] .cr-trust, html[data-pdp-trust="receipt"] .cr-trust { --tear-bg: var(--cr-cream); --tear-tx: var(--cr-dots); }
+
+  /* ===== TRUST: stickers — white cards lying on the yellow, icon beside the words ===== */
+  html[data-pdp-trust="stickers"] .cr-trust__card { flex-direction: row; align-items: center; gap: 1.4rem; padding: 1.8rem 1.8rem 1.6rem; }
+  html[data-pdp-trust="stickers"] .cr-trust__icon { margin: 0; width: 5.6rem; height: 5.6rem; background: var(--cr-yellow); }
+  html[data-pdp-trust="stickers"] .cr-trust__pay { justify-content: center; border-top: 0; padding-top: 0; margin-top: 2.4rem; }
+
+  /* ===== TRUST: grid — two by two on white, payment on its own cream card ===== */
+  html[data-pdp-trust="grid"] .cr-trust .page-width { display: grid; grid-template-columns: minmax(0, 1fr) 34rem; gap: 4rem; align-items: center; }
+  html[data-pdp-trust="grid"] .cr-trust__grid { grid-template-columns: 1fr 1fr; gap: 2.4rem 4rem; }
+  html[data-pdp-trust="grid"] .cr-trust__card { flex-direction: row; align-items: center; gap: 1.6rem; border: 0; box-shadow: none; background: transparent; padding: 0; transform: none; }
+  html[data-pdp-trust="grid"] .cr-trust__icon { width: 6.4rem; height: 6.4rem; margin: 0; background: var(--cr-yellow); }
+  html[data-pdp-trust="grid"] .cr-trust__title { font-size: 2.2rem; }
+  html[data-pdp-trust="grid"] .cr-trust__text { font-size: 1.5rem; }
+  html[data-pdp-trust="grid"] .cr-trust__pay { margin: 0; padding: 2.4rem 2.2rem; border: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); background: var(--cr-cream); box-shadow: var(--cr-shadow); flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+
+  /* ===== TRUST: rosettes — four round stamps on cream ===== */
+  html[data-pdp-trust="rosettes"] .cr-trust__grid { display: flex; justify-content: center; gap: 3.6rem; }
+  html[data-pdp-trust="rosettes"] .cr-trust__card { width: 19rem; height: 19rem; box-sizing: border-box; border-radius: 50%; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; padding: 1.6rem; background: var(--cr-yellow); }
+  html[data-pdp-trust="rosettes"] .cr-trust__card:nth-child(even) { background: var(--cr-paper); }
+  html[data-pdp-trust="rosettes"] .cr-trust__card:nth-child(4n+1) { transform: rotate(-4deg); }
+  html[data-pdp-trust="rosettes"] .cr-trust__card:nth-child(4n+2) { transform: rotate(3deg); }
+  html[data-pdp-trust="rosettes"] .cr-trust__card:nth-child(4n+3) { transform: rotate(-2deg); }
+  html[data-pdp-trust="rosettes"] .cr-trust__card:nth-child(4n) { transform: rotate(4deg); }
+  html[data-pdp-trust="rosettes"] .cr-trust__card::before { content: ""; position: absolute; inset: 0.7rem; border: 0.2rem dashed var(--cr-ink); border-radius: 50%; pointer-events: none; }
+  html[data-pdp-trust="rosettes"] .cr-trust__icon { width: 4.4rem; height: 4.4rem; margin: 0; border: 0; background: transparent; padding: 0; }
+  html[data-pdp-trust="rosettes"] .cr-trust__title { font-size: 1.6rem; }
+  html[data-pdp-trust="rosettes"] .cr-trust__text { font-size: 1.15rem; line-height: 1.2; }
+  html[data-pdp-trust="rosettes"] .cr-trust__pay { justify-content: center; border-top: 0; padding-top: 0; }
+
+  /* ===== TRUST: slim — one ruled line on white, payment tucked on the right ===== */
+  html[data-pdp-trust="slim"] .cr-trust .page-width { display: flex; align-items: center; border-top: var(--cr-line) solid var(--cr-ink); border-bottom: var(--cr-line) solid var(--cr-ink); padding-top: 2.4rem; padding-bottom: 2.4rem; }
+  html[data-pdp-trust="slim"] .cr-trust__grid { display: flex; flex: 1; gap: 0; }
+  html[data-pdp-trust="slim"] .cr-trust__card { flex: 1; flex-direction: row; align-items: center; gap: 1.2rem; border: 0; border-radius: 0; border-right: 0.2rem dashed var(--cr-ink); box-shadow: none; background: transparent; padding: 0 2rem; transform: none; }
+  html[data-pdp-trust="slim"] .cr-trust__card:first-child { padding-left: 0; }
+  html[data-pdp-trust="slim"] .cr-trust__icon { width: 3.6rem; height: 3.6rem; border: 0; background: transparent; padding: 0; margin: 0; }
+  html[data-pdp-trust="slim"] .cr-trust__title { font-size: 1.5rem; }
+  html[data-pdp-trust="slim"] .cr-trust__text { font-size: 1.2rem; }
+  html[data-pdp-trust="slim"] .cr-trust__pay { flex: none; max-width: 30rem; margin: 0; padding: 0 0 0 2.4rem; border: 0; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+
+  /* ===== TRUST: receipt — a till roll on cream ===== */
+  html[data-pdp-trust="receipt"] .cr-trust .page-width { max-width: 84rem; background: var(--cr-paper); border: 0.3rem dashed var(--cr-ink); padding: 2rem 2.8rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__rhead { display: block; text-align: center; border-bottom: 0.2rem dashed var(--cr-ink); padding-bottom: 0.8rem; margin-bottom: 1rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__rhead .cr-display { font-size: 2rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__grid { display: flex; flex-direction: column; gap: 0.6rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__card { display: flex; flex-direction: row; align-items: baseline; gap: 0.8rem; border: 0; box-shadow: none; background: transparent; padding: 0; transform: none; font-size: 1.5rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__card::before { content: "\2713"; font-family: var(--cr-display); font-size: 1.6rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__card::after { content: "INCL."; margin-left: auto; font-family: var(--cr-display); font-size: 1.4rem; letter-spacing: 0.06em; }
+  html[data-pdp-trust="receipt"] .cr-trust__icon { display: none; }
+  html[data-pdp-trust="receipt"] .cr-trust__title { font-size: 1.5rem; letter-spacing: 0.04em; }
+  html[data-pdp-trust="receipt"] .cr-trust__text { font-size: 1.4rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__text::before { content: "\2014  "; }
+  html[data-pdp-trust="receipt"] .cr-trust__rtotal { display: flex; justify-content: space-between; border-top: 0.2rem dashed var(--cr-ink); padding-top: 0.8rem; margin-top: 0.8rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__rtotal .cr-display { font-size: 1.8rem; }
+  html[data-pdp-trust="receipt"] .cr-trust__pay { justify-content: center; border-top: 0; padding-top: 0.6rem; margin-top: 0; }
+  html[data-pdp-trust="receipt"] .cr-trust__paylabel { display: none; }
+
+  /* ===== TRUST: sticker — one big sticker, four columns, ink footer for the cards ===== */
+  html[data-pdp-trust="sticker"] .cr-trust .page-width { padding: 0; width: calc(100% - 10rem); max-width: calc(var(--page-width) - 10rem); background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); box-shadow: 0.6rem 0.6rem 0 var(--cr-ink); overflow: hidden; }
+  html[data-pdp-trust="sticker"] .cr-trust__grid { gap: 0; }
+  html[data-pdp-trust="sticker"] .cr-trust__card { align-items: center; text-align: center; border: 0; border-radius: 0; border-right: 0.2rem dashed var(--cr-ink); box-shadow: none; background: transparent; padding: 2.4rem 2rem; transform: none; }
+  html[data-pdp-trust="sticker"] .cr-trust__card:last-child { border-right: 0; }
+  html[data-pdp-trust="sticker"] .cr-trust__icon { background: var(--cr-yellow); width: 5.6rem; height: 5.6rem; }
+  html[data-pdp-trust="sticker"] .cr-trust__pay { margin: 0; padding: 1.2rem 2.4rem; border-top: var(--cr-line) solid var(--cr-ink); background: var(--cr-ink); justify-content: center; }
+  html[data-pdp-trust="sticker"] .cr-trust__paylabel { background: transparent; color: var(--cr-yellow); transform: none; padding: 0; }
+
+  /* ===== RELATED: how many of the six fetched cards each skin shows ===== */
+  html[data-pdp-related="rows"] .cr-related__cards > .cr-card:nth-child(n+5), html[data-pdp-related="tilted"] .cr-related__cards > .cr-card:nth-child(n+5), html[data-pdp-related="ticks"] .cr-related__cards > .cr-card:nth-child(n+6), html[data-pdp-related="bundle"] .cr-related__cards > .cr-card:nth-child(n+5) { display: none; }
+  html[data-pdp-related="bundle"] .cr-card--self { display: flex; }
+
+  /* ===== RELATED: carousel — four and a peek, scrolls sideways ===== */
+  html[data-pdp-related="carousel"] .cr-related__nav { display: flex; }
+  html[data-pdp-related="carousel"] .cr-related__cards { display: flex; gap: 2.4rem; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2.4rem 2rem 2rem; margin: -2.4rem -2rem 0; scroll-padding-inline: 2rem; }
+  html[data-pdp-related="carousel"] .cr-related__cards::-webkit-scrollbar { display: none; }
+  html[data-pdp-related="carousel"] .cr-related__cards > .cr-card { flex: 0 0 calc((100% - 4 * 2.4rem) / 4.4); scroll-snap-align: start; }
+  html[data-pdp-related="carousel"] .cr-related__cards > .cr-card:first-child { box-shadow: 0.6rem 0.6rem 0 var(--cr-red); }
+
+  /* ===== RELATED: rows — a yellow headline sticker beside four compact rows ===== */
+  html[data-pdp-related="rows"] .cr-related__inner .page-width { display: grid; grid-template-columns: 36rem minmax(0, 1fr); gap: 4rem; align-items: center; }
+  html[data-pdp-related="rows"] .cr-section__head { display: block; margin: 0; background: var(--cr-yellow); border: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); box-shadow: 0.6rem 0.6rem 0 var(--cr-ink); padding: 3.2rem 2.8rem; rotate: -2deg; }
+  html[data-pdp-related="rows"] .cr-section__head .cr-eyebrow { background: var(--cr-paper); }
+  html[data-pdp-related="rows"] .cr-section__title { font-size: 6.4rem; line-height: 0.9; }
+  html[data-pdp-related="rows"] .cr-related__note { display: block; margin: 1.2rem 0 0; font-size: 1.5rem; }
+  html[data-pdp-related="rows"] .cr-related__cards { grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  html[data-pdp-related="rows"] .cr-card { flex-direction: row; align-items: center; gap: 1.2rem; padding: 1.2rem; }
+  html[data-pdp-related="rows"] .cr-card__tape, html[data-pdp-related="rows"] .cr-card__pick, html[data-pdp-related="rows"] .cr-card__dept, html[data-pdp-related="rows"] .cr-card__badge, html[data-pdp-related="rows"] .cr-card__stamp { display: none; }
+  html[data-pdp-related="rows"] .cr-card__media { width: 9.6rem; height: 9.6rem; flex: none; margin: 0; }
+  html[data-pdp-related="rows"] .cr-card__info { padding: 0; gap: 0.6rem; flex: 1; align-items: flex-start; }
+  html[data-pdp-related="rows"] .cr-card__form { margin: 0; }
+  html[data-pdp-related="rows"] .cr-card__btn { width: auto; min-height: 4rem; font-size: 1.4rem; padding: 0.5rem 1.4rem 0.3rem; }
+
+  /* ===== RELATED: bundle — this product + three, plus signs between, one total ===== */
+  html[data-pdp-related="bundle"] .cr-related__cards { display: flex; align-items: center; gap: 4.2rem; }
+  html[data-pdp-related="bundle"] .cr-related__cards > .cr-card { flex: 0 0 18.5rem; }
+  html[data-pdp-related="bundle"] .cr-related__cards > .cr-card + .cr-card::before { content: "+"; position: absolute; left: -3.6rem; top: 50%; translate: 0 -50%; font-family: var(--cr-display); font-size: 4rem; line-height: 1; color: var(--cr-ink); }
+  html[data-pdp-related="bundle"] .cr-related__cards > .cr-card--self { box-shadow: 0.6rem 0.6rem 0 var(--cr-red); }
+  html[data-pdp-related="bundle"] .cr-card__form, html[data-pdp-related="bundle"] .cr-card__tape, html[data-pdp-related="bundle"] .cr-card__pick, html[data-pdp-related="bundle"] .cr-card__dept { display: none; }
+  html[data-pdp-related="bundle"] .cr-related__totalbox { display: flex; flex: 1; min-width: 22rem; position: relative; margin-left: 0.6rem; background: var(--cr-yellow); padding: 2.2rem 2rem; flex-direction: column; gap: 1rem; align-items: flex-start; rotate: 1.5deg; }
+  html[data-pdp-related="bundle"] .cr-related__totalbox::before { content: "="; position: absolute; left: -4.2rem; top: 50%; translate: 0 -50%; font-family: var(--cr-display); font-size: 4rem; line-height: 1; rotate: -1.5deg; }
+  html[data-pdp-related="bundle"] .cr-related__totallbl { font-family: var(--cr-display); font-size: 1.3rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  html[data-pdp-related="bundle"] .cr-related__totalnum { font-size: 4rem; }
+  html[data-pdp-related="bundle"] .cr-related__totalbox .cr-btn { width: 100%; }
+
+  /* ===== RELATED: ticks — tick what you want, add it with the bottle ===== */
+  html[data-pdp-related="ticks"] .cr-related__inner .page-width { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4.8rem; align-items: start; }
+  html[data-pdp-related="ticks"] .cr-section__head { display: flex; flex-direction: column; align-items: flex-start; margin: 0; gap: 1.2rem; }
+  html[data-pdp-related="ticks"] .cr-section__title { font-size: 6.4rem; line-height: 0.9; }
+  html[data-pdp-related="ticks"] .cr-related__note { display: block; font-size: 1.5rem; max-width: 38rem; margin: 0; }
+  html[data-pdp-related="ticks"] .cr-related__tickbar { display: block; margin-top: 0.8rem; }
+  html[data-pdp-related="ticks"] .cr-related__cards { display: block; border: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); background: var(--cr-paper); box-shadow: var(--cr-shadow); overflow: hidden; }
+  html[data-pdp-related="ticks"] .cr-card, html[data-pdp-related="ticks"] .cr-card:hover { flex-direction: row; align-items: center; gap: 1.4rem; padding: 1.2rem 1.6rem; border: 0; border-radius: 0; border-bottom: 0.2rem dashed var(--cr-ink); box-shadow: none !important; transform: none; }
+  html[data-pdp-related="ticks"] .cr-card:nth-child(5) { border-bottom: 0; }
+  html[data-pdp-related="ticks"] .cr-card__tick { display: flex; flex: none; width: 2.6rem; height: 2.6rem; border: 0.2rem solid var(--cr-ink); border-radius: 0.5rem; background: var(--cr-paper); align-items: center; justify-content: center; cursor: pointer; position: relative; font-weight: 700; }
+  html[data-pdp-related="ticks"] .cr-card__tick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  html[data-pdp-related="ticks"] .cr-card__tick:has(input:checked) { background: var(--cr-yellow); }
+  html[data-pdp-related="ticks"] .cr-card__tick:has(input:checked)::after { content: "\2713"; }
+  html[data-pdp-related="ticks"] .cr-card__tick:has(input:disabled) { opacity: 0.35; cursor: default; }
+  html[data-pdp-related="ticks"] .cr-card__tape, html[data-pdp-related="ticks"] .cr-card__form, html[data-pdp-related="ticks"] .cr-card__dept, html[data-pdp-related="ticks"] .cr-card__badge, html[data-pdp-related="ticks"] .cr-card__stamp { display: none; }
+  html[data-pdp-related="ticks"] .cr-card__media { width: 6.4rem; height: 6.4rem; flex: none; margin: 0; border-radius: 0.6rem; }
+  html[data-pdp-related="ticks"] .cr-card__info { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title price" "pick price"; align-items: center; gap: 0 1.2rem; padding: 0; }
+  html[data-pdp-related="ticks"] .cr-card__title { grid-area: title; }
+  html[data-pdp-related="ticks"] .cr-card__pick { grid-area: pick; }
+  html[data-pdp-related="ticks"] .cr-card__price { grid-area: price; transform: none; background: transparent; border: 0; padding: 0; font-size: 1.8rem; }
+
+  /* ===== RELATED: tilted — the four cards dropped on a yellow band ===== */
+  html[data-pdp-related="tilted"] .cr-related__inner { --tear-bg: var(--cr-yellow); --tear-tx: none; }
+  html[data-pdp-related="tilted"] .cr-related__cards { padding-bottom: 2.4rem; align-items: start; }
+  html[data-pdp-related="tilted"] .cr-related__cards > :nth-child(4n+1) { rotate: -2.5deg; }
+  html[data-pdp-related="tilted"] .cr-related__cards > :nth-child(4n+2) { rotate: 1.5deg; translate: 0 1.8rem; }
+  html[data-pdp-related="tilted"] .cr-related__cards > :nth-child(4n+3) { rotate: -1deg; translate: 0 0.6rem; }
+  html[data-pdp-related="tilted"] .cr-related__cards > :nth-child(4n) { rotate: 2.5deg; translate: 0 2.4rem; }
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  html[data-pdp-details="masonry"] .cr-details__grid { display: block; columns: 2; column-gap: 2rem; padding-top: 1.4rem; }
+  html[data-pdp-details="masonry"] .cr-detail { display: inline-block; width: 100%; box-sizing: border-box; margin: 0 0 3.4rem; break-inside: avoid; vertical-align: top; rotate: none; }
+}
+
+@media screen and (min-width: 990px) {
+  /* ===== PICTURE FRAME: four treatments for the product photo (demo boards frame-02/04/09/10), one per set ===== */
+  html[data-pdp-frame] .product__media-item .product-media-container { transition: none; }
+
+  /* torn — a square sheet ripped top and bottom, the photo filling it edge to edge; the ink edge follows the tear */
+  html[data-pdp-frame="torn"] .product__media-item .product-media-container { border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: var(--cr-ink); padding: 0.3rem; clip-path: polygon(0.0% 8px, 4.0% 13px, 8.0% 3px, 12.0% 11px, 16.0% 5px, 20.0% 14px, 24.0% 2px, 28.0% 10px, 32.0% 6px, 36.0% 13px, 40.0% 4px, 44.0% 9px, 48.0% 12px, 52.0% 3px, 56.0% 8px, 60.0% 13px, 64.0% 5px, 68.0% 10px, 72.0% 2px, 76.0% 11px, 80.0% 6px, 84.0% 14px, 88.0% 4px, 92.0% 9px, 96.0% 3px, 100.0% 12px, 100.0% calc(100% - 2px), 96.0% calc(100% - 14px), 92.0% calc(100% - 5px), 88.0% calc(100% - 11px), 84.0% calc(100% - 3px), 80.0% calc(100% - 13px), 76.0% calc(100% - 8px), 72.0% calc(100% - 12px), 68.0% calc(100% - 3px), 64.0% calc(100% - 9px), 60.0% calc(100% - 4px), 56.0% calc(100% - 14px), 52.0% calc(100% - 6px), 48.0% calc(100% - 11px), 44.0% calc(100% - 2px), 40.0% calc(100% - 10px), 36.0% calc(100% - 5px), 32.0% calc(100% - 13px), 28.0% calc(100% - 8px), 24.0% calc(100% - 3px), 20.0% calc(100% - 12px), 16.0% calc(100% - 9px), 12.0% calc(100% - 4px), 8.0% calc(100% - 13px), 4.0% calc(100% - 6px), 0.0% calc(100% - 10px)); }
+  html[data-pdp-frame="torn"] .product-media-container .product__modal-opener { background: var(--cr-paper); clip-path: polygon(0.0% 8px, 4.0% 13px, 8.0% 3px, 12.0% 11px, 16.0% 5px, 20.0% 14px, 24.0% 2px, 28.0% 10px, 32.0% 6px, 36.0% 13px, 40.0% 4px, 44.0% 9px, 48.0% 12px, 52.0% 3px, 56.0% 8px, 60.0% 13px, 64.0% 5px, 68.0% 10px, 72.0% 2px, 76.0% 11px, 80.0% 6px, 84.0% 14px, 88.0% 4px, 92.0% 9px, 96.0% 3px, 100.0% 12px, 100.0% calc(100% - 2px), 96.0% calc(100% - 14px), 92.0% calc(100% - 5px), 88.0% calc(100% - 11px), 84.0% calc(100% - 3px), 80.0% calc(100% - 13px), 76.0% calc(100% - 8px), 72.0% calc(100% - 12px), 68.0% calc(100% - 3px), 64.0% calc(100% - 9px), 60.0% calc(100% - 4px), 56.0% calc(100% - 14px), 52.0% calc(100% - 6px), 48.0% calc(100% - 11px), 44.0% calc(100% - 2px), 40.0% calc(100% - 10px), 36.0% calc(100% - 5px), 32.0% calc(100% - 13px), 28.0% calc(100% - 8px), 24.0% calc(100% - 3px), 20.0% calc(100% - 12px), 16.0% calc(100% - 9px), 12.0% calc(100% - 4px), 8.0% calc(100% - 13px), 4.0% calc(100% - 6px), 0.0% calc(100% - 10px)); padding: 0; }
+  html[data-pdp-frame="torn"] .product-media-container .media, html[data-pdp-frame="torn"] .product-media-container.constrain-height .media { padding-top: 100%; }
+  html[data-pdp-frame="torn"] .product-media-container .media > img { object-fit: cover; }
+  /* diecut — no box: the cut-out itself with a white sticker edge and an ink line, on a dotted cream patch */
+  html[data-pdp-frame="diecut"] .product__media-item .product-media-container { border: 0; box-shadow: none; overflow: visible; background: transparent; }
+  html[data-pdp-frame="diecut"] .product__media-item .product-media-container { background: var(--cr-cream); background-image: var(--cr-dots); background-size: 2.2rem 2.2rem; border-radius: 1.4rem; }
+  html[data-pdp-frame="diecut"] .product-media-container .media, html[data-pdp-frame="diecut"] .product-media-container.constrain-height .media, html[data-pdp-frame="diecut"] .js .product__media, html[data-pdp-frame="diecut"] .product-media-container .product__media { overflow: visible !important; background: transparent; }
+  html[data-pdp-frame="diecut"] .product-media-container .media > img { top: 7%; left: 7%; width: 86%; height: 86%; object-fit: contain; rotate: -3deg; filter: drop-shadow(0.6rem 0 0 #fff) drop-shadow(-0.6rem 0 0 #fff) drop-shadow(0 0.6rem 0 #fff) drop-shadow(0 -0.6rem 0 #fff) drop-shadow(0.3rem 0 0 var(--cr-ink)) drop-shadow(-0.3rem 0 0 var(--cr-ink)) drop-shadow(0 0.3rem 0 var(--cr-ink)) drop-shadow(0 -0.3rem 0 var(--cr-ink)); }
+
+  /* ticket — landscape, a yellow stub with a perforation down the left, notched sides */
+  html[data-pdp-frame="ticket"] .product__media-item .product-media-container { border-radius: 1.2rem; overflow: visible; }
+  html[data-pdp-frame="ticket"] .product-media-container .product__modal-opener { padding-left: 7.2rem; }
+  html[data-pdp-frame="ticket"] .product-media-container .media, html[data-pdp-frame="ticket"] .product-media-container.constrain-height .media { padding-top: min(44rem, 82%); border-radius: 0 0.9rem 0.9rem 0; }
+  html[data-pdp-frame="ticket"] .product__media-item .product-media-container::before { content: "Admit one \00b7 The Cart Room"; position: absolute; left: 0; top: 0; bottom: 0; width: 7.2rem; z-index: 2; display: flex; align-items: center; justify-content: center; background: var(--cr-yellow); border-right: 0.3rem dashed var(--cr-ink); border-radius: 0.9rem 0 0 0.9rem; writing-mode: vertical-rl; rotate: 180deg; font-family: var(--cr-display); font-size: 1.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cr-ink); pointer-events: none; }
+  html[data-pdp-frame="ticket"] .product-media-container .product__modal-opener::before, html[data-pdp-frame="ticket"] .product-media-container .product__modal-opener::after { content: ""; position: absolute; top: 50%; width: 3.2rem; height: 3.2rem; translate: 0 -50%; border-radius: 50%; background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); z-index: 3; pointer-events: none; }
+  html[data-pdp-frame="ticket"] .product-media-container .product__modal-opener::before { left: -1.9rem; }
+  html[data-pdp-frame="ticket"] .product-media-container .product__modal-opener::after { right: -1.9rem; }
+
+  /* paper — frameless: the cut-out floats on a torn cream band with a soft shadow */
+  html[data-pdp-frame="paper"] .product__media-item .product-media-container { border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: var(--cr-ink); padding: 0.3rem; clip-path: polygon(0.0% 6px, 4.0% 11px, 8.0% 3px, 12.0% 9px, 16.0% 5px, 20.0% 12px, 24.0% 2px, 28.0% 8px, 32.0% 6px, 36.0% 11px, 40.0% 4px, 44.0% 7px, 48.0% 10px, 52.0% 3px, 56.0% 6px, 60.0% 11px, 64.0% 5px, 68.0% 8px, 72.0% 2px, 76.0% 9px, 80.0% 6px, 84.0% 12px, 88.0% 4px, 92.0% 7px, 96.0% 3px, 100.0% 10px, 100.0% calc(100% - 2px), 96.0% calc(100% - 12px), 92.0% calc(100% - 5px), 88.0% calc(100% - 9px), 84.0% calc(100% - 3px), 80.0% calc(100% - 11px), 76.0% calc(100% - 6px), 72.0% calc(100% - 10px), 68.0% calc(100% - 3px), 64.0% calc(100% - 7px), 60.0% calc(100% - 4px), 56.0% calc(100% - 12px), 52.0% calc(100% - 6px), 48.0% calc(100% - 9px), 44.0% calc(100% - 2px), 40.0% calc(100% - 8px), 36.0% calc(100% - 5px), 32.0% calc(100% - 11px), 28.0% calc(100% - 6px), 24.0% calc(100% - 3px), 20.0% calc(100% - 10px), 16.0% calc(100% - 7px), 12.0% calc(100% - 4px), 8.0% calc(100% - 11px), 4.0% calc(100% - 6px), 0.0% calc(100% - 8px)); }
+  html[data-pdp-frame="paper"] .product-media-container .product__modal-opener { background: var(--cr-cream); background-image: var(--cr-dots); background-size: 2.2rem 2.2rem; clip-path: polygon(0.0% 6px, 4.0% 11px, 8.0% 3px, 12.0% 9px, 16.0% 5px, 20.0% 12px, 24.0% 2px, 28.0% 8px, 32.0% 6px, 36.0% 11px, 40.0% 4px, 44.0% 7px, 48.0% 10px, 52.0% 3px, 56.0% 6px, 60.0% 11px, 64.0% 5px, 68.0% 8px, 72.0% 2px, 76.0% 9px, 80.0% 6px, 84.0% 12px, 88.0% 4px, 92.0% 7px, 96.0% 3px, 100.0% 10px, 100.0% calc(100% - 2px), 96.0% calc(100% - 12px), 92.0% calc(100% - 5px), 88.0% calc(100% - 9px), 84.0% calc(100% - 3px), 80.0% calc(100% - 11px), 76.0% calc(100% - 6px), 72.0% calc(100% - 10px), 68.0% calc(100% - 3px), 64.0% calc(100% - 7px), 60.0% calc(100% - 4px), 56.0% calc(100% - 12px), 52.0% calc(100% - 6px), 48.0% calc(100% - 9px), 44.0% calc(100% - 2px), 40.0% calc(100% - 8px), 36.0% calc(100% - 5px), 32.0% calc(100% - 11px), 28.0% calc(100% - 6px), 24.0% calc(100% - 3px), 20.0% calc(100% - 10px), 16.0% calc(100% - 7px), 12.0% calc(100% - 4px), 8.0% calc(100% - 11px), 4.0% calc(100% - 6px), 0.0% calc(100% - 8px)); padding: 3.4rem 3rem 3rem; }
+  html[data-pdp-frame="paper"] .product-media-container .media, html[data-pdp-frame="paper"] .product-media-container.constrain-height .media, html[data-pdp-frame="paper"] .js .product__media, html[data-pdp-frame="paper"] .product-media-container .product__media { overflow: visible !important; background: transparent; }
+  html[data-pdp-frame="paper"] .product-media-container .media > img { top: 6%; left: 6%; width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0.5rem 0.5rem 0 rgba(17, 17, 17, 0.35)); }
+}
+
+@media screen and (min-width: 990px) {
+  /* ===== BUY BOX: B "option ticket" — size, finish and quantity on one cream ticket, labels in a column (demo buybox-02) ===== */
+  html[data-pdp-buy="ticket"] .product__info-container variant-selects { gap: 0; padding: 0.6rem 2rem 0; border: var(--cr-line) solid var(--cr-ink); border-bottom: 0; border-radius: var(--cr-radius) var(--cr-radius) 0 0; background: var(--cr-cream); }
+  /* the label owns a column of its own: the pills wrap inside the space to its right, never under it */
+  html[data-pdp-buy="ticket"] .product__info-container variant-selects .product-form__input--pill { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1.4rem 0 1.4rem 10rem; min-height: 6.8rem; border-bottom: 0.2rem dashed var(--cr-ink); max-width: none; }
+  html[data-pdp-buy="ticket"] .product__info-container variant-selects .product-form__input--pill .form__label { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 8.8rem; margin: 0; padding: 0; line-height: 1.2; }
+  html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity { margin-top: -2rem !important; display: flex; align-items: center; gap: 1rem; padding: 1.4rem 2rem; border: var(--cr-line) solid var(--cr-ink); border-top: 0; border-radius: 0 0 var(--cr-radius) var(--cr-radius); background: var(--cr-cream); max-width: none; }
+  html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity .form__label { flex: 0 0 8.8rem; margin: 0; }
+  html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity .price-per-item__container { flex: 1; }
+  html[data-pdp-buy="ticket"] .product__info-container .product-form__quantity .quantity__rules { flex-basis: 100%; }
+  html[data-pdp-buy="ticket"] .product__info-container > div:has(> product-form) { padding-top: 0.4rem; border-top: 0; }
+
+  /* ===== BUY BOX: C "compact" — highlights in two columns, size and finish side by side, tighter steps (demo buybox-03) ===== */
+  html[data-pdp-buy="compact"] .product__info-container { gap: 1.8rem; }
+  html[data-pdp-buy="compact"] .cr-pdp-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1.6rem; }
+  html[data-pdp-buy="compact"] .product__info-container variant-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding-top: 2.2rem; }
+  html[data-pdp-buy="compact"] .product__info-container variant-selects script { display: none; }
+  html[data-pdp-buy="compact"] .product__info-container > div:has(> product-form) { padding-top: 2.2rem; }
+}

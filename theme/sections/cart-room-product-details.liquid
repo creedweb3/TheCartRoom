@@ -25,11 +25,32 @@
         <span class="cr-eyebrow">{{ section.settings.eyebrow | escape }}</span>
         <h2 class="cr-display cr-section__title">{{ section.settings.title | escape }}</h2>
       </div>
+      {%- comment -%} only the "strip" skin shows these (cart-room-8.css) {%- endcomment -%}
+      <div class="cr-carousel__nav cr-details__nav">
+        <button type="button" class="cr-carousel__btn" data-cr-scroll="-1" aria-label="Scroll back">&larr;</button>
+        <button type="button" class="cr-carousel__btn" data-cr-scroll="1" aria-label="Scroll forward">&rarr;</button>
+      </div>
+    </div>
+
+    {%- comment -%} "tabs" skin: one pill per card that exists; cart-room.js wires them up {%- endcomment -%}
+    <div class="cr-details__tabs" role="tablist">
+      {%- if has_desc -%}<button type="button" class="cr-details__tabbtn" data-cr-tab="desc" role="tab">The details</button>{%- endif -%}
+      {%- if highlights != blank -%}<button type="button" class="cr-details__tabbtn" data-cr-tab="why" role="tab">Why we like it</button>{%- endif -%}
+      {%- if specs != blank -%}<button type="button" class="cr-details__tabbtn" data-cr-tab="specs" role="tab">Spec sheet</button>{%- endif -%}
+      {%- if in_box != blank -%}<button type="button" class="cr-details__tabbtn" data-cr-tab="inbox" role="tab">In the box</button>{%- endif -%}
+      {%- if size_chart != blank -%}<button type="button" class="cr-details__tabbtn" data-cr-tab="size" role="tab">Size chart</button>{%- endif -%}
+      {%- if faq != blank -%}<button type="button" class="cr-details__tabbtn" data-cr-tab="faq" role="tab">Questions</button>{%- endif -%}
+      {%- if delivery_page != blank or returns_page != blank -%}<button type="button" class="cr-details__tabbtn" data-cr-tab="deliv" role="tab">Delivery &amp; returns</button>{%- endif -%}
     </div>
 
     <div class="cr-details__grid">
+      {%- comment -%} "label" skin: the ink strip across the top of the one big label {%- endcomment -%}
+      <div class="cr-details__labelhead" aria-hidden="true">
+        <span class="cr-display">Product label</span>
+        <span class="cr-details__labelname">{{ product.metafields.custom.display_title | default: product.title | escape }}</span>
+      </div>
       {%- if has_desc -%}
-        <article class="cr-sticker cr-detail cr-detail--wide">
+        <article class="cr-sticker cr-detail cr-detail--wide" data-cr-card="desc">
           <span class="cr-detail__tab">The details</span>
           <div class="cr-detail__body rte">
             {%- if own != blank -%}{{ own | metafield_tag }}{%- else -%}{{ product.description }}{%- endif -%}
@@ -38,7 +59,7 @@
       {%- endif -%}
 
       {%- if highlights != blank -%}
-        <article class="cr-sticker cr-detail">
+        <article class="cr-sticker cr-detail" data-cr-card="why">
           <span class="cr-detail__tab cr-detail__tab--yellow">Why we like it</span>
           <ul class="cr-detail__ticks">
             {%- assign lines = highlights | newline_to_br | split: '<br />' -%}
@@ -48,7 +69,7 @@
       {%- endif -%}
 
       {%- if specs != blank -%}
-        <article class="cr-sticker cr-detail cr-detail--receipt">
+        <article class="cr-sticker cr-detail cr-detail--receipt" data-cr-card="specs">
           <span class="cr-detail__tab">Spec sheet</span>
           <dl class="cr-detail__specs">
             {%- assign lines = specs | newline_to_br | split: '<br />' -%}
@@ -67,7 +88,7 @@
       {%- endif -%}
 
       {%- if in_box != blank -%}
-        <article class="cr-sticker cr-detail">
+        <article class="cr-sticker cr-detail" data-cr-card="inbox">
           <span class="cr-detail__tab">In the box</span>
           <ul class="cr-detail__list">
             {%- assign lines = in_box | newline_to_br | split: '<br />' -%}
@@ -77,7 +98,7 @@
       {%- endif -%}
 
       {%- if size_chart != blank -%}
-        <article class="cr-sticker cr-detail cr-detail--wide" id="cr-size-chart">
+        <article class="cr-sticker cr-detail cr-detail--wide" id="cr-size-chart" data-cr-card="size">
           <span class="cr-detail__tab cr-detail__tab--yellow">Size chart</span>
           <div class="cr-detail__body rte">{{ size_chart | newline_to_br }}</div>
           {%- if section.settings.sizing_note != blank -%}<p class="cr-detail__note">{{ section.settings.sizing_note }}</p>{%- endif -%}
@@ -85,7 +106,7 @@
       {%- endif -%}
 
       {%- if faq != blank -%}
-        <article class="cr-sticker cr-detail cr-detail--wide">
+        <article class="cr-sticker cr-detail cr-detail--wide" data-cr-card="faq">
           <span class="cr-detail__tab">Questions</span>
           <div class="cr-detail__faq">
             {%- assign lines = faq | newline_to_br | split: '<br />' -%}
@@ -110,8 +131,9 @@
       {%- endif -%}
 
       {%- if delivery_page != blank or returns_page != blank -%}
-        <article class="cr-sticker cr-detail cr-detail--ink">
+        <article class="cr-sticker cr-detail cr-detail--ink" data-cr-card="deliv">
           <span class="cr-detail__tab cr-detail__tab--yellow">Delivery &amp; returns</span>
+          <div class="cr-detail__slim" aria-hidden="true"><span>{{ section.settings.label_delivery | escape }}</span><span>{{ section.settings.label_returns | escape }}</span></div>
           <div class="cr-detail__pair">
             {%- if delivery_page != blank -%}
               <div>
@@ -143,7 +165,9 @@
     { "type": "text", "id": "title", "default": "Everything you'd ask us in the shop", "label": "Title" },
     { "type": "page", "id": "delivery_page", "label": "Delivery page" },
     { "type": "page", "id": "returns_page", "label": "Returns page" },
-    { "type": "richtext", "id": "sizing_note", "label": "Note under size charts" }
+    { "type": "richtext", "id": "sizing_note", "label": "Note under size charts" },
+    { "type": "text", "id": "label_delivery", "default": "Delivery: tracked, free over £25", "label": "Label layout: delivery line" },
+    { "type": "text", "id": "label_returns", "default": "Returns: 30 days", "label": "Label layout: returns line" }
   ]
 }
 {% endschema %}

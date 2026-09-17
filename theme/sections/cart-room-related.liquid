@@ -2,33 +2,64 @@
   "Goes with" — Shopify's product recommendations drawn as Cart Room cards. Reuses Origin's
   <product-recommendations> element: it fetches data-url (this section rendered with the
   recommendations object populated) and swaps the inner HTML in.
+
+  Five skins, picked per session with the rest of the product page (html[data-pdp-related],
+  see the set picker in cart-room-header.liquid and cart-room-8.css): carousel, rows, bundle,
+  ticks, tilted. Everything a skin needs is rendered here and hidden by the others. The
+  bundle's "you" card and total box sit OUTSIDE <product-recommendations> (the fetch has no
+  `product`) and cart-room.js moves them into the row once the recommendations land.
 {%- endcomment -%}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'product-recommendations.js' | asset_url }}" defer="defer"></script>
 
+<div class="cr-related-wrap" id="cr-related-{{ section.id }}">
 <product-recommendations
   class="product-recommendations cr-related"
-  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related"
+  data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.limit }}&intent=related"
+  data-product-id="{{ product.id }}"
+  data-section-id="{{ section.id }}"
 >
   {%- if recommendations.performed and recommendations.products_count > 0 -%}
-    <section class="cr-section cr-related__inner">
+    <section class="cr-section cr-band cr-related__inner">
       <div class="page-width">
         <div class="cr-section__head">
           <div>
             <span class="cr-eyebrow">{{ section.settings.eyebrow | escape }}</span>
             <h2 class="cr-display cr-section__title">{{ section.settings.title | escape }}</h2>
+            <p class="cr-related__note">{{ section.settings.note | escape }}</p>
+          </div>
+          <div class="cr-carousel__nav cr-related__nav">
+            <button type="button" class="cr-carousel__btn" data-cr-scroll="-1" aria-label="Scroll back">&larr;</button>
+            <button type="button" class="cr-carousel__btn" data-cr-scroll="1" aria-label="Scroll forward">&rarr;</button>
+          </div>
+          <div class="cr-related__tickbar">
+            <button type="button" class="cr-btn cr-btn--yellow" data-cr-add-ticked>
+              <span data-cr-ticked-label>Add ticked</span>
+            </button>
           </div>
         </div>
-        <div class="cr-cards" style="--cols: {{ section.settings.limit | at_most: 4 }};">
+        <div class="cr-cards cr-related__cards" style="--cols: {{ section.settings.limit | at_most: 4 }};" data-cr-track>
           {%- for rec in recommendations.products -%}
-            {% render 'cart-room-card', card_product: rec, section_id: section.id %}
+            {% render 'cart-room-card', card_product: rec, section_id: section.id, tick: true %}
           {%- endfor -%}
         </div>
       </div>
     </section>
   {%- endif -%}
 </product-recommendations>
+
+{%- comment -%} bundle skin: this product as the first card, and the "add the lot" box {%- endcomment -%}
+<template class="cr-related__self">
+  {% render 'cart-room-card', card_product: product, section_id: section.id %}
+</template>
+<template class="cr-related__total">
+  <div class="cr-sticker cr-related__totalbox">
+    <span class="cr-related__totallbl">All <span data-cr-bundle-count>4</span></span>
+    <span class="cr-display cr-related__totalnum" data-cr-bundle-total>{{ product.selected_or_first_available_variant.price | money }}</span>
+    <button type="button" class="cr-btn" data-cr-add-bundle>Add the lot</button>
+  </div>
+</template>
+</div>
 
 {% schema %}
 {
@@ -37,7 +68,8 @@
   "settings": [
     { "type": "text", "id": "eyebrow", "default": "Same basket", "label": "Eyebrow" },
     { "type": "text", "id": "title", "default": "Goes with", "label": "Title" },
-    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 1, "default": 4, "label": "Products to show" }
+    { "type": "text", "id": "note", "default": "Things that turn up in the same basket", "label": "Note (rows and ticks skins)" },
+    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 1, "default": 6, "label": "Products to fetch", "info": "Each layout shows what fits: carousel all, tick list 5, rows and tilted 4, bundle 3" }
   ]
 }
 {% endschema %}
