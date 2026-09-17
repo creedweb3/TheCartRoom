@@ -20,7 +20,7 @@
           <span class="cr-mark">{% render 'cart-room-mark' %}</span>
         {%- endif -%}
       </div>
-      <div>
+      <div class="cr-deal__words">
         <span class="cr-eyebrow cr-eyebrow--red">{{ section.settings.eyebrow | escape }}</span>
         <h2 class="cr-display cr-deal__title">
           {%- if product != blank -%}
@@ -87,6 +87,14 @@
           {%- elsif product.available == false -%}
             <span class="cr-deal__stock">Gone for today &mdash; back tomorrow</span>
           {%- endif -%}
+          {%- comment -%} The editorial skins fold the clock and two perks into one dotted line; the phone receipt skin lists
+              price, clock and delivery as till rows. Both are hidden by the skins that do not use them. {%- endcomment -%}
+          <p class="cr-deal__dots"><span>Ends in <b data-cr-hms>00:00:00</b></span>{%- if perks != '' -%}{{ perks | replace: '<li>', '<span>' | replace: '</li>', '</span>' | split: '</span>' | slice: 0, 2 | join: '</span>' }}</span>{%- endif -%}</p>
+          <div class="cr-deal__receipt">
+            <div><b>Today</b><span class="cr-deal__dl"></span><span>{{ product.price | money }}{% if saving > 0 %} <s>{{ product.compare_at_price | money }}</s>{% endif %}</span></div>
+            <div><b>Ends in</b><span class="cr-deal__dl"></span><span data-cr-hms>00:00:00</span></div>
+            {%- if section.settings.receipt_line != blank -%}<div><b>{{ section.settings.receipt_label | escape }}</b><span class="cr-deal__dl"></span><span>{{ section.settings.receipt_line | escape }}</span></div>{%- endif -%}
+          </div>
         {%- endif -%}
 
         <div class="cr-timer" data-cr-timer role="timer" aria-label="Time left on this deal">
@@ -103,7 +111,7 @@
               <product-form>
                 {%- form 'product', product, id: deal_form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                   <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-                  <button type="submit" name="add" class="cr-btn product-form__submit" {% unless product.available %}disabled{% endunless %}>
+                  <button type="submit" name="add" class="cr-btn product-form__submit cr-deal__buy" {% unless product.available %}disabled{% endunless %}>
                     <span>{% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
                     {%- render 'loading-spinner' -%}
                   </button>
@@ -112,14 +120,15 @@
                 {%- endform -%}
               </product-form>
             {%- else -%}
-              <a href="{{ product.url }}" class="cr-btn">{{ 'products.product.choose_options' | t }}</a>
+              <a href="{{ product.url }}" class="cr-btn cr-deal__buy">{{ 'products.product.choose_options' | t }}</a>
             {%- endif -%}
           {%- endif -%}
           {%- if section.settings.link_label != blank -%}
-            <a href="{{ section.settings.link_url | default: routes.all_products_collection_url }}" class="cr-btn cr-btn--paper">{{ section.settings.link_label | escape }}</a>
+            <a href="{{ section.settings.link_url | default: routes.all_products_collection_url }}" class="cr-btn cr-btn--paper cr-deal__more">{{ section.settings.link_label | escape }}</a>
           {%- endif -%}
         </div>
       </div>
+      <span class="cr-deal__panel" aria-hidden="true"></span>
     </div>
   </div>
 </section>
@@ -137,6 +146,8 @@
       h.textContent = pad(Math.floor(left / 3600));
       m.textContent = pad(Math.floor(left % 3600 / 60));
       s.textContent = pad(left % 60);
+      var hms = h.textContent + ':' + m.textContent + ':' + s.textContent;
+      root.querySelectorAll('[data-cr-hms]').forEach(function (el) { el.textContent = hms; });
     }
     tick(); setInterval(tick, 1000);
   })();
@@ -156,6 +167,8 @@
     { "type": "text", "id": "perk_2", "default": "Free UK delivery over £25, tracked", "label": "Perk 2" },
     { "type": "text", "id": "perk_3", "default": "30-day returns, refund in 5 working days", "label": "Perk 3" },
     { "type": "range", "id": "low_stock", "min": 0, "max": 50, "step": 1, "default": 12, "label": "Show “only N left” at or below" },
+    { "type": "text", "id": "receipt_label", "default": "Delivery", "label": "Phone receipt: third row label" },
+    { "type": "text", "id": "receipt_line", "default": "Free over £25, tracked", "label": "Phone receipt: third row" },
     { "type": "text", "id": "link_label", "default": "See all deals", "label": "Second button label" },
     { "type": "url", "id": "link_url", "label": "Second button link" }
   ],

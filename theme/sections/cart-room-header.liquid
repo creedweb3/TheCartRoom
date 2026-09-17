@@ -33,6 +33,17 @@
     try { sessionStorage.setItem('cr_variant', v); } catch (e) {}
     document.documentElement.setAttribute('data-cr-variant', v);
   })();
+  // Deal of the day: three arrangements per screen size (cart-room-8.css, "Deal sets"), one drawn per session.
+  // a = clock under the picture / editorial / receipt · b = cream till / clock under the picture / centred ·
+  // c = editorial / editorial / buy bar. ?deal=a|b|c forces one.
+  (function () {
+    var d = null;
+    try { d = new URLSearchParams(location.search).get('deal'); } catch (e) {}
+    try { if (!/^[abc]$/.test(d || '')) d = sessionStorage.getItem('cr_deal'); } catch (e) {}
+    if (!/^[abc]$/.test(d || '')) d = 'abc'.charAt(Math.floor(Math.random() * 3));
+    try { sessionStorage.setItem('cr_deal', d); } catch (e) {}
+    document.documentElement.setAttribute('data-deal', d);
+  })();
 </script>
 {%- if template.name == 'product' -%}
 <script>
