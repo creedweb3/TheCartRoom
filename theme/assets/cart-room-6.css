@@ -61,8 +61,11 @@
 @keyframes cr-fit-in { 0% { opacity: 0; transform: scale(0.6) translateY(-0.15em); } 70% { opacity: 1; transform: scaleY(1.06) translateY(0.02em); } 100% { opacity: 1; transform: none; } }
 @keyframes cr-fit-in-torn { 0% { opacity: 0; transform: scale(0.6) rotate(-2deg) translateY(-0.15em); } 70% { opacity: 1; transform: scaleY(1.06) rotate(-2deg) translateY(0.02em); } 100% { opacity: 1; transform: rotate(-2deg); } }
 @keyframes cr-fit-in-tag { 0% { opacity: 0; transform: scale(0.6) rotate(-4deg) translateY(-0.15em); } 70% { opacity: 1; transform: scaleY(1.06) rotate(-4deg) translateY(0.02em); } 100% { opacity: 1; transform: rotate(-4deg); } }
+/* while typing, the box follows each letter closely (the 0.45s ease would lag behind the caret) */
+.cr-flip--fit.cr-typing { transition-duration: 0.09s; transition-timing-function: linear; }
+.cr-flip--fit .cr-caret { opacity: 0.6; }
 /* the badge itself eases so it never jumps */
-.cr-colhead__title .cr-count { transition: transform 0.45s cubic-bezier(0.6, 0, 0.3, 1); }
+.cr-colhead__title .cr-count { transition: transform 0.45s cubic-bezier(0.6, 0, 0.3, 1); flex: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .cr-flip > span { animation: none !important; }

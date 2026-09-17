@@ -76,6 +76,27 @@
         </article>
       {%- endif -%}
 
+      {%- if delivery_page != blank or returns_page != blank -%}
+        <article class="cr-sticker cr-detail cr-detail--ink">
+          <span class="cr-detail__tab cr-detail__tab--yellow">Delivery &amp; returns</span>
+          <div class="cr-detail__pair">
+            {%- if delivery_page != blank -%}
+              <div>
+                <h3 class="cr-detail__h">{{ delivery_page.title | escape }}</h3>
+                <p>{{ delivery_page.content | split: '</p>' | first | strip_html | strip | truncatewords: 28 }}</p>
+                <a href="{{ delivery_page.url }}">Full delivery info &rarr;</a>
+              </div>
+            {%- endif -%}
+            {%- if returns_page != blank -%}
+              <div>
+                <h3 class="cr-detail__h">{{ returns_page.title | escape }}</h3>
+                <p>{{ returns_page.content | split: '</p>' | first | strip_html | strip | truncatewords: 28 }}</p>
+                <a href="{{ returns_page.url }}">How returns work &rarr;</a>
+              </div>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endif -%}
       {%- if size_chart != blank -%}
         <article class="cr-sticker cr-detail cr-detail--wide" id="cr-size-chart">
           <span class="cr-detail__tab cr-detail__tab--yellow">Size chart</span>
@@ -109,27 +130,6 @@
         </article>
       {%- endif -%}
 
-      {%- if delivery_page != blank or returns_page != blank -%}
-        <article class="cr-sticker cr-detail cr-detail--ink">
-          <span class="cr-detail__tab cr-detail__tab--yellow">Delivery &amp; returns</span>
-          <div class="cr-detail__pair">
-            {%- if delivery_page != blank -%}
-              <div>
-                <h3 class="cr-detail__h">{{ delivery_page.title | escape }}</h3>
-                <p>{{ delivery_page.content | strip_html | truncatewords: 32 }}</p>
-                <a href="{{ delivery_page.url }}">Full delivery info &rarr;</a>
-              </div>
-            {%- endif -%}
-            {%- if returns_page != blank -%}
-              <div>
-                <h3 class="cr-detail__h">{{ returns_page.title | escape }}</h3>
-                <p>{{ returns_page.content | strip_html | truncatewords: 32 }}</p>
-                <a href="{{ returns_page.url }}">How returns work &rarr;</a>
-              </div>
-            {%- endif -%}
-          </div>
-        </article>
-      {%- endif -%}
     </div>
   </div>
 </section>

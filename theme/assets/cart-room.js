@@ -210,8 +210,32 @@
         }, 45);
       });
     }
+    /* the fitted collection title types: letters are deleted then typed, and after every letter the box is
+       re-measured to the visible text, so the count badge is pulled back and pushed out by the letters
+       themselves — no box moving ahead of the word */
+    function runTypeFit(f, toB) {
+      var fa = f.querySelector('.cr-flip__a'), fb = f.querySelector('.cr-flip__b');
+      var from = toB ? fa : fb, to = toB ? fb : fa, src = from.textContent, dst = to.textContent;
+      var measure = function (el) { f.style.setProperty('--cr-w', el.getBoundingClientRect().width + 'px'); };
+      textBusy++; f.classList.add('cr-typing');
+      return new Promise(function (res) {
+        var i = src.length; from.style.opacity = 1; to.style.opacity = 0;
+        var del = setInterval(function () {
+          i--; from.textContent = src.slice(0, i); if (i > 0) from.appendChild(caret()); measure(from);
+          if (i <= 0) {
+            clearInterval(del); from.textContent = ''; from.style.opacity = 0; to.style.opacity = 1; to.textContent = '';
+            var j = 0; var typ = setInterval(function () {
+              j++; to.textContent = dst.slice(0, j); if (j < dst.length) to.appendChild(caret()); measure(to);
+              if (j >= dst.length) { clearInterval(typ); to.textContent = dst; from.textContent = src; measure(to); done(); }
+            }, 58);
+          }
+        }, 42);
+        function done() { setTimeout(function () { fa.style.opacity = ''; fb.style.opacity = ''; f.classList.remove('cr-typing'); f.classList.toggle('is-b', toB); textBusy--; res(); }, 100); }
+      });
+    }
     function pickSwitch(f) {
-      if (textBusy > 0 || (f && f.classList.contains('cr-flip--fit'))) return runPop;
+      if (f && f.classList.contains('cr-flip--fit')) return runTypeFit;
+      if (textBusy > 0) return runPop;
       var r = Math.random();
       return r < 0.6 ? runPop : r < 0.85 ? runType : runScramble;
     }
