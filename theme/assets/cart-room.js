@@ -718,6 +718,23 @@
     });
   }
 
-  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initTitleFit(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); initSearch(); }
+  /* Deal of the day: the product name steps its size down until it fits on two lines at most, whatever the
+     layout set or screen, so a long name never pushes the card out of shape. Re-checked on resize. */
+  function initDealTitleFit() {
+    var titles = document.querySelectorAll('.cr-deal__title');
+    if (!titles.length) return;
+    function lines(el) { var a = el.querySelector('a') || el, r = a.getClientRects(); return r.length || 1; }
+    function fit(el) {
+      el.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      while (lines(el) > 2 && size > 15) { size -= 1; el.style.fontSize = size + 'px'; }
+    }
+    function all() { titles.forEach(fit); }
+    all();
+    window.addEventListener('resize', all);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  }
+
+  function start() { initMascot(); initBasketBump(); initStamps(); initTimerTicks(); initTitleFit(); initNicknames(); initPdp(); initJoinArrow(); initDetailsLone(); initSearch(); initDealTitleFit(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

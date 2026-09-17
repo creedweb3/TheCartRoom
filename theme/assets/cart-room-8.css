@@ -486,7 +486,7 @@ html[data-deal-frame="stamp"] .cr-deal__media { background: radial-gradient(circ
 html[data-deal-frame="stamp"] .cr-deal__media > a { clip-path: none; border: var(--cr-line) solid var(--cr-ink); }
 html[data-deal-frame="sticker"] .cr-deal__media { background: var(--cr-paper); padding: 1.2rem; border: var(--cr-line) solid var(--cr-ink); border-radius: 2.2rem; box-shadow: 0.5rem 0.5rem 0 var(--cr-ink); clip-path: none; transform: rotate(-3deg); overflow: visible; position: relative; }
 html[data-deal-frame="sticker"] .cr-deal__media > a { clip-path: none; border-radius: 1.2rem; overflow: hidden; }
-html[data-deal-frame="sticker"] .cr-deal__media::before, html[data-deal-frame="sticker"] .cr-deal__media::after { content: ""; position: absolute; width: 30%; max-width: 9.6rem; height: 2.6rem; background: rgba(255, 255, 255, 0.72); border: 0.1rem dashed rgba(17, 17, 17, 0.35); z-index: 2; pointer-events: none; }
+html[data-deal-frame="sticker"] .cr-deal__media::before, html[data-deal-frame="sticker"] .cr-deal__media::after { content: ""; position: absolute; width: 30%; max-width: 9.6rem; height: 2.6rem; background: rgba(230, 59, 46, 0.88); border: 0.1rem dashed rgba(17, 17, 17, 0.45); z-index: 2; pointer-events: none; }
 html[data-deal-frame="sticker"] .cr-deal__media::before { left: -1.8rem; top: -1rem; transform: rotate(-8deg); }
 html[data-deal-frame="sticker"] .cr-deal__media::after { right: -1.8rem; bottom: -1rem; transform: rotate(-8deg); }
 /* the dotted line: clock first, then two perks */
@@ -522,7 +522,7 @@ html[data-deal="a"] .cr-deal .cr-timer { justify-content: space-between; align-s
 html[data-deal="a"] .cr-deal .cr-timer__cell { flex: 1; }
 html[data-deal="a"] .cr-deal__perks { grid-template-columns: 1fr; }
 html[data-deal="a"] .cr-deal__actions { align-self: start; }
-html[data-deal="b"] .cr-deal { grid-template-columns: 4fr 5fr 3.2fr; grid-template-areas: 'media title prices' 'media text timer' 'media perks stock' 'media perks actions'; }
+html[data-deal="b"] .cr-deal { grid-template-columns: 4.8fr 4.2fr 3.2fr; grid-template-areas: 'media title prices' 'media text timer' 'media perks stock' 'media perks actions'; }
 html[data-deal="b"] .cr-deal__media { grid-area: media; display: flex; }
 html[data-deal="b"] .cr-deal__title { grid-area: title; display: block; }
 html[data-deal="b"] .cr-deal__prices { grid-area: prices; display: flex; }
@@ -535,7 +535,7 @@ html[data-deal="b"] .cr-deal .cr-timer { grid-area: timer; display: flex; }
 html[data-deal="b"] .cr-deal__actions { grid-area: actions; display: flex; }
 html[data-deal="b"] .cr-deal__panel { display: none; }
 html[data-deal="b"] .cr-deal { gap: 1.6rem 3.2rem; grid-template-rows: auto auto auto 1fr; }
-html[data-deal="b"] .cr-deal__media { aspect-ratio: 4 / 3; align-self: center; }
+html[data-deal="b"] .cr-deal__media { aspect-ratio: 1; align-self: center; }
 html[data-deal="b"] .cr-deal__stock { position: relative; z-index: 1; margin: 0 0.8rem 0 0.4rem; }
 html[data-deal="b"] .cr-deal__panel { display: block; grid-area: auto; grid-column: 3; grid-row: 1 / -1; align-self: stretch; margin: -1.2rem -1.2rem -1.2rem -1.6rem; background: var(--cr-cream); border: var(--cr-line) solid var(--cr-ink); border-radius: calc(var(--cr-radius) - 0.4rem); z-index: 0; }
 html[data-deal="b"] .cr-deal__prices, html[data-deal="b"] .cr-deal .cr-timer, html[data-deal="b"] .cr-deal__actions { position: relative; z-index: 1; margin: 0 0.8rem 0 0.4rem; }
