@@ -42,6 +42,53 @@
           <div class="rte">{{ section.settings.text }}</div>
         {%- endif -%}
 
+        {%- comment -%} Why it's worth it: the product's own highlights (custom.highlights, first three lines) or the
+            section's three perks; then the stock line when the variant is tracked and running low. {%- endcomment -%}
+        {%- if product != blank -%}
+          {%- liquid
+            assign perks = ''
+            assign hl = product.metafields.custom.highlights.value
+            if hl != blank
+              assign lines = hl | newline_to_br | split: '<br />'
+              assign shown = 0
+              for line in lines
+                assign l = line | strip | escape
+                if l != blank and shown < 3
+                  assign perks = perks | append: '<li>' | append: l | append: '</li>'
+                  assign shown = shown | plus: 1
+                endif
+              endfor
+            endif
+            if perks == ''
+              assign p1 = section.settings.perk_1 | escape
+              assign p2 = section.settings.perk_2 | escape
+              assign p3 = section.settings.perk_3 | escape
+              if p1 != blank
+                assign perks = perks | append: '<li>' | append: p1 | append: '</li>'
+              endif
+              if p2 != blank
+                assign perks = perks | append: '<li>' | append: p2 | append: '</li>'
+              endif
+              if p3 != blank
+                assign perks = perks | append: '<li>' | append: p3 | append: '</li>'
+              endif
+            endif
+            assign v = product.selected_or_first_available_variant
+            assign qty = 0
+            if v.inventory_management != blank and v.inventory_policy == 'deny'
+              assign qty = v.inventory_quantity
+            endif
+          -%}
+          {%- if perks != '' -%}
+            <ul class="cr-deal__perks">{{ perks }}</ul>
+          {%- endif -%}
+          {%- if qty > 0 and qty <= section.settings.low_stock -%}
+            <span class="cr-deal__stock">Only {{ qty }} left at this price</span>
+          {%- elsif product.available == false -%}
+            <span class="cr-deal__stock">Gone for today &mdash; back tomorrow</span>
+          {%- endif -%}
+        {%- endif -%}
+
         <div class="cr-timer" data-cr-timer role="timer" aria-label="Time left on this deal">
           <div class="cr-timer__cell"><span class="cr-timer__num" data-cr-h>00</span><span class="cr-timer__lbl">hrs</span></div>
           <span class="cr-timer__sep">:</span>
@@ -104,6 +151,11 @@
     { "type": "product", "id": "product", "label": "Product" },
     { "type": "text", "id": "placeholder_title", "default": "Today's deal drops at 9 am", "label": "Title when no product is set" },
     { "type": "richtext", "id": "text", "default": "<p>One thing, one day, one silly price. Resets at midnight.</p>", "label": "Text" },
+    { "type": "header", "content": "Why it's worth it", "info": "Used when the product has no highlights of its own" },
+    { "type": "text", "id": "perk_1", "default": "Tested by us before it went on the shelf", "label": "Perk 1" },
+    { "type": "text", "id": "perk_2", "default": "Free UK delivery over £25, tracked", "label": "Perk 2" },
+    { "type": "text", "id": "perk_3", "default": "30-day returns, refund in 5 working days", "label": "Perk 3" },
+    { "type": "range", "id": "low_stock", "min": 0, "max": 50, "step": 1, "default": 12, "label": "Show “only N left” at or below" },
     { "type": "text", "id": "link_label", "default": "See all deals", "label": "Second button label" },
     { "type": "url", "id": "link_url", "label": "Second button link" }
   ],

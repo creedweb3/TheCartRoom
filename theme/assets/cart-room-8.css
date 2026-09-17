@@ -438,3 +438,27 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-searchform input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .cr-searchmore { text-align: center; margin: 3.2rem 0 0; }
 [data-cr-search-results]:empty { display: none; }
+
+/* ===== Deal of the day: the picture fills its frame, and the words side gets the perks and a stock line ===== */
+.cr-deal__media > a { display: block; width: 100%; height: 100%; } /* the link was shrink-wrapping the picture to its natural size */
+.cr-deal__media img { object-fit: cover; }
+.cr-deal__perks { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.7rem 2rem; font-size: 1.5rem; line-height: 1.35; color: var(--cr-ink); }
+.cr-deal__perks li { position: relative; padding-left: 2.6rem; }
+.cr-deal__perks li::before { content: ""; position: absolute; left: 0; top: 0.15rem; width: 1.7rem; height: 1.7rem; border: 0.2rem solid var(--cr-ink); border-radius: 0.4rem; background: var(--cr-paper); rotate: -6deg; }
+.cr-deal__perks li::after { content: "\2713"; position: absolute; left: 0.25rem; top: -0.1rem; font-family: var(--cr-display); font-size: 1.5rem; line-height: 1.7rem; color: var(--cr-ink); }
+.cr-deal__stock { display: inline-block; margin: 0 0 0.4rem; padding: 0.4rem 1rem 0.25rem; background: var(--cr-red); color: var(--cr-paper); border: 0.2rem solid var(--cr-ink); border-radius: 0.6rem; box-shadow: 0.2rem 0.2rem 0 var(--cr-ink); font-family: var(--cr-display); font-size: 1.3rem; letter-spacing: 0.04em; text-transform: uppercase; transform: rotate(-1.5deg); }
+@media screen and (min-width: 990px) {
+  .cr-deal__perks { grid-template-columns: 1fr 1fr; margin-bottom: 2rem; }
+  .cr-deal .rte { font-size: 1.7rem; max-width: 52ch; }
+  .cr-deal__title { margin-bottom: 1.4rem; }
+}
+@media screen and (max-width: 749px) {
+  /* the phone deal is a named-area grid with the words' wrapper set to display: contents (cart-room-5.css); give the new pieces a row */
+  .cr-deal { grid-template-areas: 'media title' 'media prices' 'media text' 'perks perks' 'stock stock' 'timer timer' 'cta cta'; }
+  .cr-deal__perks { grid-area: perks; margin: 0.4rem 0 0; font-size: 1.4rem; }
+  .cr-deal__stock { grid-area: stock; justify-self: start; margin: 0.4rem 0 0; }
+}
+
+/* ===== "New" on a card is a badge now, not a faint stamp: red like Save, top-left like Sold out ===== */
+.cr-card__stamp--new { left: 0.8rem; top: 0.8rem; right: auto; bottom: auto; padding: 0.5rem 1rem 0.3rem; background: var(--cr-red); color: var(--cr-paper); border: 0.2rem solid var(--cr-ink); border-radius: 0.6rem; box-shadow: 0.2rem 0.2rem 0 var(--cr-ink); font-size: 1.3rem; letter-spacing: 0.04em; transform: rotate(-6deg); mix-blend-mode: normal; opacity: 1; }
+@media screen and (max-width: 749px) { .cr-card__stamp--new { font-size: 1.1rem; padding: 0.4rem 0.8rem 0.25rem; } }
