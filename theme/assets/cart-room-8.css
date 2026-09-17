@@ -537,13 +537,15 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-dl__barprice { font-family: var(--cr-display); font-size: 28px; line-height: normal; color: var(--cr-yellow); }
 .cr-dl__tap { font-family: var(--cr-display); font-size: 14px; line-height: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cr-yellow); }
 /* the cream till (D4) */
-.cr-dl__till { background: var(--cr-cream); border: 3px solid var(--cr-ink); border-radius: 11px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; align-self: start; }
+.cr-dl__till { background: var(--cr-cream); border: 3px solid var(--cr-ink); border-radius: 11px; padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; align-self: start; }
+.cr-dl__till .cr-dl__prices.stack { align-items: center; }
 .cr-dl__till .cr-dl__btn.wide { margin-top: 2px; }
 /* phones: no buttons, the whole card is the tap */
 .cr-dl__hit { display: none; }
 
 /* desktop grids */
 .cr-dl--d10 { grid-template-columns: 5fr 7fr; } .cr-dl--d10 .cr-dl__media { align-self: center; }
+.cr-dl--d10 .cr-dl__btns, .cr-dl--t9 .cr-dl__btns { justify-content: center; }
 .cr-dl--d9 { grid-template-columns: 7fr 5fr; align-items: stretch; } .cr-dl--d9 .cr-dl__media { align-self: center; }
 .cr-dl--d4 { grid-template-columns: 4.8fr 4.2fr 3.2fr; align-items: stretch; } .cr-dl--d4 .cr-dl__media { align-self: center; }
 /* tablet grids */
