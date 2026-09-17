@@ -8,6 +8,7 @@
 {{ "cart-room-5.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-6.css" | asset_url | stylesheet_tag }}
 {{ "cart-room-7.css" | asset_url | stylesheet_tag }}
+{{ "cart-room-8.css" | asset_url | stylesheet_tag }}
 {% render 'cart-room-nicknames-json' %}
 <script src="{{ "cart-room.js" | asset_url }}" defer="defer"></script>
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
@@ -33,6 +34,35 @@
     document.documentElement.setAttribute('data-cr-variant', v);
   })();
 </script>
+{%- if template.name == 'product' -%}
+<script>
+  // Product page sets: eight curated combinations of buy-box / details / goes-with / trust layouts (+ picture frame and buy-box rhythm)
+  // (cart-room-8.css). One is drawn per browser session and kept in a session cookie, so it holds
+  // across reloads, tabs and other products, and re-rolls when the browser is closed. ?set=<name>
+  // forces one and pins it for the session; the theme editor always gets shop-floor.
+  (function () {
+    var SETS = {
+      'shop-floor':   { main: 'rail', details: 'wall',      related: 'carousel', trust: 'band',     frame: 'torn',   buy: 'air' },
+      'sticker-wall': { main: 'rail', details: 'masonry',   related: 'ticks',    trust: 'stickers', frame: 'diecut', buy: 'ticket' },
+      'big-yellow':   { main: 'rail', details: 'bento',     related: 'tilted',   trust: 'slim',     frame: 'diecut', buy: 'compact' },
+      'paper-trail':  { main: 'rail', details: 'label',     related: 'bundle',   trust: 'receipt',  frame: 'torn',   buy: 'ticket' },
+      'tidy':         { main: 'rail', details: 'tabs',      related: 'rows',     trust: 'sticker',  frame: 'ticket', buy: 'ticket' },
+      'editorial':    { main: 'rail', details: 'editorial', related: 'carousel', trust: 'grid',     frame: 'paper',  buy: 'air' },
+      'fun-fair':     { main: 'rail', details: 'strip',     related: 'ticks',    trust: 'rosettes', frame: 'ticket', buy: 'compact' },
+      'bundle-up':    { main: 'rail', details: 'bento',     related: 'bundle',   trust: 'stickers', frame: 'torn',   buy: 'air' }
+    };
+    var names = Object.keys(SETS), name = null;
+    try { name = new URLSearchParams(location.search).get('set'); } catch (e) {}
+    if (!SETS[name]) { name = null; try { name = (document.cookie.match(/(?:^|; )cr_set=([a-z-]+)/) || [])[1]; } catch (e) {} }
+    if (window.Shopify && Shopify.designMode) name = 'shop-floor';
+    if (!SETS[name]) name = names[Math.floor(Math.random() * names.length)];
+    try { document.cookie = 'cr_set=' + name + '; path=/; SameSite=Lax'; } catch (e) {}
+    var html = document.documentElement, set = SETS[name];
+    html.setAttribute('data-pdp-set', name);
+    for (var k in set) html.setAttribute('data-pdp-' + k, set[k]);
+  })();
+</script>
+{%- endif -%}
 <script>
   // Phone menu choreography. The motion itself is CSS (cart-room-5.css, "Phone menu"), keyed off Origin's
   // .menu-opening state and an html.cr-menu-closing class this adds for the 1.9s rewind. This script:

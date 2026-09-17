@@ -142,9 +142,9 @@ const template = {
       block_order: Object.keys(trustBlocks),
       settings: { show_payment: true, payment_label: 'Secure checkout' },
     },
-    related: { type: 'cart-room-related', settings: { eyebrow: 'Same basket', title: 'Goes with', limit: 4 } },
+    related: { type: 'cart-room-related', settings: { eyebrow: 'Same basket', title: 'Goes with', limit: 6 } },
   },
-  order: ['main', 'details', 'trust', 'related'],
+  order: ['main', 'details', 'related', 'trust'],
 };
 
 fs.writeFileSync(path.join(root, 'theme/templates/product.json'), JSON.stringify(template, null, 2) + '\n');

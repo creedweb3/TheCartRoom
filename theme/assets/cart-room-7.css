@@ -12,7 +12,6 @@
 /* ---- gallery: framed like a photo stuck on the wall ---------------------------- */
 .product__media-list { gap: 1rem; }
 .product__media-item .product-media-container { position: relative; background: var(--cr-paper); border: var(--cr-line) solid var(--cr-ink); border-radius: var(--cr-radius); box-shadow: var(--cr-shadow); overflow: hidden; }
-.product__media-item .product-media-container::after { content: ""; position: absolute; left: 50%; top: 0.6rem; width: 8rem; height: 2.2rem; translate: -50% 0; rotate: -3deg; z-index: 2; background: rgba(255, 206, 27, 0.75); border: 0.2rem solid var(--cr-ink); border-radius: 0.3rem; pointer-events: none; }
 .product__media-item .product-media-container img { border-radius: 0; }
 .product__media-icon, .product__media-toggle .product__media-icon { background: var(--cr-yellow); border: 0.2rem solid var(--cr-ink); box-shadow: 0.2rem 0.2rem 0 var(--cr-ink); }
 .product__media-icon .icon { color: var(--cr-ink); }
@@ -29,6 +28,7 @@
 .cr-pdp__dept { margin: 0; text-decoration: none; font-size: 1.3rem; }
 .cr-pdp__dept:hover { transform: rotate(0) translateY(-0.2rem); }
 .cr-pdp__dept .cr-flip--fit { display: inline-grid; }
+.cr-pdp__dept .cr-flip > span { justify-self: center; } /* the word sits in the middle of the box, whichever word is showing */
 .cr-pdp__vendor { font-family: var(--cr-body); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cr-muted); }
 .cr-pdp__title { font-size: clamp(2.8rem, 3.4vw, 4.2rem); line-height: 0.98; text-wrap: balance; color: var(--cr-ink); }
 /* Origin's own title block is gone from the template; belt and braces if it ever comes back */
@@ -38,10 +38,13 @@
 .product__info-container .price--large { display: inline-flex; align-items: baseline; gap: 0.8rem; margin: 0.2rem 0 0 !important; }
 .product__info-container .price--large .price__container { display: inline-flex; align-items: baseline; gap: 0.8rem; }
 .product__info-container .price--large .price-item { font-family: var(--cr-display); font-size: 2.6rem; letter-spacing: 0.02em; color: var(--cr-ink); }
-.product__info-container .price--large .price-item--last, .product__info-container .price--large .price__regular .price-item--regular { display: inline-block; background: var(--cr-yellow); border: 0.2rem solid var(--cr-ink); border-radius: 0.5rem; padding: 0.55em 0.55em 0.25em 0.95em; position: relative; clip-path: polygon(0.45em 0, 100% 0, 100% 100%, 0.45em 100%, 0 50%); rotate: -2deg; }
-.product__info-container .price--large .price-item--last::before, .product__info-container .price--large .price__regular .price-item--regular::before { content: ""; position: absolute; left: 0.38em; top: 50%; width: 0.22em; height: 0.22em; margin-top: -0.11em; border-radius: 50%; background: var(--cr-ink); }
-.product__info-container .price--on-sale .price__sale .price-item--regular { font-size: 1.8rem; color: var(--cr-muted); text-decoration: line-through; background: none; border: 0; clip-path: none; padding: 0; rotate: 0; }
-.product__info-container .price--on-sale .price__sale .price-item--regular::before { display: none; }
+/* price tag: an ink tag shape with a yellow copy inset 0.2rem on top, so the outline follows the point
+   exactly (a border can't turn the corner of a clip-path, and a rotated square never quite lined up) */
+.product__info-container .price--large .price-item--last, .product__info-container .price--large .price__regular .price-item--regular { display: inline-block; background: var(--cr-ink); border: 0; border-radius: 0; padding: 0.6em 0.7em 0.3em 1.1em; position: relative; isolation: isolate; clip-path: polygon(0.5em 0, 100% 0, 100% 100%, 0.5em 100%, 0 50%); rotate: -2deg; }
+.product__info-container .price--large .price-item--last::after, .product__info-container .price--large .price__regular .price-item--regular::after { content: ""; position: absolute; inset: 0.2rem; z-index: -1; background: var(--cr-yellow); clip-path: polygon(0.5em 0, 100% 0, 100% 100%, 0.5em 100%, 0 50%); }
+.product__info-container .price--large .price-item--last::before, .product__info-container .price--large .price__regular .price-item--regular::before { content: ""; position: absolute; left: 0.52em; top: 50%; width: 0.22em; height: 0.22em; margin-top: -0.11em; border-radius: 50%; background: var(--cr-ink); z-index: 1; }
+.product__info-container .price--on-sale .price__sale .price-item--regular { font-size: 1.8rem; color: var(--cr-muted); text-decoration: line-through; background: none; border: 0; clip-path: none; padding: 0; rotate: none; }
+.product__info-container .price--on-sale .price__sale .price-item--regular::before, .product__info-container .price--on-sale .price__sale .price-item--regular::after { display: none; }
 .product__info-container .price .badge { font-family: var(--cr-display); border: 0.2rem solid var(--cr-ink); border-radius: 999px; background: var(--cr-red); color: var(--cr-paper); letter-spacing: 0.06em; }
 .product__tax.caption { font-size: 1.2rem; color: var(--cr-muted); }
 .product__info-container .installment { font-size: 1.3rem; color: var(--cr-muted); }
@@ -106,7 +109,7 @@
 .cr-detail--ink a { color: var(--cr-yellow); font-weight: 700; }
 .cr-detail:nth-child(odd) { rotate: -0.4deg; }
 .cr-detail:nth-child(even) { rotate: 0.4deg; }
-.cr-detail--wide { rotate: 0; }
+.cr-detail--wide { rotate: none; }
 .cr-detail__tab { position: absolute; top: -1.4rem; left: 2rem; display: inline-block; padding: 0.45rem 1.2rem 0.25rem; background: var(--cr-paper); border: 0.2rem solid var(--cr-ink); border-radius: 999px; font-family: var(--cr-display); font-size: 1.3rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cr-ink); rotate: -2deg; box-shadow: 0.25rem 0.25rem 0 var(--cr-ink); }
 .cr-detail__tab--yellow { background: var(--cr-yellow); }
 .cr-detail__body { font-size: 1.6rem; line-height: 1.55; color: inherit; max-width: 68ch; }
@@ -163,7 +166,7 @@
 @media (max-width: 749px) {
   .cr-details__grid { grid-template-columns: 1fr; gap: 2.4rem; }
   .cr-detail { padding: 2.6rem 1.8rem 2rem; }
-  .cr-detail:nth-child(odd), .cr-detail:nth-child(even) { rotate: 0; }
+  .cr-detail:nth-child(odd), .cr-detail:nth-child(even) { rotate: none; }
   .cr-pdp__title { font-size: 2.8rem; }
   .product__info-container .price--large .price-item { font-size: 2.2rem; }
   .product-form__quantity .quantity { width: 100%; }

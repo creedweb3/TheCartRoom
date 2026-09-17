@@ -183,14 +183,14 @@
       "settings": {
         "eyebrow": "Same basket",
         "title": "Goes with",
-        "limit": 4
+        "limit": 6
       }
     }
   },
   "order": [
     "main",
     "details",
-    "trust",
-    "related"
+    "related",
+    "trust"
   ]
 }
