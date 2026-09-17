@@ -49,6 +49,20 @@
 .cr-flip--fit > .cr-flip__b { font-size: 0.72em; }
 .cr-colhead__title .cr-sk--torn { padding: 0.28em 0.5em 0.12em; }
 .cr-colhead__title .cr-sk--tag { padding: 0.28em 0.5em 0.12em 0.9em; }
+/* Sequenced swap for the fitted title: the box eases to the incoming word's width first (the count badge
+   rides along), the outgoing word shrinks away, and only once the box has settled (0.45s) does the new word
+   arrive — scaling up in place with no sideways overshoot, so it can never run under the badge. */
+.cr-flip--fit > span { animation-duration: 0.55s; }
+.cr-flip--fit.cr-go-pop > .cr-flip__a, .cr-flip--fit.cr-back-pop > .cr-flip__b { animation-name: cr-fit-out; }
+.cr-flip--fit.cr-go-pop > .cr-flip__b, .cr-flip--fit.cr-back-pop > .cr-flip__a { animation-name: cr-fit-in; animation-delay: 0.45s; }
+.cr-flip--fit.cr-go-pop > .cr-sk--torn { animation-name: cr-fit-in-torn; }
+.cr-flip--fit.cr-go-pop > .cr-sk--tag { animation-name: cr-fit-in-tag; }
+@keyframes cr-fit-out { 0% { opacity: 1; transform: none; } 20% { transform: translateY(-0.04em) rotate(-2deg); } 100% { opacity: 0; transform: scale(0.6) translateY(0.15em); } }
+@keyframes cr-fit-in { 0% { opacity: 0; transform: scale(0.6) translateY(-0.15em); } 70% { opacity: 1; transform: scaleY(1.06) translateY(0.02em); } 100% { opacity: 1; transform: none; } }
+@keyframes cr-fit-in-torn { 0% { opacity: 0; transform: scale(0.6) rotate(-2deg) translateY(-0.15em); } 70% { opacity: 1; transform: scaleY(1.06) rotate(-2deg) translateY(0.02em); } 100% { opacity: 1; transform: rotate(-2deg); } }
+@keyframes cr-fit-in-tag { 0% { opacity: 0; transform: scale(0.6) rotate(-4deg) translateY(-0.15em); } 70% { opacity: 1; transform: scaleY(1.06) rotate(-4deg) translateY(0.02em); } 100% { opacity: 1; transform: rotate(-4deg); } }
+/* the badge itself eases so it never jumps */
+.cr-colhead__title .cr-count { transition: transform 0.45s cubic-bezier(0.6, 0, 0.3, 1); }
 
 @media (prefers-reduced-motion: reduce) {
   .cr-flip > span { animation: none !important; }

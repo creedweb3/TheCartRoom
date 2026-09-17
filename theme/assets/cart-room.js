@@ -168,9 +168,13 @@
     function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
     function runPop(f, toB) {
+      var fit = f.classList.contains('cr-flip--fit');
       return new Promise(function (res) {
+        /* a fitted flip (the collection H1) eases its box to the incoming word first so the count badge
+           settles before the word lands; the CSS delays the incoming word by the same 0.45s */
+        if (fit) { var to = f.querySelector(toB ? '.cr-flip__b' : '.cr-flip__a'); f.style.setProperty('--cr-w', to.getBoundingClientRect().width + 'px'); }
         f.classList.remove('is-b'); f.classList.add(toB ? 'cr-go-pop' : 'cr-back-pop');
-        setTimeout(function () { f.classList.remove('cr-go-pop', 'cr-back-pop'); f.classList.toggle('is-b', toB); res(); }, 720);
+        setTimeout(function () { f.classList.remove('cr-go-pop', 'cr-back-pop'); f.classList.toggle('is-b', toB); res(); }, fit ? 1050 : 720);
       });
     }
     function runType(f, toB) {
@@ -206,8 +210,8 @@
         }, 45);
       });
     }
-    function pickSwitch() {
-      if (textBusy > 0) return runPop;
+    function pickSwitch(f) {
+      if (textBusy > 0 || (f && f.classList.contains('cr-flip--fit'))) return runPop;
       var r = Math.random();
       return r < 0.6 ? runPop : r < 0.85 ? runType : runScramble;
     }
@@ -220,7 +224,7 @@
         if (document.visibilityState === 'visible' && busy < maxOn) {
           var now = Date.now(), pool = flips.filter(function (f) { return !f._crBusy && (cooldown.get(f) || 0) < now; });
           if (pool.length) {
-            var f = pool[Math.floor(Math.random() * pool.length)], go = pickSwitch(), back = pickSwitch();
+            var f = pool[Math.floor(Math.random() * pool.length)], go = pickSwitch(f), back = pickSwitch(f);
             f._crBusy = true; busy++;
             go(f, true)
               .then(function () { return wait(rnd(2500, 4000)); })
