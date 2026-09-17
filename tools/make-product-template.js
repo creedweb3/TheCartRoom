@@ -113,7 +113,7 @@ const template = {
       settings: {
         enable_sticky_info: true,
         color_scheme: 'scheme-1',
-        media_size: 'small',
+        media_size: 'medium',
         constrain_to_viewport: true,
         media_fit: 'contain',
         gallery_layout: 'thumbnail_slider',

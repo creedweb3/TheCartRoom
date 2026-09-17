@@ -104,15 +104,10 @@
 .cr-detail--wide { grid-column: 1 / -1; }
 .cr-detail--ink { background: var(--cr-ink); color: var(--cr-paper); box-shadow: 0.5rem 0.5rem 0 var(--cr-yellow); }
 .cr-detail--ink a { color: var(--cr-yellow); font-weight: 700; }
-/* the half-width cards are stuck to the wall: a tape strip at the top and a small, alternating tilt that
-   the tape explains. Wide cards lie flat. Tilts are large enough to read as intended, not as a misprint. */
-.cr-detail:not(.cr-detail--wide) { rotate: -0.9deg; margin-top: 0.6rem; }
-.cr-detail:not(.cr-detail--wide):nth-child(even) { rotate: 0.9deg; }
-.cr-detail:not(.cr-detail--wide)::before { content: ""; position: absolute; top: -1.1rem; left: 50%; width: 7rem; height: 2.2rem; translate: -50% 0; rotate: -4deg; background: rgba(255, 206, 27, 0.78); border: 0.2rem solid var(--cr-ink); border-radius: 0.3rem; z-index: 2; }
-.cr-detail:not(.cr-detail--wide):nth-child(even)::before { rotate: 5deg; left: 56%; }
+.cr-detail:nth-child(odd) { rotate: -0.4deg; }
+.cr-detail:nth-child(even) { rotate: 0.4deg; }
 .cr-detail--wide { rotate: 0; }
-.cr-detail--ink::before { background: rgba(255, 206, 27, 0.95); }
-.cr-detail__tab { position: absolute; top: -1.4rem; left: 1.6rem; display: inline-block; padding: 0.45rem 1.2rem 0.25rem; background: var(--cr-paper); border: 0.2rem solid var(--cr-ink); border-radius: 999px; font-family: var(--cr-display); font-size: 1.3rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cr-ink); rotate: -2deg; box-shadow: 0.25rem 0.25rem 0 var(--cr-ink); }
+.cr-detail__tab { position: absolute; top: -1.4rem; left: 2rem; display: inline-block; padding: 0.45rem 1.2rem 0.25rem; background: var(--cr-paper); border: 0.2rem solid var(--cr-ink); border-radius: 999px; font-family: var(--cr-display); font-size: 1.3rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cr-ink); rotate: -2deg; box-shadow: 0.25rem 0.25rem 0 var(--cr-ink); }
 .cr-detail__tab--yellow { background: var(--cr-yellow); }
 .cr-detail__body { font-size: 1.6rem; line-height: 1.55; color: inherit; max-width: 68ch; }
 .cr-detail__body p:last-child { margin-bottom: 0; }
@@ -168,7 +163,7 @@
 @media (max-width: 749px) {
   .cr-details__grid { grid-template-columns: 1fr; gap: 2.4rem; }
   .cr-detail { padding: 2.6rem 1.8rem 2rem; }
-  .cr-detail:not(.cr-detail--wide), .cr-detail:not(.cr-detail--wide):nth-child(even) { rotate: 0; margin-top: 0.4rem; }
+  .cr-detail:nth-child(odd), .cr-detail:nth-child(even) { rotate: 0; }
   .cr-pdp__title { font-size: 2.8rem; }
   .product__info-container .price--large .price-item { font-size: 2.2rem; }
   .product-form__quantity .quantity { width: 100%; }
