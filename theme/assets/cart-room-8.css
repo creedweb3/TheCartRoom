@@ -589,7 +589,7 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
    Origin's wrappers dissolve so the blocks become grid items; the desktop rhythm's negative margins are replaced
    by plain spacing. The :is(html[data-pdp-set], html) prefix only exists to outrank those desktop rules. ===== */
 @media screen and (min-width: 750px) and (max-width: 989px) {
-  product-info .product { display: grid !important; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: 2.8rem; row-gap: 0; align-items: start; }
+  product-info .product { display: grid !important; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: 3.2rem !important; row-gap: 0 !important; align-items: start; }
   product-info .product__info-wrapper, :is(html[data-pdp-set], html) product-info .product__info-container { display: contents !important; }
   product-info .product__media-wrapper { grid-column: 1; grid-row: 3 / span 40; width: auto !important; max-width: none !important; padding: 0; }
   product-info .product__media-wrapper .product__column-sticky { position: static; }
