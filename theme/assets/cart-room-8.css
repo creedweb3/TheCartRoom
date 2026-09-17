@@ -476,6 +476,15 @@ html[data-deal] .cr-deal__actions { margin: 0; }
 html[data-deal] .cr-deal__media { align-self: center; border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: var(--cr-ink); padding: 0.3rem; clip-path: polygon(0.0% 8px, 4.0% 13px, 8.0% 3px, 12.0% 11px, 16.0% 5px, 20.0% 14px, 24.0% 2px, 28.0% 10px, 32.0% 6px, 36.0% 13px, 40.0% 4px, 44.0% 9px, 48.0% 12px, 52.0% 3px, 56.0% 8px, 60.0% 13px, 64.0% 5px, 68.0% 10px, 72.0% 2px, 76.0% 11px, 80.0% 6px, 84.0% 14px, 88.0% 4px, 92.0% 9px, 96.0% 3px, 100.0% 12px, 100.0% calc(100% - 2px), 96.0% calc(100% - 14px), 92.0% calc(100% - 5px), 88.0% calc(100% - 11px), 84.0% calc(100% - 3px), 80.0% calc(100% - 13px), 76.0% calc(100% - 8px), 72.0% calc(100% - 12px), 68.0% calc(100% - 3px), 64.0% calc(100% - 9px), 60.0% calc(100% - 4px), 56.0% calc(100% - 14px), 52.0% calc(100% - 6px), 48.0% calc(100% - 11px), 44.0% calc(100% - 2px), 40.0% calc(100% - 10px), 36.0% calc(100% - 5px), 32.0% calc(100% - 13px), 28.0% calc(100% - 8px), 24.0% calc(100% - 3px), 20.0% calc(100% - 12px), 16.0% calc(100% - 9px), 12.0% calc(100% - 4px), 8.0% calc(100% - 13px), 4.0% calc(100% - 6px), 0.0% calc(100% - 10px)); }
 html[data-deal] .cr-deal__media > a { display: block; width: 100%; height: 100%; background: var(--cr-paper); clip-path: polygon(0.0% 8px, 4.0% 13px, 8.0% 3px, 12.0% 11px, 16.0% 5px, 20.0% 14px, 24.0% 2px, 28.0% 10px, 32.0% 6px, 36.0% 13px, 40.0% 4px, 44.0% 9px, 48.0% 12px, 52.0% 3px, 56.0% 8px, 60.0% 13px, 64.0% 5px, 68.0% 10px, 72.0% 2px, 76.0% 11px, 80.0% 6px, 84.0% 14px, 88.0% 4px, 92.0% 9px, 96.0% 3px, 100.0% 12px, 100.0% calc(100% - 2px), 96.0% calc(100% - 14px), 92.0% calc(100% - 5px), 88.0% calc(100% - 11px), 84.0% calc(100% - 3px), 80.0% calc(100% - 13px), 76.0% calc(100% - 8px), 72.0% calc(100% - 12px), 68.0% calc(100% - 3px), 64.0% calc(100% - 9px), 60.0% calc(100% - 4px), 56.0% calc(100% - 14px), 52.0% calc(100% - 6px), 48.0% calc(100% - 11px), 44.0% calc(100% - 2px), 40.0% calc(100% - 10px), 36.0% calc(100% - 5px), 32.0% calc(100% - 13px), 28.0% calc(100% - 8px), 24.0% calc(100% - 3px), 20.0% calc(100% - 12px), 16.0% calc(100% - 9px), 12.0% calc(100% - 4px), 8.0% calc(100% - 13px), 4.0% calc(100% - 6px), 0.0% calc(100% - 10px)); }
 html[data-deal] .cr-deal__media img { object-fit: cover; }
+html[data-deal] .cr-deal__hit { display: none; }
+/* the photo frame, drawn per session with the layout: F7 postage stamp or F2+F6 sticker with tape */
+html[data-deal-frame="stamp"] .cr-deal__media { background: radial-gradient(circle, transparent 0 0.5rem, var(--cr-paper) 0.55rem) -0.8rem -0.8rem / 1.6rem 1.6rem; padding: 1.4rem; clip-path: none; transform: rotate(-2deg); }
+html[data-deal-frame="stamp"] .cr-deal__media > a { clip-path: none; border: var(--cr-line) solid var(--cr-ink); }
+html[data-deal-frame="sticker"] .cr-deal__media { background: var(--cr-paper); padding: 1.2rem; border: var(--cr-line) solid var(--cr-ink); border-radius: 2.2rem; box-shadow: 0.5rem 0.5rem 0 var(--cr-ink); clip-path: none; transform: rotate(-3deg); overflow: visible; position: relative; }
+html[data-deal-frame="sticker"] .cr-deal__media > a { clip-path: none; border-radius: 1.2rem; overflow: hidden; }
+html[data-deal-frame="sticker"] .cr-deal__media::before, html[data-deal-frame="sticker"] .cr-deal__media::after { content: ""; position: absolute; width: 30%; max-width: 9.6rem; height: 2.6rem; background: rgba(255, 206, 27, 0.9); border: 0.1rem dashed rgba(17, 17, 17, 0.35); z-index: 2; pointer-events: none; }
+html[data-deal-frame="sticker"] .cr-deal__media::before { left: -1.8rem; top: -1rem; transform: rotate(-8deg); }
+html[data-deal-frame="sticker"] .cr-deal__media::after { right: -1.8rem; bottom: -1rem; transform: rotate(-8deg); }
 /* the dotted line: clock first, then two perks */
 .cr-deal__dots { margin: 0; font-size: 1.5rem; line-height: 1.7; color: var(--cr-ink); }
 .cr-deal__dots > span + span::before { content: "\00b7"; margin: 0 1rem; opacity: 0.6; }
@@ -630,7 +639,11 @@ html[data-deal] .cr-deal > .cr-deal__words > .rte { font-size: 1.4rem; }
 html[data-deal] .cr-deal__actions { flex-direction: column; align-items: stretch; gap: 0.8rem; }
 html[data-deal] .cr-deal__actions product-form, html[data-deal] .cr-deal__actions form { display: block; }
 html[data-deal] .cr-deal__buy, html[data-deal] .cr-deal__more { width: 100%; }
-html[data-deal="a"] .cr-deal { grid-template-columns: 11rem minmax(0, 1fr); grid-template-areas: 'media title' 'receipt receipt' 'actions actions'; }
+/* touch: no buttons on the phone card; it is one big tap (photo and title are links, and this stretched link covers the rest) */
+html[data-deal] .cr-deal__actions { display: none !important; }
+html[data-deal] .cr-deal { position: relative; }
+html[data-deal] .cr-deal__hit { display: block; position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+html[data-deal="a"] .cr-deal { grid-template-columns: 1fr; grid-template-areas: 'media' 'title' 'receipt'; }
 html[data-deal="a"] .cr-deal__media { grid-area: media; display: flex; }
 html[data-deal="a"] .cr-deal__title { grid-area: title; display: block; }
 html[data-deal="a"] .cr-deal__prices { display: none; }
@@ -642,10 +655,10 @@ html[data-deal="a"] .cr-deal__receipt { grid-area: receipt; display: grid; }
 html[data-deal="a"] .cr-deal .cr-timer { display: none; }
 html[data-deal="a"] .cr-deal__actions { grid-area: actions; display: flex; }
 html[data-deal="a"] .cr-deal__panel { display: none; }
-html[data-deal="a"] .cr-deal__media { align-self: start; }
-html[data-deal="a"] .cr-deal__title { align-self: center; font-size: 2.2rem; line-height: 1.05; }
+html[data-deal="a"] .cr-deal__media { align-self: start; width: 100%; max-width: none; aspect-ratio: 4 / 3; }
+html[data-deal="a"] .cr-deal__title { font-size: 2.4rem; line-height: 1.05; }
 html[data-deal="a"] .cr-deal__more { display: none; }
-html[data-deal="b"] .cr-deal { grid-template-columns: 1fr; grid-template-areas: 'media' 'title' 'prices' 'timer' 'actions'; }
+html[data-deal="b"] .cr-deal { grid-template-columns: 1fr; grid-template-areas: 'media' 'title' 'prices' 'timer'; }
 html[data-deal="b"] .cr-deal__media { grid-area: media; display: flex; }
 html[data-deal="b"] .cr-deal__title { grid-area: title; display: block; }
 html[data-deal="b"] .cr-deal__prices { grid-area: prices; display: flex; }
@@ -658,13 +671,13 @@ html[data-deal="b"] .cr-deal .cr-timer { grid-area: timer; display: flex; }
 html[data-deal="b"] .cr-deal__actions { grid-area: actions; display: flex; }
 html[data-deal="b"] .cr-deal__panel { display: none; }
 html[data-deal="b"] .cr-deal { justify-items: center; text-align: center; }
-html[data-deal="b"] .cr-deal__media { width: 100%; max-width: none; aspect-ratio: 16 / 10; align-self: start; }
+html[data-deal="b"] .cr-deal__media { width: 100%; max-width: none; aspect-ratio: 4 / 3; align-self: start; }
 html[data-deal="b"] .cr-deal__title { font-size: 2.6rem; line-height: 1.05; }
 html[data-deal="b"] .cr-deal__prices { justify-content: center; }
 html[data-deal="b"] .cr-deal__now { font-size: 3.2rem; }
 html[data-deal="b"] .cr-deal__actions { width: 100%; }
 html[data-deal="b"] .cr-deal__more { display: none; }
-html[data-deal="c"] .cr-deal { grid-template-columns: 1fr auto; grid-template-areas: 'media media' 'title title' 'timer timer' 'prices actions'; }
+html[data-deal="c"] .cr-deal { grid-template-columns: 1fr auto; grid-template-areas: 'media media' 'title title' 'timer timer' 'prices prices'; }
 html[data-deal="c"] .cr-deal__media { grid-area: media; display: flex; }
 html[data-deal="c"] .cr-deal__title { grid-area: title; display: block; }
 html[data-deal="c"] .cr-deal__prices { grid-area: prices; display: flex; }
@@ -677,13 +690,14 @@ html[data-deal="c"] .cr-deal .cr-timer { grid-area: timer; display: flex; }
 html[data-deal="c"] .cr-deal__actions { grid-area: actions; display: flex; }
 html[data-deal="c"] .cr-deal__panel { display: none; }
 html[data-deal="c"] .cr-deal { padding-bottom: 0; }
-html[data-deal="c"] .cr-deal__media { width: 100%; max-width: none; aspect-ratio: 16 / 10; align-self: start; }
+html[data-deal="c"] .cr-deal__media { width: 100%; max-width: none; aspect-ratio: 4 / 3; align-self: start; }
 html[data-deal="c"] .cr-deal__title { font-size: 2.4rem; line-height: 1.05; }
 html[data-deal="c"] .cr-deal__dots { font-size: 1.3rem; }
 html[data-deal="c"] .cr-deal__dots > span:first-child { display: none; }
 html[data-deal="c"] .cr-deal__dots > span:nth-child(2)::before { content: none; margin: 0; }
 html[data-deal="c"] .cr-deal .cr-timer { justify-content: flex-start; gap: 0.6rem; }
-html[data-deal="c"] .cr-deal__panel { display: block; grid-column: 1 / -1; grid-row: 4; margin: 0.4rem -1.6rem 0; background: var(--cr-ink); border-radius: 0 0 calc(var(--cr-radius) - 0.3rem) calc(var(--cr-radius) - 0.3rem); z-index: 0; align-self: stretch; }
+html[data-deal="c"] .cr-deal__panel::after { content: "Tap to see it \2192"; position: absolute; right: 1.6rem; top: 50%; translate: 0 -50%; font-family: var(--cr-display); font-size: 1.4rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cr-yellow); }
+html[data-deal="c"] .cr-deal__panel { display: block; position: relative; grid-column: 1 / -1; grid-row: 4; margin: 0.4rem -1.6rem 0; background: var(--cr-ink); border-radius: 0 0 calc(var(--cr-radius) - 0.3rem) calc(var(--cr-radius) - 0.3rem); z-index: 0; align-self: stretch; }
 html[data-deal="c"] .cr-deal__prices, html[data-deal="c"] .cr-deal__actions { position: relative; z-index: 1; margin: 1.6rem 0 1.2rem; align-self: center; }
 html[data-deal="c"] .cr-deal__now { background: none; border: 0; box-shadow: none; padding: 0; transform: none; color: var(--cr-yellow); font-size: 2.8rem; }
 html[data-deal="c"] .cr-deal__was { color: var(--cr-paper); }

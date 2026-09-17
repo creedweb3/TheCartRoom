@@ -43,6 +43,13 @@
     if (!/^[abc]$/.test(d || '')) d = 'abc'.charAt(Math.floor(Math.random() * 3));
     try { sessionStorage.setItem('cr_deal', d); } catch (e) {}
     document.documentElement.setAttribute('data-deal', d);
+    // and the photo frame, drawn separately: stamp (perforated) or sticker (white edge, two strips of tape). ?frame= forces it.
+    var f = null;
+    try { f = new URLSearchParams(location.search).get('frame'); } catch (e) {}
+    try { if (!/^(stamp|sticker)$/.test(f || '')) f = sessionStorage.getItem('cr_deal_frame'); } catch (e) {}
+    if (!/^(stamp|sticker)$/.test(f || '')) f = Math.random() < 0.5 ? 'stamp' : 'sticker';
+    try { sessionStorage.setItem('cr_deal_frame', f); } catch (e) {}
+    document.documentElement.setAttribute('data-deal-frame', f);
   })();
 </script>
 {%- if template.name == 'product' -%}

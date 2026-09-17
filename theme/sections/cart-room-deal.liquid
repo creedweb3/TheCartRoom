@@ -129,6 +129,10 @@
         </div>
       </div>
       <span class="cr-deal__panel" aria-hidden="true"></span>
+      {%- if product != blank -%}
+        {%- comment -%} phones: no buttons, the whole card is the tap (the photo and title are links too) {%- endcomment -%}
+        <a class="cr-deal__hit" href="{{ product.url }}" aria-label="See {{ product.title | escape }}"></a>
+      {%- endif -%}
     </div>
   </div>
 </section>
