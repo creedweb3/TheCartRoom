@@ -545,7 +545,8 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 
 /* desktop grids */
 .cr-dl--d10 { grid-template-columns: 5fr 7fr; } .cr-dl--d10 .cr-dl__media { align-self: center; }
-.cr-dl--d10 .cr-dl__btns, .cr-dl--t9 .cr-dl__btns { justify-content: center; }
+.cr-dl--t9 .cr-dl__btns { justify-content: center; }
+.cr-dl--d10 .cr-dl__stock { align-self: flex-start; } /* D10 reads left: the tag and buttons line up with the words */
 .cr-dl--d9 { grid-template-columns: 7fr 5fr; align-items: stretch; } .cr-dl--d9 .cr-dl__media { align-self: center; }
 .cr-dl--d4 { grid-template-columns: 4.8fr 4.2fr 3.2fr; align-items: stretch; } .cr-dl--d4 .cr-dl__media { align-self: center; }
 /* tablet grids */
