@@ -395,15 +395,16 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
 .cr-join__arrow-head { opacity: 0; transition: opacity 0.2s ease 0.85s; }
 .cr-join__arrow.is-in .cr-join__arrow-head { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .cr-join__arrow-shaft, .cr-join__arrow-head { transition: none; } }
-/* tablets: one left rail — the form, then the number with the note beside it, then the receipt — instead of a
-   left-aligned form over a centred number over a centred receipt */
+/* tablets: the desktop's three columns folded once — form beside the number and its note (arrow across the gap),
+   the receipt centred underneath — instead of everything stacked down the left */
 @media screen and (min-width: 750px) and (max-width: 989px) {
-  .cr-join__grid { grid-template-columns: 1fr; gap: 3.6rem; justify-items: start; }
-  .cr-join__inner { max-width: 62rem; }
-  .cr-join__mid { grid-template-columns: auto 1fr; align-items: center; justify-items: start; text-align: left; gap: 2.8rem; margin-top: 1.2rem; }
-  .cr-join__big { font-size: 10rem; }
-  .cr-join__ps { font-size: 2.2rem; }
-  .cr-join .cr-receipt { max-width: 62rem; justify-self: start; transform: rotate(-0.8deg); margin-top: 1.2rem; }
+  .cr-join__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'form mid' 'receipt receipt'; gap: 4.4rem 4rem; align-items: center; }
+  .cr-join__inner { grid-area: form; max-width: none; }
+  .cr-join__title { font-size: 4.4rem; }
+  .cr-join__mid { grid-area: mid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1.6rem; padding-left: 2rem; }
+  .cr-join__big { font-size: clamp(11rem, 15vw, 14rem); }
+  .cr-join__ps { font-size: 2.1rem; max-width: 24ch; }
+  .cr-join .cr-receipt { grid-area: receipt; max-width: 58rem; justify-self: center; transform: rotate(-1deg); }
 }
 /* 990–1399: two columns (form and note left, receipt right); the note sits a little lower so the arrow has room to climb */
 @media screen and (min-width: 990px) and (max-width: 1399px) { .cr-join__mid { margin-top: 2.4rem; } }
