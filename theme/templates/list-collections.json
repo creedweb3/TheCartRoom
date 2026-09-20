@@ -39,7 +39,7 @@
           "type": "line",
           "settings": {
             "label": "Tracked delivery",
-            "value": "Royal Mail Tracked 48, free over £25",
+            "value": "A tracking number on every parcel",
             "show": "uk"
           }
         },

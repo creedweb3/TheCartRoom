@@ -17,7 +17,7 @@
         "uk1": {
           "type": "line",
           "settings": {
-            "text": "Free UK delivery over £25",
+            "text": "Tracked UK delivery on every order",
             "link": "/pages/delivery",
             "pinned": true,
             "show": "uk"
@@ -144,7 +144,7 @@
         "search_placeholder": "Search 13 departments",
         "search_button": "Go",
         "basket_label": "Basket",
-        "free_delivery_threshold": 25
+        "free_delivery_threshold": 0
       }
     }
   },

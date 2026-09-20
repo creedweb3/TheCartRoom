@@ -58,7 +58,7 @@
         "delivery": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<ul class=\"cr-pdp-notes\">\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13 H29 V34 H3 Z\" class=\"cr-icon__y\"/><path d=\"M29 20 H37 L45 28 V34 H29 Z\" class=\"cr-icon__y\"/><circle cx=\"12\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/><circle cx=\"36\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/></svg>\n    {%- if localization.market.handle == 'gb' -%}Tracked delivery, 2–3 working days. Free over £25{%- else -%}Tracked delivery to {{ localization.country.name }}, priced in {{ localization.country.currency.iso_code }} at checkout{%- endif -%}</li>\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 22 A14 14 0 1 1 15 33\" stroke-width=\"3.6\"/><path d=\"M9 12 V22 H19\" stroke-width=\"3.6\"/><circle cx=\"24\" cy=\"24\" r=\"5\" class=\"cr-icon__y\"/></svg>\n    30-day returns, refund within 5 working days</li>\n</ul>"
+            "custom_liquid": "<ul class=\"cr-pdp-notes\">\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13 H29 V34 H3 Z\" class=\"cr-icon__y\"/><path d=\"M29 20 H37 L45 28 V34 H29 Z\" class=\"cr-icon__y\"/><circle cx=\"12\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/><circle cx=\"36\" cy=\"36\" r=\"4.5\" class=\"cr-icon__p\"/></svg>\n    {%- if localization.market.handle == 'gb' -%}Tracked delivery, 2–3 working days{%- else -%}Tracked delivery to {{ localization.country.name }}, priced in {{ localization.country.currency.iso_code }} at checkout{%- endif -%}</li>\n  <li><svg viewBox=\"0 0 48 48\" class=\"cr-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 22 A14 14 0 1 1 15 33\" stroke-width=\"3.6\"/><path d=\"M9 12 V22 H19\" stroke-width=\"3.6\"/><circle cx=\"24\" cy=\"24\" r=\"5\" class=\"cr-icon__y\"/></svg>\n    30-day returns, refund within 5 working days</li>\n</ul>"
           }
         },
         "share": {
@@ -142,7 +142,7 @@
           "settings": {
             "icon": "truck",
             "title": "Tracked to your door",
-            "text": "Royal Mail, free over £25",
+            "text": "A tracking number on every order",
             "show": "uk"
           }
         },

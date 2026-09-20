@@ -78,7 +78,7 @@ const dispatch = `{%- if localization.market.handle == 'gb' -%}
 
 const delivery = `<ul class="cr-pdp-notes">
   <li><svg viewBox="0 0 48 48" class="cr-icon" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 H29 V34 H3 Z" class="cr-icon__y"/><path d="M29 20 H37 L45 28 V34 H29 Z" class="cr-icon__y"/><circle cx="12" cy="36" r="4.5" class="cr-icon__p"/><circle cx="36" cy="36" r="4.5" class="cr-icon__p"/></svg>
-    {%- if localization.market.handle == 'gb' -%}Tracked delivery, 2–3 working days. Free over £25{%- else -%}Tracked delivery to {{ localization.country.name }}, priced in {{ localization.country.currency.iso_code }} at checkout{%- endif -%}</li>
+    {%- if localization.market.handle == 'gb' -%}Tracked delivery, 2–3 working days{%- else -%}Tracked delivery to {{ localization.country.name }}, priced in {{ localization.country.currency.iso_code }} at checkout{%- endif -%}</li>
   <li><svg viewBox="0 0 48 48" class="cr-icon" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 22 A14 14 0 1 1 15 33" stroke-width="3.6"/><path d="M9 12 V22 H19" stroke-width="3.6"/><circle cx="24" cy="24" r="5" class="cr-icon__y"/></svg>
     30-day returns, refund within 5 working days</li>
 </ul>`;
@@ -87,7 +87,7 @@ const trustBlocks = {
   t1: { type: 'item', settings: { icon: 'check', title: 'Picked by people', text: 'Chosen by us, not by an algorithm', show: 'all' } },
   t2: { type: 'item', settings: { icon: 'pin', title: 'Sent from the UK', text: 'Usually dispatched within 1 working day', show: 'uk' } },
   x1: { type: 'item', settings: { icon: 'globe', title: 'Shipped to {country}', text: 'From a local warehouse wherever we can', show: 'intl' } },
-  t3: { type: 'item', settings: { icon: 'truck', title: 'Tracked to your door', text: 'Royal Mail, free over £25', show: 'uk' } },
+  t3: { type: 'item', settings: { icon: 'truck', title: 'Tracked to your door', text: 'A tracking number on every order', show: 'uk' } },
   x2: { type: 'item', settings: { icon: 'truck', title: 'Tracked to your door', text: 'A tracking number on every order', show: 'intl' } },
   t4: { type: 'item', settings: { icon: 'return', title: '30-day returns', text: 'Refund within 5 working days', show: 'all' } },
 };

@@ -20,7 +20,7 @@
         "button_link_1": "shopify://collections/selling-now",
         "button_label_2": "Browse departments",
         "button_link_2": "/collections",
-        "badge": "Free UK delivery over £25",
+        "badge": "Tracked UK delivery",
         "sticker_menu": "departments"
       }
     },
@@ -140,7 +140,7 @@
           "type": "line",
           "settings": {
             "label": "Tracked delivery",
-            "value": "Royal Mail Tracked 48, free over £25",
+            "value": "A tracking number on every parcel",
             "show": "uk"
           }
         },
