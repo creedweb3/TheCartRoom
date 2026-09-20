@@ -63,6 +63,8 @@ html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set]
   /* ===== MAIN: rail (demo main-02) — thumbnails down the left of the big picture. Desktop only: on a tablet the
      media column is ~35rem, and the rail left a 25rem picture; Origin's thumbnail slider under the picture is used there ===== */
   html[data-pdp-main="rail"] media-gallery { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  /* a single-image product has no thumbnail rail (Origin only renders it for 2+ media), so the picture must not fall into the 8.4rem rail column */
+  html[data-pdp-main="rail"] media-gallery:not(:has(.thumbnail-slider)) { grid-template-columns: minmax(0, 1fr); }
   html[data-pdp-main="rail"] .thumbnail-slider { order: -1; display: block; margin: 0; }
   html[data-pdp-main="rail"] .thumbnail-slider .slider-button { display: none !important; }
   html[data-pdp-main="rail"] .thumbnail-list { display: flex !important; flex-direction: column; gap: 1rem; padding: 0.4rem 0.4rem 0.4rem 0; overflow: visible; scroll-snap-type: none; }
