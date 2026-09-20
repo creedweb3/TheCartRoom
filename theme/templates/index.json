@@ -154,8 +154,8 @@
         "r4": {
           "type": "line",
           "settings": {
-            "label": "VAT receipt",
-            "value": "On every order, automatically",
+            "label": "Receipt",
+            "value": "Emailed the moment you order",
             "show": "uk"
           }
         },
