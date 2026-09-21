@@ -30,7 +30,11 @@
       assign keys = 'dumbbell'
     when 'car-bike' or 'car' or 'bike' or 'automotive'
       assign keys = 'car'
-    when 'office-stationery' or 'office' or 'stationery'
+    when 'food-nutrition' or 'food' or 'nutrition'
+      assign keys = 'mug'
+    when 'craft-stationery' or 'craft' or 'stationery'
+      assign keys = 'yarn'
+    when 'office-stationery' or 'office'
       assign keys = 'pencil'
     when 'anime'
       assign keys = 'cloud'
@@ -107,6 +111,14 @@
   <path d="M12 27 H36" stroke-width="2.6"/>
   <circle cx="14" cy="37" r="4.5" class="cr-icon__p"/>
   <circle cx="34" cy="37" r="4.5" class="cr-icon__p"/>
+{%- when 'mug' -%}
+  <path d="M10 14 H34 V34 A8 8 0 0 1 26 42 H18 A8 8 0 0 1 10 34 Z" class="cr-icon__y"/>
+  <path d="M34 19 H38 A5 5 0 0 1 38 29 H34" class="cr-icon__p"/>
+  <path d="M17 6 C17 9 20 9 20 12 M25 6 C25 9 28 9 28 12" stroke-width="2.4"/>
+{%- when 'yarn' -%}
+  <circle cx="24" cy="26" r="15" class="cr-icon__y"/>
+  <path d="M11 20 C18 24 30 24 37 20 M9 27 C17 32 31 32 39 27 M13 35 C19 38 29 38 35 35" stroke-width="2.4"/>
+  <path d="M33 14 L44 4" stroke-width="3"/>
 {%- when 'pencil' -%}
   <path d="M13 33 L32 8 L40 14 L21 39 Z" class="cr-icon__y"/>
   <path d="M13 33 L21 39 L9 43 Z" class="cr-icon__p"/>

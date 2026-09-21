@@ -13,6 +13,14 @@ const dept = `{%- liquid
       break
     endif
   endfor
+  if dept_handle == ''
+    for col in product.collections
+      if col.handle == 'tech' or col.handle == 'home' or col.handle == 'garden-diy' or col.handle == 'fashion' or col.handle == 'beauty-wellbeing' or col.handle == 'food-nutrition' or col.handle == 'kids-baby' or col.handle == 'pets' or col.handle == 'sport-outdoors' or col.handle == 'car-bike' or col.handle == 'craft-stationery'
+        assign dept_handle = col.handle
+        break
+      endif
+    endfor
+  endif
   assign dept = collections[dept_handle]
 -%}
 <div class="cr-pdp__eyebrow">
