@@ -267,6 +267,18 @@ def run_graphql(query, variables=None, mutation=False):
             return {"_raw": out}
 
 
+def publish(gid):
+    """A collection made through the API is unpublished until it is put on every sales channel."""
+    r = run_graphql("{ publications(first: 20) { nodes { id } } }")
+    pubs = [n["id"] for n in (r.get("publications") or {}).get("nodes", [])]
+    if not pubs:
+        print("  (could not list publications - needs read_publications; publish it in admin)"); return
+    r = run_graphql("mutation($id: ID!, $input: [PublicationInput!]!) { publishablePublish(id: $id, input: $input) { userErrors { message } } }",
+                    {"id": gid, "input": [{"publicationId": p} for p in pubs]}, mutation=True)
+    errs = (r.get("publishablePublish") or {}).get("userErrors")
+    print("  published to %d channels" % len(pubs) if not errs else "  PUBLISH FAILED %s" % errs)
+
+
 def apply():
     tt = titles()
     for handle, cid in list(COLLECTIONS.items()):
@@ -281,6 +293,7 @@ def apply():
             if cc.get("collection"):
                 COLLECTIONS[handle] = int(cc["collection"]["id"].split("/")[-1])
                 print("created", handle, COLLECTIONS[handle], "<- paste this id into COLLECTIONS")
+                publish(cc["collection"]["id"])
             else:
                 print("CREATE FAILED", handle, r)
                 return
