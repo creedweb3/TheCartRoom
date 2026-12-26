@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs before every commit. Switch it on once per clone with:  git config core.hooksPath .githooks
+# 1. Newly saved storefront pages are scrubbed of store tokens and IDs, then re-staged.
+# 2. Every staged file is scanned for credentials and personal details; the commit stops if any are found.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+PAGES=static-demo/dl/pages.json.gz
+if git diff --cached --name-only --diff-filter=ACMR | grep -qx "$PAGES"; then
+  if ! git diff --quiet -- "$PAGES"; then
+    echo "pre-commit: $PAGES has unstaged changes; stage or discard them first." >&2
+    exit 1
+  fi
+  python3 -I static-demo/scrub_pages.py static-demo
+  git add "$PAGES"
+fi
+python3 -I static-demo/leak_scan.py --staged
