@@ -10,3 +10,8 @@ desktop.ini
 node_modules/
 .claude/
 __pycache__/
+
+# Static demo: built output and test results (rebuild with static-demo/build.sh)
+static-demo/site/
+static-demo/r-*.json
+.wrangler/
