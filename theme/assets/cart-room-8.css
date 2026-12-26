@@ -57,7 +57,7 @@ html[data-pdp-set] .cr-details .cr-section__title, html[data-pdp-set] .cr-relate
 html[data-pdp-set] .cr-details .cr-section__head .cr-eyebrow, html[data-pdp-set] .cr-related__inner .cr-section__head .cr-eyebrow { margin: 0 0 1rem; }
 .cr-trust__rhead, .cr-trust__rtotal { display: none; }
 .cr-related__nav, .cr-related__tickbar, .cr-related__note, .cr-card__tick, .cr-related__totalbox, .cr-card--self { display: none; }
-.cr-related-wrap:has(.cr-related:empty) { display: none; }
+/* (the wrap is not hidden while empty: a hidden wrap stops the recommendations from ever loading) */
 
 @media screen and (min-width: 990px) {
   /* ===== MAIN: rail (demo main-02) — thumbnails down the left of the big picture. Desktop only: on a tablet the

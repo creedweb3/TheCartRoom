@@ -5,9 +5,11 @@
 @media screen and (min-width: 990px) {
   .cr-depts__list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.8rem; overflow: visible; margin: 0 auto; padding: 1.2rem 5rem; }
   .cr-depts__list li { min-width: 0; }
-  .cr-depts__link { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0.6rem 0.6rem 0.4rem; font-size: clamp(1.15rem, 1.05vw, 1.4rem); text-align: center; overflow: hidden; text-overflow: ellipsis; }
+  .cr-depts__link { display: flex; align-items: center; justify-content: center; width: 100%; padding: 0.6rem 0.6rem 0.4rem; font-size: clamp(1.05rem, 1.05vw, 1.4rem); text-align: center; overflow: hidden; text-overflow: ellipsis; }
   .cr-depts__link:hover, .cr-depts__link.is-current { transform: rotate(0) translateY(-0.2rem); }
 }
+/* 990-1199px: seven columns after a 5rem margin left "Beauty & Wellbeing" / "Craft & Stationery" a few px wider than their pill */
+@media screen and (min-width: 990px) and (max-width: 1199px) { .cr-depts__list { padding-left: 1.6rem; padding-right: 1.6rem; } }
 @media screen and (max-width: 989px) {
   .cr-depts { display: block; position: relative; }
   .cr-depts::after {

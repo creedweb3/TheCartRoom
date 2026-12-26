@@ -160,7 +160,7 @@
 .cr-pages__gap { display: inline-flex; align-items: center; padding: 0 0.4rem; font-family: var(--cr-display); }
 
 /* ---- goes with ------------------------------------------------------------------- */
-.cr-related:empty { display: none; }
+.cr-related:empty { display: block; } /* stays rendered (zero height) so its IntersectionObserver fires and loads the cards; display:none meant they never loaded */
 .cr-related__inner { border-bottom: 0; }
 
 @media (max-width: 749px) {

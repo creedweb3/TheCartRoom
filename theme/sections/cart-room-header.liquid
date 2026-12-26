@@ -110,12 +110,17 @@
 
       function item(li) { return li.querySelector(':scope > details > summary, :scope > a'); }
 
+      // re-roll until a shuffle packs into rows that fit the sheet with no colour clash; only the last tries may let the wall
+      // grow (and the sheet scroll), for phones too short for any order. Re-rolls that don't fit return before placing, so they're cheap.
+      // Past 16 random tries it packs widest-first (the fewest rows) and shuffles rows and neighbours instead, which fits
+      // wherever any order can.
       function layoutWall() {
-        for (var attempt = 0; attempt < 8; attempt++) if (layoutOnce() === 0) return;
+        for (var attempt = 0; attempt < 32; attempt++) if (layoutOnce(attempt >= 24, attempt >= 16) === 0) return;
       }
-      function layoutOnce() {
+      function layoutOnce(allowGrow, packed) {
         var lis = Array.prototype.filter.call(wall.children, function (li) { return item(li); });
         if (lis.length < 3) return 0;
+        wall.style.height = ''; wall.style.flex = ''; // measure the sheet's own room, not a wall grown on an earlier open
         var W = wall.clientWidth, H = wall.clientHeight, inset = 30, gap = 12, top = 0;
         var allLi = lis[lis.length - 1], allEl = item(allLi), allW = allEl.offsetWidth, allH = allEl.offsetHeight;
         allLi.style.setProperty('--x', ((W - allW) / 2) + 'px'); allLi.style.setProperty('--y', (H - inset - allH) + 'px'); allLi.style.setProperty('--i', lis.length - 1);
@@ -126,6 +131,7 @@
         });
         for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[j]; items[j] = t; }
         var deals = null; items = items.filter(function (it) { if (it.deals) { deals = it; return false; } return true; });
+        if (packed) items.sort(function (a, b) { return b.bw - a.bw; });
         var usableW = W - 2 * inset, rows = [];
         var wsum = function (r) { return r.reduce(function (a, it) { return a + it.bw; }, 0) + gap * (r.length - 1); };
         // first-fit: each sticker (in shuffled order) goes on the first row with room, so rows fill up and there are fewer of them
@@ -133,6 +139,8 @@
           for (var r = 0; r < rows.length; r++) if (wsum(rows[r]) + gap + it.bw <= usableW) { rows[r].push(it); return; }
           rows.push([it]);
         });
+        var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+        if (packed) { rows.forEach(shuffle); shuffle(rows); }
         if (deals) {
           var mid = Math.floor(rows.length / 2), row = rows[mid];
           row.splice(Math.floor(row.length / 2), 0, deals);
@@ -142,6 +150,7 @@
         var rowH = rows.map(function (r) { return Math.max.apply(null, r.map(function (it) { return it.bh; })); });
         var used = rowH.reduce(function (a, h) { return a + h; }, 0), rowGap = gap, need = top + used + rowGap * (rows.length - 1) + 12 + allH + inset;
         if (need > H && rows.length > 1) { rowGap = Math.max(6, Math.floor((H - top - used - 12 - allH - inset) / (rows.length - 1))); need = top + used + rowGap * (rows.length - 1) + 12 + allH + inset; }
+        if (need > H && !allowGrow) return 1; // this shuffle needs more rows than fit: try another
         if (need > H) { // a short phone: the wall grows and the sheet scrolls; the button stays at the bottom of the content
           wall.style.height = need + 'px'; wall.style.flex = 'none'; H = need; floor = H - inset - allH - 12;
           allLi.style.setProperty('--y', (H - inset - allH) + 'px');

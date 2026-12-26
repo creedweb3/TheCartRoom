@@ -196,6 +196,9 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
      CLOSE (t from html.cr-menu-closing): sticker i lifts at (13−i)·45ms | shudder .5 | sheet lifts .82 | dim .9 | strip back 1.0 | rip heals 1.13 | cart reverses 1.3→1.9 dropping each pill as it passes | done 1.9
      The JS in the header section lays the stickers out on every open, times each pill's return to the cart, and holds the drawer open long enough for the lift. */
   .section-header.shopify-section-group-header-group { position: relative; z-index: 120; } /* above every band (they carry z-index 1..90 for the layouts) */
+  /* the cart parks past the right edge after its charge and the flung pills land off to the sides: clip sideways only (they
+     still fly up over the page), or the page grows ~1650px wide while the menu is open and phones zoom out / slide sideways */
+  .cr-header { overflow-x: clip; }
 
   /* the shelf: in flow, folds to nothing once the cart has cleared it; pills fly out over the page, so no clipping while it plays */
   .cr-depts { position: relative; max-height: 8rem; overflow: visible; transition: max-height 0.25s cubic-bezier(0.75, 0, 0.75, 0.9) 1s, border-top-width 0.01s linear 1s, opacity 0.18s ease 1.07s; } /* the slide back down, on close */
@@ -304,6 +307,9 @@ html[data-cr-variant="5"] [id$="__trending"] .cr-section__head .cr-eyebrow { pos
   @keyframes cr-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0.4rem 0; } }
   /* the slide-in sub-panel of one room stays a plain list, on the same cream sheet (it lives inside the clipped container) */
   .cr-header .menu-drawer__submenu { background-color: var(--cr-cream); background-image: var(--cr-dots); background-size: 2.2rem 2.2rem; padding-top: 1.6rem; }
+  /* each sticker's li is absolutely placed, so Origin's absolute panel would shrink to the sticker. Fixed instead: the drawer's
+     filter makes the drawer itself the containing block, so the panel fills the whole sheet (and the sheet's clip-path still cuts it) */
+  .cr-header .menu-drawer__navigation > .menu-drawer__menu > li > details > .menu-drawer__submenu { position: fixed; inset: 0; width: auto; height: auto; overflow-y: auto; scrollbar-width: none; }
   .cr-header .menu-drawer__utility-links:empty { display: none; }
   @media (prefers-reduced-motion: reduce) {
     .cr-header .cr-depts, .cr-header .cr-depts__list > li, .cr-header .cr-depts__cart, .cr-header .menu-drawer, .cr-header .menu-drawer__menu > li > details > summary, .cr-header .menu-drawer__menu > li > a, .cr-header::before, .cr-header::after, main { transition: none !important; animation: none !important; }

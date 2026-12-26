@@ -272,7 +272,9 @@
     if (map) {
       var wallFlips = [];
       var handleOf = function (href) { var m = href && href.match(/collections\/([^/?#]+)/); return m ? m[1] : null; };
-      document.querySelectorAll('.menu-drawer__menu a[href*="collections/"], .menu-drawer__menu summary').forEach(function (el) {
+      // only the stickers on the wall: the links inside a room's panel are sub-categories, and flipping them to the room's
+      // nickname showed e.g. "Gadgets" twice in Tech (the second one opened Chargers & Cables)
+      document.querySelectorAll('.menu-drawer__navigation > .menu-drawer__menu > li > a[href*="collections/"], .menu-drawer__navigation > .menu-drawer__menu > li > details > summary').forEach(function (el) {
         var a = el.tagName === 'A' ? el : el.parentElement.querySelector('.menu-drawer__submenu a[href*="collections/"]');
         var h = a && handleOf(a.getAttribute('href')); if (!h) return;
         /* a summary's first child link is a subcategory (dept-sub); walk back to the department key */
