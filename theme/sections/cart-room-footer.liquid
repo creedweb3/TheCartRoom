@@ -79,7 +79,7 @@
     <div class="cr-footer__bottom">
       <div class="cr-footer__legal">
         {%- if section.settings.legal != blank -%}{{ section.settings.legal }}{%- endif -%}
-        <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ powered_by_link }}</p>
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}.</p>
       </div>
       {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
         <ul class="cr-footer__payment" role="list">
