@@ -278,7 +278,7 @@ body { font-family: var(--cr-body); letter-spacing: 0; }
   .cr-header__brand { order: 1; flex: 1 1 auto; }
   .cr-header__brand .cr-svg, .cr-header__logo { height: 2.8rem; }
   .cr-header__utils { order: 2; }
-  .cr-header__util span:not(.svg-wrapper) { display: none; }
+  .cr-header__util span:not(.svg-wrapper):not(.cr-mark) { display: none; }
   .cr-search { order: 3; flex-basis: 100%; }
   .cr-depts { display: none; }
 }
