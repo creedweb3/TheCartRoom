@@ -4,16 +4,25 @@
 
 <br>
 
-[![Live demo](https://img.shields.io/website?url=https%3A%2F%2Fthecartroom.com&style=flat-square&label=demo&up_message=live&labelColor=0b0b0b&color=ffce1b)](https://thecartroom.com/)
-[![Shopify Liquid](https://img.shields.io/badge/shopify-liquid-ffce1b?style=flat-square&labelColor=0b0b0b&logo=shopify&logoColor=white)](theme/)
-[![Built on Origin](https://img.shields.io/badge/built_on-origin-e4e4e4?style=flat-square&labelColor=0b0b0b)](https://themes.shopify.com/themes/origin)
-[![Cloudflare Pages](https://img.shields.io/badge/hosted_on-cloudflare_pages-e4e4e4?style=flat-square&labelColor=0b0b0b&logo=cloudflare&logoColor=white)](static-demo/)
-[![Last commit](https://img.shields.io/github/last-commit/creedweb3/TheCartRoom?style=flat-square&label=updated&labelColor=0b0b0b&color=e4e4e4)](https://github.com/creedweb3/TheCartRoom/commits/main)
+<a href="https://thecartroom.com/"><img src="docs/readme/badge-demo.png" height="26" alt="demo: live"></a>
+<a href="theme/"><img src="docs/readme/badge-shopify.png" height="26" alt="shopify: liquid"></a>
+<a href="https://themes.shopify.com/themes/origin"><img src="docs/readme/badge-origin.png" height="26" alt="built on: origin"></a>
+<a href="theme/sections"><img src="docs/readme/badge-sections.png" height="26" alt="sections: 21"></a>
+<a href="static-demo/"><img src="docs/readme/badge-pages.png" height="26" alt="hosted on: cloudflare pages"></a>
 
-**A loud, playful Shopify storefront for a shop with thirteen departments.**<br>
-Liquid sections, hand-written CSS and a little JavaScript on top of Shopify's Origin theme, with a static demo anyone can browse.
+<br>
 
-[**Live demo**](https://thecartroom.com/) &nbsp;·&nbsp; [**Theme code**](theme/) &nbsp;·&nbsp; [**Static demo**](static-demo/) &nbsp;·&nbsp; [**Brand kit**](brand/)
+### A loud, playful Shopify theme for a 13-department shop
+
+Liquid sections, hand-written CSS and a little JavaScript on top of Shopify's Origin theme.<br>
+The live demo runs without a store: browse freely, checkout is switched off.
+
+<br>
+
+<a href="https://thecartroom.com/"><img src="docs/readme/pill-demo.png" alt="Live demo" height="46"></a>&nbsp;
+<a href="theme/"><img src="docs/readme/pill-theme.png" alt="Theme code" height="46"></a>&nbsp;
+<a href="static-demo/"><img src="docs/readme/pill-static.png" alt="Static demo" height="46"></a>&nbsp;
+<a href="brand/"><img src="docs/readme/pill-brand.png" alt="Brand kit" height="46"></a>
 
 </div>
 
@@ -23,23 +32,16 @@ Liquid sections, hand-written CSS and a little JavaScript on top of Shopify's Or
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/shot-home.png" alt="Home page with the yellow hero"><br><b>A home page that shouts.</b> Ticker, thirteen department pills, a hand-drawn hero, deals, trending picks, reviews and a newsletter band.</td>
-<td width="50%" valign="top"><img src="docs/readme/shot-collection.png" alt="Department page with product cards"><br><b>Departments and subcategories.</b> Each department has its own head, subcategory chips with counts, sorting and taped-on product cards.</td>
+<td width="50%" valign="top"><img src="docs/readme/shot-home.png" alt="Home page with the yellow hero"><br><b>A home page that shouts</b><br>Ticker, thirteen department pills, a hand-drawn hero, deals, trending picks, reviews and a newsletter band.</td>
+<td width="50%" valign="top"><img src="docs/readme/shot-collection.png" alt="Department page with product cards"><br><b>Departments and subcategories</b><br>Each department has its own head, subcategory chips with counts, sorting and taped-on product cards.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/shot-product.png" alt="Product page with ticket-style photo frame"><br><b>Product pages with character.</b> A ticket-style photo frame, a price tag, dispatch timing, a trust band and "Goes with" picks.</td>
-<td width="50%" valign="top"><img src="docs/readme/phones.png" alt="Three phone screens: home, room picker menu, product"><br><b>Built for phones first.</b> A full-screen "pick a room" menu, a basket drawer and layouts tested at every common screen size.</td>
+<td width="50%" valign="top"><img src="docs/readme/shot-product.png" alt="Product page with ticket-style photo frame"><br><b>Product pages with character</b><br>A ticket-style photo frame, a price tag, dispatch timing, a trust band and "Goes with" picks.</td>
+<td width="50%" valign="top"><img src="docs/readme/phones.png" alt="Three phone screens: home, room picker menu, product"><br><b>Built for phones first</b><br>A full-screen "pick a room" menu, a basket drawer and layouts tested at every common screen size.</td>
 </tr>
 </table>
 
-<table>
-<tr>
-<td align="center" width="25%"><b>21 sections</b><br><sub>Every block of the shop is a section you can move around in the theme editor.</sub></td>
-<td align="center" width="25%"><b>13 departments</b><br><sub>Products sort themselves into departments from their Shopify category.</sub></td>
-<td align="center" width="25%"><b>One brand</b><br><sub>Ink, paper and yellow, Luckiest Guy type and a cart with eyes.</sub></td>
-<td align="center" width="25%"><b>No leaks</b><br><sub>A commit hook and a build scan keep store keys and personal details out.</sub></td>
-</tr>
-</table>
+<img src="docs/readme/features.png" alt="21 sections, 13 departments, 3 colours, 0 leaks" width="100%">
 
 ## ✦ How the demo ships
 

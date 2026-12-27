@@ -9,7 +9,8 @@
 <style>
   :root { --ink: #111; --paper: #fff; --yellow: #FFCE1B; --cream: #FFF6D6; --red: #E8392F; --dim: #555; }
   body { margin: 0; padding: 24px; background: transparent; display: grid; gap: 24px; justify-items: start; font-family: Rubik, sans-serif; color: var(--ink); }
-  .cap { padding: 0 14px 14px 0; }   /* room for the hard shadow inside the capture */
+  .cap { padding: 0 14px 14px 0; }
+  .cap.b { padding: 0; display: inline-flex; }   /* room for the hard shadow inside the capture */
   .card { box-sizing: border-box; background: var(--paper); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 10px 10px 0 var(--ink); }
   .k, .pipe h3, .st b, .st .n, .notes b, .btn, .tile b { text-transform: uppercase; }
   .tile b code { text-transform: none; }
@@ -32,14 +33,35 @@
   .notes b { display: block; color: var(--ink); font: 17px 'Luckiest Guy'; letter-spacing: .03em; margin-bottom: 3px; font-weight: normal; }
 
   /* three phones */
-  .phones { width: 1000px; padding: 34px 40px 30px; display: flex; justify-content: space-around; align-items: flex-start;
+  .phones { width: 1010px; height: 626px; overflow: hidden; padding: 36px 40px 0; display: flex; justify-content: space-around; align-items: flex-start;
     background: radial-gradient(rgba(17,17,17,.10) 1.4px, transparent 1.6px) 0 0 / 20px 20px, var(--yellow); }
-  .ph { width: 250px; text-align: center; }
+  .ph { width: 222px; text-align: center; }
   .ph .f { border: 4px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--paper); box-shadow: 8px 8px 0 var(--ink); }
   .ph .f img { display: block; width: 100%; }
   .ph:nth-child(1) { transform: rotate(-3deg); } .ph:nth-child(3) { transform: rotate(3deg); } .ph:nth-child(2) { margin-top: -10px; }
   .ph span { display: inline-block; margin-top: 16px; font: 16px 'Luckiest Guy'; letter-spacing: .05em; text-transform: uppercase; padding: 6px 12px 3px;
     background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; }
+
+  /* four feature cards */
+  .feats { width: 1010px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .ft { box-sizing: border-box; height: 210px; padding: 20px 18px; border: 4px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--ink); background: var(--paper); }
+  .ft.y { background: var(--yellow); } .ft.c { background: var(--cream); } .ft.r { background: var(--red); color: var(--paper); }
+  .ft .big { font: 46px/1 'Luckiest Guy'; display: block; }
+  .ft b { display: block; font: 20px 'Luckiest Guy'; text-transform: uppercase; letter-spacing: .03em; font-weight: normal; margin-top: 12px; }
+  .ft small { display: block; font-size: 15px; line-height: 1.4; margin-top: 6px; color: #333; }
+  .ft.r small { color: #ffe3e0; }
+
+  /* small link pills */
+  .pill { display: inline-flex; align-items: center; gap: 9px; font: 17px 'Luckiest Guy'; text-transform: uppercase; letter-spacing: .05em; padding: 11px 20px 8px;
+    border: 3px solid var(--ink); border-radius: 999px; box-shadow: 4px 4px 0 var(--ink); background: var(--paper); }
+  .pill.y { background: var(--yellow); }
+  .pill svg { width: 18px; height: 18px; margin-top: -3px; }
+
+  /* badges */
+  .bdg { display: inline-flex; font: 700 13px Rubik; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--ink); border-radius: 7px; overflow: hidden; }
+  .bdg span { padding: 5px 9px 4px; background: var(--ink); color: var(--paper); }
+  .bdg span + span { background: var(--yellow); color: var(--ink); }
+  .bdg.g span + span { background: #e9e9e9; }
 
   /* buttons */
   .btn { display: inline-flex; align-items: center; gap: 12px; font: 20px 'Luckiest Guy'; letter-spacing: .05em; padding: 16px 28px 12px;
@@ -82,6 +104,24 @@
   <div class="ph"><div class="f"><img src="shot-phone-menu.png" alt=""></div><span>Pick a room</span></div>
   <div class="ph"><div class="f"><img src="shot-phone-product.png" alt=""></div><span>Product</span></div>
 </div></div>
+
+<div class="cap" data-out="features"><div class="feats">
+  <div class="ft y"><span class="big">21</span><b>Sections</b><small>Every block of the shop is a section you can move in the editor.</small></div>
+  <div class="ft"><span class="big">13</span><b>Departments</b><small>Products sort themselves in from their Shopify category.</small></div>
+  <div class="ft c"><span class="big">3</span><b>Colours</b><small>Ink, paper and yellow, chunky type and a cart with eyes.</small></div>
+  <div class="ft r"><span class="big">0</span><b>Leaks</b><small>A commit hook and a build scan keep secrets out of the repo.</small></div>
+</div></div>
+
+<div class="cap" data-out="pill-demo"><span class="pill y"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Live demo</span></div>
+<div class="cap" data-out="pill-theme"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Theme code</span></div>
+<div class="cap" data-out="pill-static"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>Static demo</span></div>
+<div class="cap" data-out="pill-brand"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Brand kit</span></div>
+
+<div class="cap b" data-out="badge-demo"><span class="bdg "><span>demo</span><span>live</span></span></div>
+<div class="cap b" data-out="badge-shopify"><span class="bdg "><span>shopify</span><span>liquid</span></span></div>
+<div class="cap b" data-out="badge-origin"><span class="bdg g"><span>built on</span><span>origin</span></span></div>
+<div class="cap b" data-out="badge-sections"><span class="bdg g"><span>sections</span><span>21</span></span></div>
+<div class="cap b" data-out="badge-pages"><span class="bdg g"><span>hosted on</span><span>cloudflare pages</span></span></div>
 
 <div class="cap" data-out="btn-demo"><span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Open the live demo</span></div>
 <div class="cap" data-out="btn-theme"><span class="btn w"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Browse the theme code</span></div>
