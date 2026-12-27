@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Cart Room README cards</title>
+<!-- Source of the README images below the banner. Each element with data-out is captured on its own at scale 2
+     by node docs/readme/render.cjs and saved as docs/readme/<data-out>.png. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rubik:wght@400;500;700&family=Caveat:wght@600&display=swap">
+<style>
+  :root { --ink: #111; --paper: #fff; --yellow: #FFCE1B; --cream: #FFF6D6; --red: #E8392F; --dim: #555; }
+  body { margin: 0; padding: 24px; background: transparent; display: grid; gap: 24px; justify-items: start; font-family: Rubik, sans-serif; color: var(--ink); }
+  .cap { padding: 0 14px 14px 0; }   /* room for the hard shadow inside the capture */
+  .card { box-sizing: border-box; background: var(--paper); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 10px 10px 0 var(--ink); }
+  .k, .pipe h3, .st b, .st .n, .notes b, .btn, .tile b { text-transform: uppercase; }
+  .tile b code { text-transform: none; }
+  .k { font: 14px 'Luckiest Guy'; letter-spacing: .08em; color: var(--dim); }
+  .k b { color: var(--ink); font-weight: normal; background: var(--yellow); padding: 3px 8px 1px; border-radius: 6px; }
+
+  /* how the demo ships */
+  .pipe { width: 1000px; padding: 28px 32px; background: radial-gradient(rgba(17,17,17,.07) 1.4px, transparent 1.6px) 0 0 / 20px 20px, var(--cream); }
+  .pipe h3 { font: 38px/1 'Luckiest Guy'; margin: 14px 0 24px; }
+  .pipe h3 em { font-style: normal; color: var(--paper); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink); }
+  .flow { display: flex; align-items: stretch; }
+  .st { flex: 1; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); padding: 12px 12px 11px; box-shadow: 4px 4px 0 var(--ink); }
+  .st .n { font: 13px 'Luckiest Guy'; color: var(--dim); letter-spacing: .1em; }
+  .st b { display: block; font: 17px 'Luckiest Guy'; margin-top: 6px; letter-spacing: .02em; font-weight: normal; }
+  .st small { display: block; color: var(--dim); font-size: 13px; margin-top: 3px; line-height: 1.35; }
+  .st.y { background: var(--yellow); } .st.y small { color: #3a3a3a; }
+  .st.r { background: var(--red); color: var(--paper); } .st.r small, .st.r .n { color: #ffe3e0; }
+  .ar { display: grid; place-items: center; width: 26px; font: 700 22px Rubik; }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 26px; color: var(--dim); font-size: 15px; line-height: 1.45; }
+  .notes b { display: block; color: var(--ink); font: 17px 'Luckiest Guy'; letter-spacing: .03em; margin-bottom: 3px; font-weight: normal; }
+
+  /* three phones */
+  .phones { width: 1000px; padding: 34px 40px 30px; display: flex; justify-content: space-around; align-items: flex-start;
+    background: radial-gradient(rgba(17,17,17,.10) 1.4px, transparent 1.6px) 0 0 / 20px 20px, var(--yellow); }
+  .ph { width: 250px; text-align: center; }
+  .ph .f { border: 4px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--paper); box-shadow: 8px 8px 0 var(--ink); }
+  .ph .f img { display: block; width: 100%; }
+  .ph:nth-child(1) { transform: rotate(-3deg); } .ph:nth-child(3) { transform: rotate(3deg); } .ph:nth-child(2) { margin-top: -10px; }
+  .ph span { display: inline-block; margin-top: 16px; font: 16px 'Luckiest Guy'; letter-spacing: .05em; text-transform: uppercase; padding: 6px 12px 3px;
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 12px; font: 20px 'Luckiest Guy'; letter-spacing: .05em; padding: 16px 28px 12px;
+    border: 4px solid var(--ink); border-radius: 999px; box-shadow: 6px 6px 0 var(--ink); background: var(--yellow); }
+  .btn.w { background: var(--paper); }
+  .btn svg { width: 22px; height: 22px; margin-top: -4px; }
+
+  /* folder tiles */
+  .tile { width: 480px; padding: 18px 22px; display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 2px 16px; }
+  .tile .ic { grid-row: 1 / 3; width: 54px; height: 54px; box-sizing: border-box; border: 3px solid var(--ink); border-radius: 12px; display: grid; place-items: center;
+    background: var(--yellow); font: 20px 'Luckiest Guy'; padding-top: 3px; }
+  .tile b { font: 21px 'Luckiest Guy'; letter-spacing: .02em; font-weight: normal; }
+  .tile b code { font: 600 14px ui-monospace, monospace; color: var(--dim); margin-left: 8px; }
+  .tile small { grid-column: 2; color: var(--dim); font-size: 15px; }
+  .tile .go { grid-row: 1 / 3; grid-column: 3; width: 38px; height: 38px; box-sizing: border-box; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 50%; font: 700 20px Rubik; }
+</style>
+</head>
+<body>
+
+<div class="cap" data-out="pipeline"><div class="card pipe">
+  <div class="k"><b>static-demo/build.sh</b> &nbsp; runs on every Cloudflare Pages deploy</div>
+  <h3>How the <em>demo</em> ships</h3>
+  <div class="flow">
+    <div class="st y"><span class="n">01</span><b>Theme</b><small>Liquid sections, snippets, CSS and JS in theme/</small></div><span class="ar">→</span>
+    <div class="st"><span class="n">02</span><b>Saved pages</b><small>The real storefront, saved and scrubbed of store IDs</small></div><span class="ar">→</span>
+    <div class="st r"><span class="n">03</span><b>Leak scan</b><small>Stops the deploy if a secret or personal detail slips in</small></div><span class="ar">→</span>
+    <div class="st"><span class="n">04</span><b>Assets</b><small>Shop CSS, fonts and product photos pulled in</small></div><span class="ar">→</span>
+    <div class="st"><span class="n">05</span><b>Build</b><small>Static pages, theme files swapped in, checkout off</small></div><span class="ar">→</span>
+    <div class="st y"><span class="n">06</span><b>Pages</b><small>Served as a plain static site on Cloudflare</small></div>
+  </div>
+  <div class="notes">
+    <div><b>No store needed</b>The demo runs without Shopify, a password or an account. Browse freely; checkout is switched off.</div>
+    <div><b>Same code as the shop</b>The demo uses the theme's own CSS and JS from theme/, so the two never drift apart.</div>
+    <div><b>Leak checks twice</b>A pre-commit hook scans every commit, and the build scan stops a deploy that slipped past.</div>
+  </div>
+</div></div>
+
+<div class="cap" data-out="phones"><div class="card phones">
+  <div class="ph"><div class="f"><img src="shot-phone-home.png" alt=""></div><span>Home</span></div>
+  <div class="ph"><div class="f"><img src="shot-phone-menu.png" alt=""></div><span>Pick a room</span></div>
+  <div class="ph"><div class="f"><img src="shot-phone-product.png" alt=""></div><span>Product</span></div>
+</div></div>
+
+<div class="cap" data-out="btn-demo"><span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Open the live demo</span></div>
+<div class="cap" data-out="btn-theme"><span class="btn w"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Browse the theme code</span></div>
+
+<div class="cap" data-out="tile-sections"><div class="card tile"><span class="ic">21</span><b>Sections<code>theme/sections</code></b><small>Hero, ticker, departments, deals, reviews…</small><span class="go">→</span></div></div>
+<div class="cap" data-out="tile-assets"><div class="card tile"><span class="ic">CSS</span><b>Styles &amp; script<code>theme/assets</code></b><small>The whole look in CSS, plus one JS file</small><span class="go">→</span></div></div>
+<div class="cap" data-out="tile-demo"><div class="card tile"><span class="ic">▶</span><b>Static demo<code>static-demo</code></b><small>Build, leak scan, local server and headless tests</small><span class="go">→</span></div></div>
+<div class="cap" data-out="tile-tools"><div class="card tile"><span class="ic">⚙</span><b>Catalog tools<code>tools</code></b><small>Sort products into departments, make templates</small><span class="go">→</span></div></div>
+<div class="cap" data-out="tile-brand"><div class="card tile"><span class="ic">★</span><b>Brand kit<code>brand</code></b><small>Logo lockups, icons, favicon and colours</small><span class="go">→</span></div></div>
+<div class="cap" data-out="tile-hooks"><div class="card tile"><span class="ic">✓</span><b>Leak checks<code>.githooks</code></b><small>A pre-commit hook that blocks secrets</small><span class="go">→</span></div></div>
+
+</body>
+</html>
