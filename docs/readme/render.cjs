@@ -13,6 +13,19 @@ const dir = __dirname, page = f => url.pathToFileURL(path.join(dir, f)).href;
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(dir, 'banner.png') });
     console.log('saved banner');
+    // the link-preview picture the demo serves at /_a/og.png: exactly LinkedIn's 1200x627, filled edge to edge
+    const og = await browser.newContext({ viewport: { width: 1200, height: 627 }, deviceScaleFactor: 1 });
+    const q = await og.newPage();
+    await q.goto(page('og.html'), { waitUntil: 'networkidle' });
+    await q.evaluate(() => document.fonts.ready);
+    await q.screenshot({ path: path.join(dir, '../../static-demo/demo/og.png') });
+    // a square one too, listed second, for apps that show square thumbnails
+    await q.setViewportSize({ width: 1200, height: 1200 });
+    await q.goto(page('og.html') + '?square', { waitUntil: 'networkidle' });
+    await q.evaluate(() => document.fonts.ready);
+    await q.screenshot({ path: path.join(dir, '../../static-demo/demo/og-square.png') });
+    await og.close();
+    console.log('saved og');
     await p.setViewportSize({ width: 1200, height: 900 });
     await p.goto(page('cards.html'), { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);

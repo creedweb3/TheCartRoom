@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Cart Room link preview</title>
+<!-- Source of static-demo/demo/og.png, the link-preview picture (LinkedIn, WhatsApp, Discord, X).
+     Render with: node docs/readme/render.cjs (captures this page at 1200x627, LinkedIn's size). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rubik:wght@400;500;700&display=swap">
+<style>
+  :root { --ink: #111; --paper: #fff; --yellow: #FFCE1B; --cream: #FFF6D6; --red: #E8392F; }
+  html, body { margin: 0; width: 1200px; height: 627px; overflow: hidden; }
+  body { background: radial-gradient(rgba(17,17,17,.10) 1.6px, transparent 1.8px) 0 0 / 22px 22px, var(--yellow);
+    font-family: Rubik, sans-serif; color: var(--ink); position: relative; }
+  .left { position: absolute; left: 52px; top: 0; bottom: 0; width: 540px; display: flex; flex-direction: column; justify-content: center; }
+  .kick, h1, .chip { text-transform: uppercase; }
+  .logo { height: 48px; width: max-content; display: block; }
+  .kick { align-self: flex-start; margin-top: 22px; font: 17px 'Luckiest Guy'; letter-spacing: .06em; padding: 11px 18px 7px;
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 5px 5px 0 var(--ink); }
+  h1 { font: 80px/.98 'Luckiest Guy'; margin: 24px 0 0; letter-spacing: .01em; }
+  h1 .o { color: var(--paper); -webkit-text-stroke: 3.5px var(--ink); paint-order: stroke fill; text-shadow: 6px 6px 0 var(--ink); }
+  .lede { font-size: 21px; line-height: 1.4; margin: 18px 0 0; max-width: 34ch; font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+  .chip { font: 16px 'Luckiest Guy'; letter-spacing: .05em; padding: 9px 14px 5px; border: 3px solid var(--ink); border-radius: 999px; background: var(--cream); }
+  .chip.k { background: var(--ink); color: var(--yellow); }
+  .desk { position: absolute; left: 612px; top: 96px; width: 600px; border: 4px solid var(--ink); border-radius: 16px; overflow: hidden;
+    background: var(--paper); box-shadow: 14px 14px 0 var(--ink); transform: rotate(-2.4deg); }
+  .bar { height: 30px; background: var(--ink); display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--yellow); }
+  .bar i:nth-child(2) { background: var(--paper); } .bar i:nth-child(3) { background: var(--red); }
+  .bar span { margin-left: 12px; font: 600 13px Rubik; color: #bbb; letter-spacing: .04em; }
+  .desk img { display: block; width: 100%; }
+  .phone { position: absolute; left: 960px; top: 196px; width: 200px; border: 4px solid var(--ink); border-radius: 28px; overflow: hidden;
+    background: var(--paper); box-shadow: 11px 11px 0 var(--ink); transform: rotate(5deg); }
+  .phone img { display: block; width: 100%; }
+  /* og.html?square: the 1200x1200 version for apps that show square thumbnails (WhatsApp, iMessage) */
+  .sq, .sq body { height: 1200px; }
+  .sq .left { top: 70px; bottom: auto; width: 1100px; left: 70px; }
+  .sq .logo { height: 60px; }
+  .sq .kick { font-size: 21px; margin-top: 26px; }
+  .sq h1 { font-size: 112px; margin-top: 28px; }
+  .sq .lede, .sq .chips { display: none; }
+  .sq .desk { left: 70px; top: 640px; width: 820px; }
+  .sq .phone { left: 840px; top: 560px; width: 270px; }
+</style>
+<script>if (location.search === '?square') document.documentElement.className = 'sq';</script>
+</head>
+<body>
+  <div class="left">
+    <img class="logo" src="../../brand/cart-room-horizontal-black.svg" alt="">
+    <div class="kick">Shopify theme · Liquid · CSS · JS</div>
+    <h1>Everything<br>you need.<br>One <span class="o">cart.</span></h1>
+    <p class="lede">A loud, playful storefront for a 13-department shop, built on Shopify's Origin theme.</p>
+    <div class="chips"><span class="chip k">21 sections</span><span class="chip">responsive</span><span class="chip">phone menu</span><span class="chip">live demo</span></div>
+  </div>
+  <div class="desk"><div class="bar"><i></i><i></i><i></i><span>thecartroom.com</span></div><img src="shot-home.png" alt=""></div>
+  <div class="phone"><img src="shot-phone-menu.png" alt=""></div>
+</body>
+</html>

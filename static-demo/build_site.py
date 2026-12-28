@@ -1,6 +1,6 @@
 """Build the static demo of The Cart Room from the saved pages.
 usage: python3 -I build_site.py <static-demo dir> <repo theme dir>   (run fetch_assets.py first; build.sh does both)"""
-import gzip, json, os, re, shutil, sys
+import gzip, hashlib, json, os, re, shutil, sys
 
 S, THEME = sys.argv[1], sys.argv[2]
 sys.path.insert(0, S)
@@ -105,9 +105,16 @@ print('header script edits applied:', patched, 'of', len(reps) * len(pages))
 SITE_URL = 'https://thecartroom.com'
 HOME_DESC = ("A loud, playful storefront for a 13-department shop, built on Shopify&#39;s Origin theme. "
              "Portfolio demo by Deep Patel: browse freely, checkout is switched off.")
-OG_IMAGE = ('<meta property="og:image" content="' + SITE_URL + '/_a/og.png">\n'
-            '<meta property="og:image:secure_url" content="' + SITE_URL + '/_a/og.png">\n'
-            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+# a version tag that changes with the picture, so LinkedIn and the CDN never serve a stale copy
+OGV = {n: hashlib.sha1(open(S + '/demo/' + n, 'rb').read()).hexdigest()[:8] for n in ('og.png', 'og-square.png')}
+OG_IMAGE = ('<meta property="og:image" content="' + SITE_URL + '/_a/og.png?v=' + OGV['og.png'] + '">\n'
+            '<meta property="og:image:secure_url" content="' + SITE_URL + '/_a/og.png?v=' + OGV['og.png'] + '">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="627">\n'
+            '<meta property="og:image:alt" content="The Cart Room: a Shopify theme shown on a laptop and a phone">\n'
+            # second, square: for apps that show square thumbnails; most sites take the first image above
+            '<meta property="og:image" content="' + SITE_URL + '/_a/og-square.png?v=' + OGV['og-square.png'] + '">\n'
+            '<meta property="og:image:secure_url" content="' + SITE_URL + '/_a/og-square.png?v=' + OGV['og-square.png'] + '">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="1200">\n'
             '<meta property="og:image:alt" content="The Cart Room: a Shopify theme shown on a laptop and a phone">\n')
 ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/_a/icon-32.png">\n'
          '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n')
@@ -206,7 +213,8 @@ else:
     print('WARN: search patch not applied')
 shutil.copy(S + '/demo/demo.js', SITE + '/_a/demo.js')
 shutil.copy(S + '/demo/demo.css', SITE + '/_a/demo.css')
-shutil.copy(S + '/demo/og.png', SITE + '/_a/og.png')
+shutil.copy(S + '/demo/og.png', SITE + '/_a/og.png')  # both made by docs/readme/render.cjs from docs/readme/og.html
+shutil.copy(S + '/demo/og-square.png', SITE + '/_a/og-square.png')
 shutil.copy(S + '/products.json', SITE + '/products.json')
 open(SITE + '/_headers', 'w').write('/_a/*\n  Cache-Control: public, max-age=86400\n')
 BRAND = os.path.join(S, '..', 'brand')
