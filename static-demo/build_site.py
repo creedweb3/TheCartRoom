@@ -102,6 +102,43 @@ for k in pages:
             pages[k] = pages[k].replace(a, b); patched += 1
 print('header script edits applied:', patched, 'of', len(reps) * len(pages))
 
+SITE_URL = 'https://thecartroom.com'
+HOME_DESC = ("A loud, playful storefront for a 13-department shop, built on Shopify&#39;s Origin theme. "
+             "Portfolio demo by Deep Patel: browse freely, checkout is switched off.")
+OG_IMAGE = ('<meta property="og:image" content="' + SITE_URL + '/_a/og.png">\n'
+            '<meta property="og:image:secure_url" content="' + SITE_URL + '/_a/og.png">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="The Cart Room: a Shopify theme shown on a laptop and a phone">\n')
+ICONS = ('<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/_a/icon-32.png">\n'
+         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n')
+
+
+def social(h, home=False):
+    """Link previews (LinkedIn, WhatsApp, Discord, X) need full https links and a picture on every page."""
+    h = re.sub(r'(<meta property="og:(?:url|image|image:secure_url)" content="|<link rel="canonical" href=")/(?!/)', r'\1' + SITE_URL + '/', h)
+    if 'property="og:image"' not in h:
+        h = h.replace('</head>', OG_IMAGE + '</head>', 1)
+    if 'name="twitter:image"' not in h:
+        img = re.search(r'<meta property="og:image" content="([^"]+)"', h).group(1)
+        h = h.replace('</head>', '<meta name="twitter:image" content="' + img + '">\n</head>', 1)
+    # pages Shopify gave no description of their own ("The Cart Room") get one that names the page
+    t = re.search(r'<meta property="og:title" content="([^"]*)"', h)
+    t = t.group(1) if t else 'The Cart Room'
+    weak = 'property="og:description" content="The Cart Room"' in h or '<meta name="description"' not in h
+    own = re.search(r'<meta name="description" content="([^"]+)"', h)
+    if home or weak:
+        desc = HOME_DESC if home or t == 'The Cart Room' else own.group(1) if own else (
+            t + ' at The Cart Room, a loud, playful Shopify storefront across 13 departments. '
+            'Portfolio demo: browse freely, checkout is switched off.')
+        if home or 'property="og:description" content="The Cart Room"' in h:
+            h = re.sub(r'(<meta (?:property="og|name="twitter):description" content=")[^"]*', lambda m: m.group(1) + desc, h)
+        if '<meta name="description"' not in h:
+            h = h.replace('</head>', '<meta name="description" content="' + desc + '">\n</head>', 1)
+    if 'rel="icon"' not in h:
+        h = h.replace('</head>', ICONS + '</head>', 1)
+    return h
+
+
 def flat(k):
     # Cloudflare Pages serves x/y.html at /x/y exactly; x/y/index.html would 308 every link to /x/y/
     return k if k == 'index.html' else k[:-len('/index.html')] + '.html'
@@ -110,7 +147,7 @@ def flat(k):
 for k, h in pages.items():
     path = os.path.join(SITE, flat(k))
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'w').write(clean(h))
+    open(path, 'w').write(social(clean(h), home=(k == 'index.html')))
 
 # "Goes with": Shopify renders these on request; here each product gets a ready file (same department first, then best sellers)
 REL = ('<product-recommendations class="product-recommendations cr-related"><section class="cr-section cr-band cr-related__inner"><div class="page-width">'
@@ -143,8 +180,11 @@ frame = clean(pages['cart/index.html'])
 def page(path, title, body):
     h = re.sub(r'(<main\b[^>]*>).*?(</main>)', lambda m: m.group(1) + '<div class="cr-demo-page page-width">' + body + '</div>' + m.group(2), frame, count=1, flags=re.S)
     h = re.sub(r'<title>.*?</title>', '<title>' + title + ' &ndash; The Cart Room</title>', h, count=1, flags=re.S)
+    url = '/' + path[:-len('.html')]  # the frame is the cart page: point its link tags at this page instead
+    h = re.sub(r'(<meta property="og:url" content="|<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, h)
+    h = re.sub(r'(<meta (?:property="og|name="twitter):title" content=")[^"]*', lambda m: m.group(1) + title, h)
     os.makedirs(os.path.dirname(os.path.join(SITE, path)), exist_ok=True)
-    open(os.path.join(SITE, path), 'w').write(h)
+    open(os.path.join(SITE, path), 'w').write(social(h))
 
 
 back = '<a class="cr-btn" href="/collections/all">Browse all products</a>'
@@ -166,9 +206,21 @@ else:
     print('WARN: search patch not applied')
 shutil.copy(S + '/demo/demo.js', SITE + '/_a/demo.js')
 shutil.copy(S + '/demo/demo.css', SITE + '/_a/demo.css')
+shutil.copy(S + '/demo/og.png', SITE + '/_a/og.png')
 shutil.copy(S + '/products.json', SITE + '/products.json')
 open(SITE + '/_headers', 'w').write('/_a/*\n  Cache-Control: public, max-age=86400\n')
-open(SITE + '/robots.txt', 'w').write('User-agent: *\nAllow: /\n')
+BRAND = os.path.join(S, '..', 'brand')
+shutil.copy(BRAND + '/favicon.ico', SITE + '/favicon.ico')
+shutil.copy(BRAND + '/png/cart-room-icon-180.png', SITE + '/apple-touch-icon.png')
+shutil.copy(BRAND + '/png/cart-room-icon-32.png', SITE + '/_a/icon-32.png')
+# sitemap of every real page (not the 404 or the "Goes with" fragments), so search engines find all of them
+urls = sorted('/' if f == 'index.html' else '/' + f[:-len('.html')]
+              for f in (os.path.relpath(os.path.join(dp, n), SITE) for dp, _, fs in os.walk(SITE) for n in fs if n.endswith('.html'))
+              if f not in ('404.html', 'account.html') and '</head>' in open(os.path.join(SITE, f)).read())
+open(SITE + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                       + ''.join('<url><loc>' + SITE_URL + u + '</loc></url>\n' for u in urls) + '</urlset>\n')
+open(SITE + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: ' + SITE_URL + '/sitemap.xml\n')
+print('sitemap urls:', len(urls))
 
 left = sum(open(os.path.join(dp, f)).read().count(HOST) for dp, _, fs in os.walk(SITE) for f in fs if f.endswith('.html'))
 print('pages written:', len(pages) + 3, '| leftover host mentions:', left)
