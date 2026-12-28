@@ -30,16 +30,12 @@ The live demo runs without a store: browse freely, checkout is switched off.
 
 ## ✦ What you get
 
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/readme/shot-home.png" alt="Home page with the yellow hero"><br><b>A home page that shouts</b><br>Ticker, thirteen department pills, a hand-drawn hero, deals, trending picks, reviews and a newsletter band.</td>
-<td width="50%" valign="top"><img src="docs/readme/shot-collection.png" alt="Department page with product cards"><br><b>Departments and subcategories</b><br>Each department has its own head, subcategory chips with counts, sorting and taped-on product cards.</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="docs/readme/shot-product.png" alt="Product page with ticket-style photo frame"><br><b>Product pages with character</b><br>A ticket-style photo frame, a price tag, dispatch timing, a trust band and "Goes with" picks.</td>
-<td width="50%" valign="top"><img src="docs/readme/phones.png" alt="Three phone screens: home, room picker menu, product"><br><b>Built for phones first</b><br>A full-screen "pick a room" menu, a basket drawer and layouts tested at every common screen size.</td>
-</tr>
-</table>
+<p>
+<img src="docs/readme/card-home.png" alt="A home page that shouts: ticker, thirteen department pills, a hand-drawn hero, deals, trending picks, reviews and a newsletter band" width="49%">
+<img src="docs/readme/card-collection.png" alt="Departments and subcategories: each department has its own head, subcategory chips with counts, sorting and taped-on product cards" width="49%">
+<img src="docs/readme/card-product.png" alt="Product pages with character: a ticket-style photo frame, a price tag, dispatch timing, a trust band and Goes with picks" width="49%">
+<img src="docs/readme/card-phones.png" alt="Built for phones first: a full-screen pick a room menu, a basket drawer and layouts tested at every common screen size" width="49%">
+</p>
 
 <img src="docs/readme/features.png" alt="21 sections, 13 departments, 3 colours, 0 leaks" width="100%">
 
@@ -49,12 +45,7 @@ The live demo runs without a store: browse freely, checkout is switched off.
 
 ## ✦ Link previews
 
-<table>
-<tr>
-<td width="65%" valign="top"><img src="static-demo/demo/og.png" alt="Wide link preview: the Cart Room logo and headline beside the site on a laptop and a phone"><br><b>Wide, 1200×627</b><br>Listed first, so LinkedIn, Facebook, X and Discord show it.</td>
-<td width="35%" valign="top"><img src="static-demo/demo/og-square.png" alt="Square link preview: the headline above the site on a laptop and a phone"><br><b>Square, 1200×1200</b><br>Listed second, for apps with square thumbnails.</td>
-</tr>
-</table>
+<img src="docs/readme/previews.png" alt="Link previews: a wide 1200x627 picture listed first for LinkedIn, Facebook, X and Discord, and a 1200x1200 square listed second for apps with square thumbnails" width="100%">
 
 Every page links to them with full `https://` addresses; product pages lead with their own photo. Both are drawn from [docs/readme/og.html](docs/readme/og.html): `node docs/readme/render.cjs` redraws them, and each build tags the links with a version so no one is shown a stale copy.
 

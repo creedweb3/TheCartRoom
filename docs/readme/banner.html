@@ -9,7 +9,9 @@
   :root { --ink: #111; --paper: #fff; --yellow: #FFCE1B; --cream: #FFF6D6; --red: #E8392F; }
   html, body { margin: 0; width: 1280px; height: 460px; overflow: hidden; }
   body { background: radial-gradient(rgba(17,17,17,.10) 1.6px, transparent 1.8px) 0 0 / 22px 22px, var(--yellow);
-    font-family: Rubik, sans-serif; color: var(--ink); position: relative; }
+    font-family: Rubik, sans-serif; color: var(--ink); position: relative; border-radius: 22px; }
+  /* rounded corners in the PNG: a background image on html stops the body's yellow filling the whole canvas */
+  html { background: linear-gradient(transparent, transparent); }
   .left { position: absolute; left: 56px; top: 40px; width: 560px; }
   .kick, h1, .chip { text-transform: uppercase; }
   .logo { height: 38px; display: block; }

@@ -11,7 +11,7 @@ const dir = __dirname, page = f => url.pathToFileURL(path.join(dir, f)).href;
     const p = await ctx.newPage();
     await p.goto(page('banner.html'), { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
-    await p.screenshot({ path: path.join(dir, 'banner.png') });
+    await p.screenshot({ path: path.join(dir, 'banner.png'), omitBackground: true });
     console.log('saved banner');
     // the link-preview picture the demo serves at /_a/og.png: exactly LinkedIn's 1200x627, filled edge to edge
     const og = await browser.newContext({ viewport: { width: 1200, height: 627 }, deviceScaleFactor: 1 });
