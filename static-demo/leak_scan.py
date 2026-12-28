@@ -10,6 +10,7 @@ import gzip, os, re, subprocess, sys
 ALLOWED_EMAILS = {
     'dkpatel24@proton.me',                                    # the public contact address
     'test@example.com',                                       # test-ui.cjs newsletter test
+    '117869313+creedweb3@users.noreply.github.com',           # GitHub noreply commit address (.githooks/commit-msg)
     'merchant-assets@shopify-tiers.iam.gserviceaccount.com',  # Shopify's upload service (tools/staged-upload.js)
 }
 SKIP_DIRS = {'.git', 'node_modules', '.wrangler'}
