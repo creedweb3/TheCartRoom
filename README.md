@@ -47,6 +47,17 @@ The live demo runs without a store: browse freely, checkout is switched off.
 
 <img src="docs/readme/pipeline.png" alt="Pipeline: theme, saved pages, leak scan, assets, build, Cloudflare Pages" width="100%">
 
+## ✦ Link previews
+
+<table>
+<tr>
+<td width="65%" valign="top"><img src="static-demo/demo/og.png" alt="Wide link preview: the Cart Room logo and headline beside the site on a laptop and a phone"><br><b>Wide, 1200×627</b><br>Listed first, so LinkedIn, Facebook, X and Discord show it.</td>
+<td width="35%" valign="top"><img src="static-demo/demo/og-square.png" alt="Square link preview: the headline above the site on a laptop and a phone"><br><b>Square, 1200×1200</b><br>Listed second, for apps with square thumbnails.</td>
+</tr>
+</table>
+
+Every page links to them with full `https://` addresses; product pages lead with their own photo. Both are drawn from [docs/readme/og.html](docs/readme/og.html): `node docs/readme/render.cjs` redraws them, and each build tags the links with a version so no one is shown a stale copy.
+
 ## ✦ Run it locally
 
 <p align="center">
