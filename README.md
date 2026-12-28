@@ -82,5 +82,5 @@ node static-demo/test-ui.cjs
 
 <div align="center">
 <br>
-<sub>The theme adds its own sections, snippets and styles on top of Shopify's free <a href="https://themes.shopify.com/themes/origin">Origin</a> theme.<br>The demo is a portfolio piece: browse freely, checkout is switched off. README images are made by <a href="docs/readme/">docs/readme</a>. Not affiliated with Shopify.</sub>
+<sub>The theme adds its own sections, snippets and styles on top of Shopify's free <a href="https://themes.shopify.com/themes/origin">Origin</a> theme.<br>The demo is a portfolio piece: browse freely, checkout is switched off. README images are made by <a href="docs/readme/">docs/readme</a>. Not affiliated with Shopify.<br>Made by Deep Patel · <a href="https://heydeep.dev">heydeep.dev</a></sub>
 </div>
